@@ -36,7 +36,7 @@ def test_multicell_negative_control_identity_changed():
     # ه بفتحة بدل ضمة: هوية الخلية تغيّرت، فلا يتطابق هُمَا
     names = [h['hypothesis'] for h in P.certificate('نَكْتُبُهَمَا')['hypotheses']]
     assert 'PRONOUN_SUFFIX[هُمَا]' not in names
-    assert _by('نَكْتُبُهَمَا', 'PRONOUN_SUFFIX[none]')['verdict'] == 'STRUCTURAL_REJECTED'
+    assert _by('نَكْتُبُهَمَا', 'PRONOUN_SUFFIX[none]')['verdict'] == 'NOT_EVALUATED'   # المورد غير معلن التغطية
 
 
 def test_prefix_and_suffix_on_same_stem_cells():
@@ -68,11 +68,12 @@ def test_kasra_on_alif_hamza_representation_integrity():
     assert h['verdict'] == 'STRUCTURAL_OPEN'
 
 
-def test_bu_rejected_only_within_declared_scope_with_source_flag():
+def test_bu_not_rejected_when_scope_is_not_declared_complete():
+    # المورد لا يعلن تغطية الباب: بُ تبقى NOT_EVALUATED، لا مرفوضة ولا مثبتة
     h = _by('نَكْتُبُ', 'PRONOUN_SUFFIX[none]')
-    assert h['structural']['rejections'] == ['NO_CELL_PRONOUN_IN_DECLARED_SCOPE']
-    assert h['structural']['checks']['PARADIGM_SOURCE'][0] == 'NEEDS_SOURCE'
-
+    assert h['verdict'] == 'NOT_EVALUATED'
+    assert h['structural']['rejections'] == []
+    assert h['structural']['checks']['PARADIGM_ENTRY'][0] == 'NOT_EVALUATED'
 
 def test_waw_range_is_madd_and_silent_alif_cells_untouched():
     h = _by('كَفَرُوا', 'WAW_ALIF_SUFFIX')
@@ -97,7 +98,7 @@ def test_no_licensed_and_rules_marked():
         c = P.certificate(w)
         assert c['trial'] is True
         for h in c['hypotheses']:
-            assert h['verdict'] in ('STRUCTURAL_REJECTED', 'STRUCTURAL_OPEN')
+            assert h['verdict'] in ('STRUCTURAL_REJECTED', 'STRUCTURAL_OPEN', 'NOT_EVALUATED')
             assert h['license']['status'] == 'NOT_AVAILABLE'
 
 
@@ -243,7 +244,7 @@ def test_shadda_certificate_passes_verify_and_cut_inside_rejected():
     assert _ha(w, 'هُنَّ')['verdict'] == 'STRUCTURAL_OPEN'
     cand = _by(w, 'PRONOUN_SUFFIX[نَ]')
     assert cand['verdict'] == 'STRUCTURAL_REJECTED'
-    assert 'CUT_INSIDE_SHADDA' in cand['structural']['rejections']
+    assert any(r.startswith('CUT_INSIDE_SHADDA') for r in cand['structural']['rejections'])
 
 
 def test_waw_with_trailing_sukun_on_alif_keeps_mark_and_source():
@@ -295,20 +296,25 @@ def test_verify_rejects_unknown_key_and_dropped_component_even_if_text_same():
 
 
 def test_tanwin_host_rejects_pronoun_accept_control_passes():
-    # قبول: كِتَابُهُ (مضيف غير منوّن). رفض: كِتَابٌهُ (مضيف منوّن في آخره)
+    # كِتَابُهُ: لا دليل اسمية معلن على المضيف، فالقاعدة NOT_EVALUATED: لا رفض ولا إثبات انطباق
     ok = _ha('كِتَابُهُ', 'هُ')
-    assert ok['structural']['checks']['NO_TANWIN_BEFORE_PRONOUN'][1] == 'NO_TANWIN_ON_HOST'
+    assert ok['structural']['checks']['NO_TANWIN_BEFORE_PRONOUN'] == ('NOT_EVALUATED', 'NO_DECLARED_NOUN_CLASS_EVIDENCE')
+    assert 'NO_TANWIN_BEFORE_PRONOUN' not in ok['structural']['rules']
     assert ok['verdict'] == 'STRUCTURAL_OPEN'
+    # كِتَابٌهُ: التنوين دليل اسمية معلن، فالقاعدة تنطبق وترفض
     bad = _ha('كِتَابٌهُ', 'هُ')
-    assert bad['structural']['checks']['NO_TANWIN_BEFORE_PRONOUN'][1] == 'TANWIN_BEFORE_PRONOUN'
+    assert bad['structural']['checks']['NO_TANWIN_BEFORE_PRONOUN'][1] == 'NOUN_CLASS_EVIDENCE:TANWIN'
     assert bad['verdict'] == 'STRUCTURAL_REJECTED'
-    assert any('NO_TANWIN_BEFORE_PRONOUN' in r for r in bad['structural']['rejections'])
+    assert 'NO_TANWIN_BEFORE_PRONOUN' in bad['structural']['rules']
 
-
-def test_verb_host_tanwin_rule_does_not_reject_verb_forms():
-    # الأفعال لا تُنوَّن؛ الشرط لا يحكم عليها: نَكْتُبُهُ تبقى مفتوحة
-    assert _ha('نَكْتُبُهُ', 'هُ')['verdict'] == 'STRUCTURAL_OPEN'
+def test_verb_host_tanwin_rule_applicability_is_checked_not_only_verdict():
+    # نَكْتُبُهُ: الفحص يسجّل أن القاعدة لم تنطبق لغياب الدليل، لا أنها غير موجودة
+    h = _ha('نَكْتُبُهُ', 'هُ')
+    trace = {t['rule']: t['status'] for t in h['structural']['rule_trace']}
+    assert trace['NO_TANWIN_BEFORE_PRONOUN'] == 'NOT_EVALUATED'
     assert 'NO_TANWIN_BEFORE_PRONOUN' in P.RULES
+    assert 'NO_TANWIN_BEFORE_PRONOUN' not in h['structural']['rules']
+    assert h['verdict'] == 'STRUCTURAL_OPEN'
 
 if __name__ == '__main__':
     fails = 0

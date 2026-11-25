@@ -32,13 +32,38 @@ RULES = {
     'HAMZA_SEAT': {'basis': 'لا قاعدة موثّقة؛ الهمزة تُسجَّل فقط', 'status': 'UNRESOLVED'},
     'PRONOUN_PARADIGM': {'basis': 'جدول مُجمَّع من مصادر ثانوية، غير موثّق بنص أولي', 'status': 'EXPERIMENTAL'},
     'NO_TANWIN_BEFORE_PRONOUN': {
-        'text': 'لا يتصل ضمير متصل بمضيف منوّن في آخره؛ التنوين لا يُكتب قبل الضمير المتصل، فلا يجتمع معه.',
-        'scope': 'الأسماء المعربة فقط، مع الضمائر المتصلة الخلوية. لا يشمل الأفعال، ولا يحكم على الأفعال.',
-        'evidence': 'قاعدة نحوية عامة في تعليم العربية (كِتَابُهُ، لا *كِتَابٌهُ). لم تُثبت بنص أولي بعد.',
-        'accept_example': 'كِتَابُهُ: المضيف كِتَابُ غير منوّن.',
-        'reject_example': 'كِتَابٌهُ: المضيف منوّن بالضمة في آخره.',
+        'text': 'لا يتصل ضمير متصل بمضيف منوّن في آخره، لأن التنوين لا يُكتب قبل الضمير المتصل.',
+        'scope': 'يُطبَّق فقط عند وجود دليل معلن على الاسمية. التنوين نفسه علامة اسمية معلنة (NOUN_CLASS_EVIDENCE). '
+                 'غيابه لا يُثبت أن المضيف اسم، ولا أن القاعدة غير منطبقة: الحالة NOT_EVALUATED.',
+        'evidence': 'قاعدة نحوية عامة (كِتَابُهُ، لا *كِتَابٌهُ). لم تُثبت بنص أولي بعد.',
+        'accept_example': 'كِتَابُهُ: لا دليل اسمية معلن على المضيف، فالحالة NOT_EVALUATED (لا رفض، ولا إثبات انطباق).',
+        'reject_example': 'كِتَابٌهُ: التنوين دليل اسمية معلن، والمضيف منوّن في آخره: APPLIED_REJECT.',
         'status': 'GENERAL_GRAMMAR_UNVERIFIED',
-        'nature': 'شرط اتصال للأسماء، وليس فحص توافق كامل مع الفعل',
+        'nature': 'شرط اتصال للأسماء المنوّنة، ولا يحكم على الأفعال',
+    },
+    'NOUN_CLASS_EVIDENCE': {
+        'text': 'التنوين علامة اسمية معلنة في الخلية. غيابه لا يحسم الصنف.',
+        'scope': 'دليل الاسمية الوحيد المعتمد هنا هو التنوين. لا تُستنتج الاسمية من غيابه.',
+        'evidence': 'مشاهدة مكتوبة من الخلية نفسها.',
+        'status': 'OBSERVED_MARK',
+    },
+    'CUT_INSIDE_SHADDA': {
+        'text': 'لا يُقطع بين خليتين ناتجتين عن شدة واحدة.',
+        'scope': 'كل حد صرفي مفترض في الكلمة.',
+        'evidence': 'تعريف الشدة المكتوبة في النموذج.',
+        'status': 'ACTIVE',
+    },
+    'NO_CELL_PRONOUN_IN_DECLARED_SCOPE': {
+        'text': 'لا لاحقة خلوية من المورد المعلن النطاق تنتهي بها الكلمة.',
+        'scope': 'داخل المورد التجريبي فقط؛ لا حكم خارجه.',
+        'evidence': 'مورد data/affixes/attached_pronouns.json، والمورد غير موثّق بعد.',
+        'status': 'EXPERIMENTAL',
+    },
+    'WRITTEN_WAW_MADD_AT_END': {
+        'text': 'واو الجماعة تقتضي مكوّن واو مدّ مكتوبًا في آخر الكلمة المكتوبة، يليه ألف صامتة أو تنتهي به.',
+        'scope': 'فرضية واو الجماعة فقط.',
+        'evidence': 'مشاهدة مكتوبة من مكوّنات النص.',
+        'status': 'OBSERVED_CONDITION',
     },
     'HA_VOWEL_HARMONY': {
         'text': 'في الهاء المفردة «هُ/هِ»: إذا كان الصوت المباشر قبل الهاء كسرةً أو ياءً ساكنةً فالهاء مكسورة، وإلا فمضمومة. '
@@ -141,7 +166,39 @@ PARADIGM = _load_paradigm()
 
 
 # ---------------------------------------------------------------- الفرضيات
-def _result(name, scope, cells, sy, legal, cut_cell, cut_text, comps, range_ids, checks, rejects, rule_ids, extra=None):
+AFFECTING = {'FAILED', 'APPLIED_REJECT', 'CONFLICT'}
+
+
+def _tr(rule, status, evidence=''):
+    """سطر تتبّع: القاعدة المستشارة، وحالة انطباقها، ودليلها."""
+    return {'rule': rule, 'status': status, 'evidence': evidence}
+
+
+def rule_trace_errors(hyp):
+    """يكشف الحكم بلا قاعدة مسجّلة: كل رفض يجب أن يعود إلى قاعدة مسجّلة ومتتبَّعة بحالة مؤثرة،
+    وكل معرّف في التتبّع يجب أن يكون في RULES."""
+    errors = []
+    st = hyp.get('structural', {})
+    trace = st.get('rule_trace', [])
+    affecting = {t['rule'] for t in trace if t['status'] in AFFECTING}
+    for t in trace:
+        if t['rule'] not in RULES:
+            errors.append('UNREGISTERED_RULE_IN_TRACE:' + t['rule'])
+    for r in st.get('rules', []):
+        if r not in RULES:
+            errors.append('UNREGISTERED_RULE:' + r)
+        if r not in affecting:
+            errors.append('LISTED_RULE_NOT_AFFECTING:' + r)
+    for rej in st.get('rejections', []):
+        rid = rej.split(':')[0]
+        if rid not in affecting or rid not in RULES:
+            errors.append('REJECTION_WITHOUT_RULE:' + rid)
+    return errors
+
+
+def _result(name, scope, cells, sy, legal, cut_cell, cut_text, comps, range_ids, checks, rejects, trace, extra=None):
+    verdict = 'STRUCTURAL_REJECTED' if rejects else 'STRUCTURAL_OPEN'
+    rules = sorted({t['rule'] for t in trace if t['status'] in AFFECTING})
     out = {
         'hypothesis': name,
         'scope': scope,
@@ -153,13 +210,18 @@ def _result(name, scope, cells, sy, legal, cut_cell, cut_text, comps, range_ids,
             'syllables': [(s['shape'], list(s['cells'])) for s in sy],
             'cut_vs_syllables': _boundary(sy, cut_cell) if cut_cell is not None else None,
         },
-        'structural': {'checks': checks, 'rejections': rejects, 'rules': rule_ids},
+        'structural': {'checks': checks, 'rejections': rejects, 'rules': rules, 'rule_trace': trace},
         'license': {'status': 'NOT_AVAILABLE', 'reason': 'لا شاهد معجمي أو صرفي في هذه الوحدة'},
-        'verdict': 'STRUCTURAL_REJECTED' if rejects else 'STRUCTURAL_OPEN',
+        'verdict': verdict,
     }
     if extra:
         out['structural'].update(extra)
+    out['structural']['rule_trace_errors'] = rule_trace_errors(out)
     return out
+
+
+def _first_text(comps, owner):
+    return next((c['text_index'] for c in comps if c['owner_cell'] == owner), None)
 
 
 def _prefix_hypothesis(word):
@@ -168,18 +230,21 @@ def _prefix_hypothesis(word):
     comps = components(word)
     head = cells[0]
     letter = word[head.span[0]]
-    rejects, checks = [], {}
+    rejects, checks, trace = [], {}, []
     checks['WHOLE_WORD_SYLLABLES'] = ('DONE', 'FOUND' if legal else 'FAILED')
+    trace.append(_tr('WHOLE_WORD_SYLLABLES', 'PASSED' if legal else 'FAILED'))
     if not legal:
-        rejects.append('WHOLE_WORD_SYLLABLES')
+        rejects.append('WHOLE_WORD_SYLLABLES: التقطيع الكامل للكلمة فاشل')
     if letter in PREFIX_LETTERS or letter in UNRESOLVED_SEAT:
         checks['PREFIX_LETTER_SET'] = ('DONE', 'OK:' + letter)
+        trace.append(_tr('PREFIX_LETTER_SET', 'PASSED', letter))
     else:
         checks['PREFIX_LETTER_SET'] = ('DONE', 'NOT_PREFIX:' + letter)
+        trace.append(_tr('PREFIX_LETTER_SET', 'APPLIED_REJECT', letter))
         rejects.append('PREFIX_LETTER_SET: الحرف ليس من سوابق المضارعة في الرسم')
     if letter in HAMZA_LETTERS:
-        checks['HAMZA_SEAT'] = ('DONE', 'UNRESOLVED:' + letter + ':' + str(head.vowel)
-                                if letter in UNRESOLVED_SEAT else 'RECORDED:' + letter + ':' + str(head.vowel))
+        checks['HAMZA_SEAT'] = ('DONE', ('UNRESOLVED:' if letter in UNRESOLVED_SEAT else 'RECORDED:') + letter + ':' + str(head.vowel))
+        trace.append(_tr('HAMZA_SEAT', 'RECORDED_ONLY', letter))
     else:
         checks['HAMZA_SEAT'] = ('DONE', 'NOT_HAMZA')
     checks['PREFIX_VOWEL_OBSERVED'] = ('DONE', 'RECORDED:' + str(head.vowel))
@@ -190,11 +255,7 @@ def _prefix_hypothesis(word):
     return _result('PRESENT_PREFIX', 'السابقة في الرأس', cells, sy, legal, 1,
                    _first_text(comps, cells[1].idx) if len(cells) > 1 else None,
                    comps, [c['id'] for c in comps if c['owner_cell'] == head.idx],
-                   checks, rejects, ['PREFIX_LETTER_SET', 'HAMZA_SEAT', 'WHOLE_WORD_SYLLABLES'])
-
-
-def _first_text(comps, owner):
-    return next((c['text_index'] for c in comps if c['owner_cell'] == owner), None)
+                   checks, rejects, trace)
 
 
 def ha_vowel_rule(cells, ha_idx):
@@ -204,14 +265,24 @@ def ha_vowel_rule(cells, ha_idx):
     ha = cells[ha_idx]
     if ha.carrier != 'ه' or ha.vowel not in ('u', 'i') or ha_idx == 0:
         return 'NOT_APPLICABLE', None, ha.vowel, None
-    prev = cells[ha_idx - 1]                      # الصوت المباشر قبل الهاء، لا أقرب حركة
+    prev = cells[ha_idx - 1]
     prev_id = {'carrier': prev.carrier, 'vowel': prev.vowel, 'long': prev.long, 'sukun': prev.sukun}
     if prev.vowel == 'i' or (prev.carrier == 'ي' and prev.vowel is None and prev.sukun):
         context, expected = 'KASRA_OR_YA_SAKIN', 'i'
     else:
-        context, expected = 'OTHER', 'u'          # ومنه: النون الساكنة قبل الهاء تُعامَل بوصفها «غير كسرة»
+        context, expected = 'OTHER', 'u'
     state = 'ACCEPT' if ha.vowel == expected else 'CONFLICT'
     return state, expected, ha.vowel, {'prev': prev_id, 'context': context}
+
+
+def tanwin_rule(host_cells):
+    """NO_TANWIN_BEFORE_PRONOUN: يُطبَّق فقط عند دليل اسمية معلن (التنوين). غيابه: NOT_EVALUATED."""
+    if not host_cells:
+        return 'NOT_EVALUATED', 'NO_HOST'
+    last = host_cells[-1]
+    if last.tanwin:
+        return 'APPLIED_REJECT', 'NOUN_CLASS_EVIDENCE:TANWIN'
+    return 'NOT_EVALUATED', 'NO_DECLARED_NOUN_CLASS_EVIDENCE'
 
 
 def _pronoun_hypotheses(word):
@@ -228,97 +299,116 @@ def _pronoun_hypotheses(word):
         host, suffix = cells[:-k], cells[-k:]
         partition_ok = [c.idx for c in host] + [c.idx for c in suffix] == [c.idx for c in cells]
         tail_owners = {c.idx for c in suffix}
-        range_comps = [c for c in comps if c['owner_cell'] in tail_owners]     # كل مكوّنات اللاحقة، بما فيها المدّ
+        range_comps = [c for c in comps if c['owner_cell'] in tail_owners]
         shadda_cut = _cut_inside_shadda(cells, len(host))
-        host_last = cells[len(host) - 1] if host else None
-        tanwin_bad = bool(host_last and host_last.tanwin)
-        tanwin_check = ('DONE', 'TANWIN_BEFORE_PRONOUN' if tanwin_bad else 'NO_TANWIN_ON_HOST')
-        if e['form'] in HA_SINGULAR_FORMS:
-            state, expected, got, ctx = ha_vowel_rule(cells, len(host))
-            if state == 'NOT_APPLICABLE':
-                ha_check = ('NOT_APPLICABLE', 'الهاء ليست ضمة أو كسرة')
-            else:
-                ha_check = ('DONE', 'FIT:%s:expected=%s:got=%s:prev=%r' % (state, expected, got, ctx['prev']))
-        else:
-            state, ctx = 'OUT_OF_SCOPE', None
-            ha_check = ('NOT_EVALUATED', 'خارج نطاق HA_VOWEL_HARMONY: صيغ الجمع والمثنى لم تُوثَّق بعد')
+        trace = []
         checks = {
             'WHOLE_WORD_SYLLABLES': ('DONE', 'FOUND' if legal else 'FAILED'),
             'PARADIGM_ENTRY': ('DONE', 'FOUND:%s:%s' % (e['form'], e['note'])),
-            'HA_VOWEL_FIT': ha_check,
-            'NO_TANWIN_BEFORE_PRONOUN': tanwin_check,
-            'HA_VOWEL_FIT_SCOPE_NOTE': ('DONE', 'فحص جزئي: توافق حركة الهاء فقط، لا صلاحية المضيف ولا الحد الصرفي'),
             'HOST_REPRESENTATION': ('DONE', 'FOUND' if partition_ok else 'FAILED'),
             'HOST_IN_WORD_BOUNDARY': ('DONE', _boundary(sy, len(host))),
             'HOST_STANDALONE_SYLLABLES': ('NOT_REQUIRED', 'الحكم لا يشترط تقطيع المضيف وحده'),
-            'CUT_INSIDE_SHADDA': ('DONE', 'CUT_INSIDE' if shadda_cut else 'NOT_INSIDE'),
             'HOST_MORPH_COMPAT': ('NOT_IMPLEMENTED', 'باقي الأصناف: كَ، كُمْ، نَا، نِي، هَا، وغيرها'),
             'PARADIGM_SOURCE': ('NEEDS_SOURCE', PARADIGM['status']),
         }
+        trace.append(_tr('WHOLE_WORD_SYLLABLES', 'PASSED' if legal else 'FAILED'))
+        trace.append(_tr('HOST_REPRESENTATION', 'PASSED' if partition_ok else 'FAILED'))
+        trace.append(_tr('PRONOUN_PARADIGM', 'RECORDED_ONLY', e['form']))
+        # التنوين: شرط بالدليل المعلن على الاسمية
+        t_state, t_ev = tanwin_rule(host)
+        checks['NO_TANWIN_BEFORE_PRONOUN'] = ('DONE' if t_state == 'APPLIED_REJECT' else 'NOT_EVALUATED', t_ev)
+        trace.append(_tr('NO_TANWIN_BEFORE_PRONOUN', t_state, t_ev))
+        if t_state == 'APPLIED_REJECT':
+            trace.append(_tr('NOUN_CLASS_EVIDENCE', 'RECORDED_ONLY', 'TANWIN'))
+        # حركة الهاء: توافق جزئي للمفرد فقط
+        if e['form'] in HA_SINGULAR_FORMS:
+            state, expected, got, ctx = ha_vowel_rule(cells, len(host))
+            if state == 'NOT_APPLICABLE':
+                checks['HA_VOWEL_FIT'] = ('NOT_APPLICABLE', 'الهاء ليست ضمة أو كسرة')
+                trace.append(_tr('HA_VOWEL_HARMONY', 'NOT_APPLICABLE'))
+            else:
+                checks['HA_VOWEL_FIT'] = ('DONE', 'FIT:%s:expected=%s:got=%s:prev=%r' % (state, expected, got, ctx['prev']))
+                trace.append(_tr('HA_VOWEL_HARMONY', 'CONFLICT' if state == 'CONFLICT' else 'PASSED',
+                                 'expected=%s got=%s' % (expected, got)))
+        else:
+            checks['HA_VOWEL_FIT'] = ('NOT_EVALUATED', 'خارج نطاق HA_VOWEL_HARMONY: الجمع والمثنى لم تُوثَّق بعد')
+            trace.append(_tr('HA_VOWEL_HARMONY', 'NOT_EVALUATED', 'OUT_OF_SCOPE'))
+        checks['CUT_INSIDE_SHADDA'] = ('DONE', 'CUT_INSIDE' if shadda_cut else 'NOT_INSIDE')
+        checks['HA_VOWEL_FIT_SCOPE_NOTE'] = ('DONE', 'فحص جزئي: توافق حركة الهاء فقط، لا صلاحية المضيف ولا الحد الصرفي')
+        trace.append(_tr('CUT_INSIDE_SHADDA', 'APPLIED_REJECT' if shadda_cut else 'PASSED'))
         rejects = []
-        conflicts = [] if state != 'CONFLICT' else [
-            'HA_VOWEL_FIT: تعارض بين القاعدة التجريبية والمكتوب؛ لا يُحكم على النص']
-        if tanwin_bad:
-            rejects.append('NO_TANWIN_BEFORE_PRONOUN: المضيف منوّن في آخره')
+        if t_state == 'APPLIED_REJECT':
+            rejects.append('NO_TANWIN_BEFORE_PRONOUN: المضيف منوّن في آخره، والتنوين دليل اسمية معلن')
         if shadda_cut:
-            rejects.append('CUT_INSIDE_SHADDA')
+            rejects.append('CUT_INSIDE_SHADDA: قطع داخل شدة واحدة')
         if not partition_ok:
-            rejects.append('HOST_REPRESENTATION')
+            rejects.append('HOST_REPRESENTATION: فقد أو تكرار في تقسيم الخلايا')
         if not legal:
-            rejects.append('WHOLE_WORD_SYLLABLES')
+            rejects.append('WHOLE_WORD_SYLLABLES: التقطيع الكامل للكلمة فاشل')
         results.append(_result('PRONOUN_SUFFIX[%s]' % e['form'], 'لاحقة خلوية من المورد التجريبي',
                                cells, sy, legal, len(host), _first_text(comps, suffix[0].idx), comps,
-                               [c['id'] for c in range_comps], checks, rejects,
-                               ['WHOLE_WORD_SYLLABLES', 'HOST_REPRESENTATION', 'PARADIGM_ENTRY'],
-                               extra={'conflicts': conflicts, 'stem_slice_identities': [c.identity() for c in cells[1:len(cells) - k]],
-                                      'suffix_cells': k}))
+                               [c['id'] for c in range_comps], checks, rejects, trace,
+                               extra={'stem_slice_identities': [c.identity() for c in cells[1:len(cells) - k]],
+                                      'suffix_cells': k, 'conflicts': [
+                                          'HA_VOWEL_HARMONY: تعارض بين القاعدة التجريبية والمكتوب؛ لا يُحكم على النص']
+                                      if checks.get('HA_VOWEL_FIT', ('', ''))[1].startswith('FIT:CONFLICT') else []}))
     if not results:
+        none_trace = [_tr('WHOLE_WORD_SYLLABLES', 'PASSED' if legal else 'FAILED')]
         checks = {
             'WHOLE_WORD_SYLLABLES': ('DONE', 'FOUND' if legal else 'FAILED'),
             'PARADIGM_ENTRY': ('DONE', 'MISSING_IN_DECLARED_SCOPE'),
             'PARADIGM_SOURCE': ('NEEDS_SOURCE', PARADIGM['status']),
         }
-        rejects = ['NO_CELL_PRONOUN_IN_DECLARED_SCOPE']
-        results.append(_result('PRONOUN_SUFFIX[none]', 'لا لاحقة خلوية في المورد التجريبي',
-                               cells, sy, legal, len(cells) - 1, None, comps, [], checks, rejects,
-                               ['PARADIGM_ENTRY']))
+        rejects = []
+        if PARADIGM['complete_within_scope']:
+            rejects.append('NO_CELL_PRONOUN_IN_DECLARED_SCOPE: لا لاحقة خلوية من المورد المعلن')
+            none_trace.append(_tr('NO_CELL_PRONOUN_IN_DECLARED_SCOPE', 'APPLIED_REJECT'))
+        if not PARADIGM['complete_within_scope']:
+            checks['PARADIGM_ENTRY'] = ('NOT_EVALUATED', 'المورد لا يعلن تغطية النطاق؛ الغياب عنه لا يرفض ولا يثبت')
+        none_res = _result('PRONOUN_SUFFIX[none]', 'لا لاحقة خلوية في المورد التجريبي',
+                           cells, sy, legal, len(cells) - 1, None, comps, [], checks, rejects, none_trace)
+        if not PARADIGM['complete_within_scope'] and not rejects:
+            none_res['verdict'] = 'NOT_EVALUATED'
+        results.append(none_res)
     return results
 
 
 def _waw_hypothesis(word):
-    """واو الجماعة: الشرط أن تنتهي الكلمة بمكوّن واو مدّ يليه ألف صامتة، عبر المكوّنات المكتوبة
-    (لا بمقارنة فهرس آخر محرف). العلامة بعد الألف الصامتة تُحفظ مع مصدرها دون أثر مفترض."""
+    """واو الجماعة: الشرط أن تنتهي الكلمة المكتوبة بمكوّن واو مدّ يليه ألف صامتة، عبر المكوّنات
+    المكتوبة لا بمقارنة فهرس المحارف. العلامة بعد الألف تُحفظ مع مصدرها دون أثر مفترض."""
     cells = build_cells(word)
     legal, sy = _whole_legal(word, cells)
     comps = components(word)
     base = [c for c in comps if c['kind'] != 'MARK']
     final_marks = [c for c in comps if c['kind'] == 'MARK' and c.get('attached_to') is not None]
-    written, range_ids, checks = False, [], {}
+    written, tail = False, []
     if len(base) >= 2 and base[-1]['kind'] == 'SILENT_ALIF' and base[-2]['kind'] == 'MADD' and base[-2]['char'] == 'و':
-        written = True
-        tail = [base[-2], base[-1]]
+        written, tail = True, [base[-2], base[-1]]
     elif base and base[-1]['kind'] == 'MADD' and base[-1]['char'] == 'و':
-        written = True
-        tail = [base[-1]]
-    else:
-        tail = []
+        written, tail = True, [base[-1]]
+    range_ids = []
     if written:
         tail_ids = {c['text_index'] for c in tail}
         range_ids = [c['id'] for c in tail] + [m['id'] for m in final_marks if m['attached_to'] in tail_ids]
-    checks['WHOLE_WORD_SYLLABLES'] = ('DONE', 'FOUND' if legal else 'FAILED')
-    checks['WRITTEN_WAW_MADD_AT_END'] = ('DONE', 'FOUND' if written else 'MISSING_EVIDENCE')
-    trailing = [m for m in final_marks if written and m['attached_to'] == tail[-1]['text_index']] if tail else []
-    checks['FINAL_MARK_ON_SILENT_ALIF'] = ('DONE', 'RECORDED:%s:source=%s:effect=NO_EFFECT_ASSIGNED' % (
-        trailing[0]['char'], trailing[0]['parent'] if 'parent' in trailing[0] else 'MARK@%d' % trailing[0]['text_index'])
-        if trailing else 'NONE')
-    checks['JUNCTION_VOWEL_OBSERVED'] = ('DONE', 'UNASSIGNED:' + str(cells[-1].vowel))
-    checks['JUNCTION_VOWEL_OWNER'] = ('NOT_IMPLEMENTED', None)
-    rejects = [] if written else ['WRITTEN_WAW_MADD_AT_END: لا واو مدّ مكتوبة في نهاية الكلمة']
+    trailing = [m for m in final_marks if written and m['attached_to'] == tail[-1]['text_index']]
+    checks = {
+        'WHOLE_WORD_SYLLABLES': ('DONE', 'FOUND' if legal else 'FAILED'),
+        'WRITTEN_WAW_MADD_AT_END': ('DONE', 'FOUND' if written else 'MISSING_EVIDENCE'),
+        'SILENT_ALIF_IN_RANGE': ('DONE', 'FOUND' if (written and tail[-1]['kind'] == 'SILENT_ALIF') else 'MISSING_EVIDENCE'),
+        'FINAL_MARK_ON_SILENT_ALIF': ('DONE', 'RECORDED:%s:source=MARK@%d:effect=NO_EFFECT_ASSIGNED' % (
+            trailing[0]['char'], trailing[0]['text_index']) if trailing else 'NONE'),
+        'JUNCTION_VOWEL_OBSERVED': ('DONE', 'UNASSIGNED:' + str(cells[-1].vowel)),
+        'JUNCTION_VOWEL_OWNER': ('NOT_IMPLEMENTED', None),
+    }
+    trace = [_tr('WHOLE_WORD_SYLLABLES', 'PASSED' if legal else 'FAILED'),
+             _tr('WRITTEN_WAW_MADD_AT_END', 'PASSED' if written else 'FAILED')]
+    rejects = []
+    if not written:
+        rejects.append('WRITTEN_WAW_MADD_AT_END: لا واو مدّ مكتوبة في نهاية الكلمة')
     if written and not legal:
-        rejects.append('WHOLE_WORD_SYLLABLES')
+        rejects.append('WHOLE_WORD_SYLLABLES: التقطيع الكامل للكلمة فاشل')
     return _result('WAW_ALIF_SUFFIX', 'نطاق مكوّن المدّ والألف الصامتة في النهاية', cells, sy, legal,
-                   None, tail[0]['text_index'] if tail else None, comps, range_ids, checks, rejects,
-                   ['WHOLE_WORD_SYLLABLES', 'WRITTEN_WAW_MADD_AT_END'])
+                   None, tail[0]['text_index'] if tail else None, comps, range_ids, checks, rejects, trace)
 
 
 def probe(word):
