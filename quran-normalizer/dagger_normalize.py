@@ -115,12 +115,29 @@ def normalize_alif_hamza(text, counts):
     return _ALIF_HAMZA.sub(repl, text)
 
 
+WASLA_BY_THIRD_RADICAL = False   # مفتاح: يُفعَّل بعد اعتماد معيار فعل الأمر من المالك
+
+
+def _wasla_vowel(rest):
+    """حركة همزة الوصل بلا حركة مكتوبة: تُضم إن كان الحرف الثالث (الهمزة أولًا) مضمومًا، وتُكسر في غيره، وقبل «ال» فتحة."""
+    letters = list(_LETTER_MARKS.finditer(rest))
+    if not letters or letters[0].group(1) == 'ل':
+        return FATHA
+    if len(letters) < 2:
+        return KASRA
+    return DAMMA if DAMMA in letters[1].group(2) else KASRA
+
+
 def normalize_wasla(text, counts):
     """ٱ في أول الكلمة → ءَ. ٱ داخل الكلمة تُحذف."""
     def repl(m):
         counts['WASLA_TO_HAMZA'] += 1
         after = m.group(1)
-        return HAMZA + ('' if after else FATHA) + after
+        if after:
+            return HAMZA + after
+        if WASLA_BY_THIRD_RADICAL:
+            return HAMZA + _wasla_vowel(m.string[m.end():])
+        return HAMZA + FATHA
     text = _WASLA_INITIAL.sub(repl, text)
     n = len(_WASLA_MID.findall(text))
     if n:
@@ -199,6 +216,8 @@ def split_shadda(text, counts, mushaf=False):
 def normalize_sukun(text, counts):
     """السكون القرآني → عادي؛ كل صامت بلا حركة ولا سكون يُكتب له سكون.
     الألف والى مستثنيتان، والواو بعد ضمة والياء بعد كسرة مدّ، والصامت قبل ألف يأخذ فتحة."""
+    if ' ' in text:                       # كلمتان متصلتان في لفظ واحد (يَا ءَادَمُ): كل جزء على حدة
+        return ' '.join(normalize_sukun(part, counts) for part in text.split(' '))
     text = text.replace(SMALL_SUKUN, SUKUN)
     units = [(m.group(1), m.group(2)) for m in _LETTER_MARKS.finditer(text)]
     out = []
@@ -368,6 +387,20 @@ def join_split_maqsura(words, counts=None):
     return out
 
 
+_VOCATIVE_YA = re.compile('^\u064a\u064e\u0670\u0653\u0640*')
+
+def normalize_vocative_ya(text, counts):
+    """يَٰٓـَٔادَمُ = يَا + آدَمُ: حرف النداء «يَٰٓ» يُفصل كلفظة مستقلة، وتبقى الهمزة لقاعدة الهمزة."""
+    m = _VOCATIVE_YA.match(text)
+    if not m:
+        return text
+    counts['VOCATIVE_YA_SPLIT'] += 1
+    rest = text[m.end():]
+    if rest.startswith(FATHA + '\u0654' + ALIF):      # الهمزة على الألف بعد التطويل: ءَ + ا
+        rest = HAMZA + FATHA + ALIF + rest[3:]
+    return 'يَا ' + rest
+
+
 def normalize(text, counts=None, mushaf=False):
     """يعيد النص الموحَّد، أو None للفظ الجلالة (مستثنى). الحروف المقطعة لا تُستثنى."""
     counts = Counter() if counts is None else counts
@@ -376,6 +409,7 @@ def normalize(text, counts=None, mushaf=False):
         return None
     if is_constant(text):
         counts['MUQATTAAT'] += 1            # لا تُستثنى: تُطبَّع وتُقطَّع مثل غيرها
+    text = normalize_vocative_ya(text, counts)
     text = normalize_quran_marks(text, counts)
     text = normalize_article(text, counts)
     text = normalize_alif_hamza(text, counts)
