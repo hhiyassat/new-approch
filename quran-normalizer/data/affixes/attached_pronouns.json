@@ -1,0 +1,294 @@
+{
+  "resource": "attached_pronouns",
+  "version": "0.1-compiled",
+  "source_status": "COMPILED_NOT_VERIFIED_AGAINST_PRIMARY_TEXT",
+  "scope": "الضمائر المتصلة المرفوعة والمنصوبة والمجرورة بصيغتها الخطية المذكورة هنا فقط. لا يشمل نون التوكيد، ولا علامات الأفعال المعتلة، ولا اللواحق الاسمية الأخرى.",
+  "coverage_declared_complete_within_scope": false,
+  "coverage_statement": "الجدول تجريبي؛ لم يُثبت اكتماله بنص أولي. الرفض داخل النطاق يبقى معلَّمًا تجريبيًا.",
+  "sources_consulted": [
+    {
+      "title": "الضمير المتصل في العربية (تلخيص تعليمي)",
+      "url": "https://www.alukah.net/literature_language/1179/122799/",
+      "kind": "secondary"
+    },
+    {
+      "title": "ضمایر متصل در عربی (توضيح تعليمي)",
+      "url": "https://blog.faradars.org/%D8%B6%D9%85%D8%A7%DB%8C%D8%B1-%D9%85%D8%AA%D8%B5%D9%84-%D8%AF%D8%B1-%D8%B9%D8%B1%D8%A8%DB%8C/",
+      "kind": "secondary"
+    },
+    {
+      "title": "إعراب الضمائر المتصلة (تمارين)",
+      "url": "https://www.proprofs.com/quiz-school/ar/story.php?title=mjm1mjq3mq6plg",
+      "kind": "secondary"
+    }
+  ],
+  "primary_reference_required": "يُطلب مرجع نحوي أولي يُحدَّد باسمه وصفحته لتأكيد كل صيغة قبل تحويل الحالة إلى VERIFIED.",
+  "entries": [
+    {
+      "form": "تُ",
+      "type": "cell",
+      "slot": "رفع",
+      "person": "1",
+      "number": "sg",
+      "gender": "-",
+      "note": "تاء المتكلم",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "تَ",
+      "type": "cell",
+      "slot": "رفع",
+      "person": "2",
+      "number": "sg",
+      "gender": "m",
+      "note": "تاء المخاطب",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "تِ",
+      "type": "cell",
+      "slot": "رفع",
+      "person": "2",
+      "number": "sg",
+      "gender": "f",
+      "note": "تاء المخاطبة",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "تُمَا",
+      "type": "cell",
+      "slot": "رفع",
+      "person": "2",
+      "number": "du",
+      "gender": "-",
+      "note": "تاء المخاطبين",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "تُمْ",
+      "type": "cell",
+      "slot": "رفع",
+      "person": "2",
+      "number": "pl",
+      "gender": "m",
+      "note": "تاء المخاطبين جمع",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "تُنَّ",
+      "type": "cell",
+      "slot": "رفع",
+      "person": "2",
+      "number": "pl",
+      "gender": "f",
+      "note": "تاء المخاطبات",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "نَا",
+      "type": "cell",
+      "slot": "رفع",
+      "person": "1",
+      "number": "pl",
+      "gender": "-",
+      "note": "نا الفاعلين",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "نَ",
+      "type": "cell",
+      "slot": "رفع",
+      "person": "3",
+      "number": "pl",
+      "gender": "f",
+      "note": "نون النسوة",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "يَ",
+      "type": "cell",
+      "slot": "رفع",
+      "person": "2",
+      "number": "sg",
+      "gender": "f",
+      "note": "ياء المخاطبة، الحركة هنا لا تُعد مشاهدة أصلية",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "هُ",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "3",
+      "number": "sg",
+      "gender": "m",
+      "note": "هاء الغيبة",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "هَا",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "3",
+      "number": "sg",
+      "gender": "f",
+      "note": "هاء الغيبة للمؤنث",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "هُمَا",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "3",
+      "number": "du",
+      "gender": "-",
+      "note": "هما",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "هُمْ",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "3",
+      "number": "pl",
+      "gender": "m",
+      "note": "هم",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "هُنَّ",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "3",
+      "number": "pl",
+      "gender": "f",
+      "note": "هن",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "هِ",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "3",
+      "number": "sg",
+      "gender": "m",
+      "note": "هاء الغائب المكسورة (صورة HA_VOWEL_HARMONY)",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "هِمَا",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "3",
+      "number": "du",
+      "gender": "-",
+      "note": "هِما (صورة HA_VOWEL_HARMONY)",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "هِمْ",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "3",
+      "number": "pl",
+      "gender": "m",
+      "note": "هِم (صورة HA_VOWEL_HARMONY)",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "هِنَّ",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "3",
+      "number": "pl",
+      "gender": "f",
+      "note": "هِنّ (صورة HA_VOWEL_HARMONY)",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "كَ",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "2",
+      "number": "sg",
+      "gender": "m",
+      "note": "كاف الخطاب",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "كِ",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "2",
+      "number": "sg",
+      "gender": "f",
+      "note": "كاف الخطاب للمؤنث",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "كُمَا",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "2",
+      "number": "du",
+      "gender": "-",
+      "note": "كما",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "كُمْ",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "2",
+      "number": "pl",
+      "gender": "m",
+      "note": "كم",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "كُنَّ",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "2",
+      "number": "pl",
+      "gender": "f",
+      "note": "كن",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "نِي",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "1",
+      "number": "sg",
+      "gender": "-",
+      "note": "ني الوقاية وياء المتكلم",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "نَا",
+      "type": "cell",
+      "slot": "نصب/جر",
+      "person": "1",
+      "number": "pl",
+      "gender": "-",
+      "note": "نا المفعولين",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "form": "ُوا",
+      "type": "component",
+      "slot": "رفع",
+      "person": "3",
+      "number": "pl",
+      "gender": "m",
+      "note": "واو الجماعة: تُفحص في فرضية الواو وحدها",
+      "verification": "UNVERIFIED"
+    }
+  ],
+  "primary_reference_status": {
+    "target": "شرح ابن عقيل على ألفية ابن مالك، باب الضمير المتصل البارز",
+    "reached": false,
+    "blocker": "تعذّر الوصول إلى النص الأولي: shamela.ws غير مسموح في شبكة الجلسة (ENOTFOUND)، وبحث الويب أعاد مصادر ثانوية فقط",
+    "pages_cited": []
+  }
+}
