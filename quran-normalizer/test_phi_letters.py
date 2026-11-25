@@ -8,12 +8,30 @@ import check_operator_rows as C
 L = C.load_phi()
 
 def test_gate_still_rejects_original_forms():
-    for w in ('مِاْئَةَ', 'مِئَةَ'):
+    for w in ('مِاْئَةَ',):   # الألف بلا حامل ما زالت مرفوضة؛ «ئ» صارت معروفة (SLG)
         try:
             build_cells(w)
         except ValueError:
             continue
         raise AssertionError(f'النموذج يجب ألا يبني {w} مباشرة')
+
+def test_hamza_seat_is_consonant_not_madd():
+    # شِئْتُمَا = شِئْ · تُ · مَا = CVC.CV.CVV ، والهمزة صامت على الكرسي لا ياء مدّ
+    import copy
+    from gate import syllabify
+    c = build_cells('شِئْتُمَا')
+    sy, _ = syllabify(copy.deepcopy(c))
+    assert [x['shape'] for x in sy] == ['CVC', 'CV', 'CVV'], [x['shape'] for x in sy]
+    assert c[1].carrier == 'ء' and c[1].vowel is None
+
+def test_mutation_yaa_madd_must_fail():
+    # إفساد: لو قُرئت الهمزة ياء مدّ فإن شِئْ تصير CVV، ويجب أن يفشل الاختبار
+    import copy
+    from gate import syllabify
+    mutated = build_cells('شِئْتُمَا')
+    mutated[1].carrier = 'ي'; mutated[1].vowel = 'i'
+    sy, _ = syllabify(copy.deepcopy(mutated))
+    assert [x['shape'] for x in sy] != ['CVC', 'CV', 'CVV']
 
 def test_stripped_forms_build_and_match_skeleton():
     assert C.strip_phi('مِاْئَةَ', L) == C.strip_phi('مِئَةَ', L) == 'مِةَ'

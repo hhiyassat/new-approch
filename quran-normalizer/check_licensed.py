@@ -31,8 +31,25 @@ def tokens(word):
     """→ قائمة رموز: ('C',ch) ('V',x) ('VV',x) ('R',ch) (بقايا)"""
     toks = []
     us = units(word)
+    skip = set()
     for i, (b, marks) in enumerate(us):
+        if i in skip:
+            continue
         ms = ''.join(marks)
+        nxt = us[i + 1][0] if i + 1 < len(us) else None
+        if b in CONS and nxt in ALIFS and ('\u064B' in ms or '\u08F0' in ms):
+            # تنوين الفتح مع ألف مكتوبة بعده: وظيفة الألف غير مثبتة بعقد، فلا تُنتج مدًّا مرخّصًا (SLG)
+            toks.append(('C', b))
+            toks.append(('PENDING', 'TANWIN_FATH_ALIF'))
+            skip.add(i + 1)
+            continue
+        if (b in ('ي', 'و') and '\u0654' in ms) or b in ('\u0626', '\u0624'):   # الهمزة على نبرة: ء صامت على الكرسي، لا مدّ
+            toks.append(('C', 'ء'))
+            ms = ms.replace('\u0654', '')
+            vow = next((v for v in (FATHA, DAMMA, KASRA) if v in ms), None)
+            if vow:
+                toks.append(('V', {FATHA: 'a', DAMMA: 'u', KASRA: 'i'}[vow]))
+            continue
         vow = next((v for v in (FATHA, DAMMA, KASRA) if v in ms), None)
         tw = next((TANWIN[t] for t in TANWIN if t in ms), None)
         v = vow and {FATHA: 'a', DAMMA: 'u', KASRA: 'i'}[vow] or tw

@@ -71,7 +71,7 @@ def test_function_is_undecided_without_article_evidence():
 
 def test_unreadable_operand_suspends_the_relation():
     # معيار ٣: إذا تعذّرت هوية الطرف الآخر تُعلَّق العلاقة ولا تُخمَّن
-    rows = [t for t in T.tags_for_word('إِنَّ', 'يُؤۡمِنُونَ') if t[0] == 'معمول']
+    rows = [t for t in T.tags_for_word('إِنَّ', 'مَجۡرٜهَا') if t[0] == 'معمول']
     assert rows and all(t[5] == 'SUSPENDED_OPERAND_UNREADABLE' for t in rows)
 
 

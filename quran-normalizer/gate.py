@@ -176,6 +176,13 @@ def build_cells(word):
                 cells.append(_cell_from_marks(len(cells), ch, marks, (i, j)))
             i = j
             continue
+        if ch in ('\u0626', '\u0624'):            # ئ ؤ المركّبتان: الهمزة على الكرسي (ء صامت)
+            marks, j = _marks_after(word, i + 1)
+            c = _cell_from_marks(len(cells), 'ء', marks, (i, j))
+            c.flags.append('HAMZA_SEAT_COMPOSED')
+            cells.append(c)
+            i = j
+            continue
         raise ValueError(f'رمز غير مدعوم {ch!r} عند {i} في {word!r}')
     if elided and cells:
         cells[0].flags.append('SOLAR_LAM_ELIDED')
@@ -215,7 +222,13 @@ def _marks_after(word, j):
 
 
 def _cell_from_marks(idx, carrier, marks, span):
+    # الهمزة المكتوبة على نبرة (ي/و + ٔ): الصامت ء على الكرسي، والكرسي لا صامت له
+    seat_hamza = carrier in ('ي', 'و') and HAMZA_ABOVE in marks
+    if seat_hamza:
+        carrier = 'ء'
     c = Cell(idx, carrier, span=span)
+    if seat_hamza:
+        c.flags.append('HAMZA_SEAT_' + ('YA' if carrier == 'ء' and span and False else 'SEAT'))
     for m in marks:
         if m in TANWIN_OF:
             c.vowel = TANWIN_OF[m]

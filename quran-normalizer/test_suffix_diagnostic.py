@@ -27,7 +27,7 @@ def test_no_ending_no_candidate():
 
 
 def test_unsupported_glyph_is_reported_not_raised():
-    d = diagnose('يُؤۡمِنُونَ')
+    d = diagnose('مَجۡرٜىٰهَا')
     assert d['status'] == 'UNSUPPORTED_GLYPH' and d['executed_cut'] is False
 
 

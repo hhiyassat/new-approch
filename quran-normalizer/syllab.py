@@ -17,11 +17,18 @@ def _render_nuc(nuc):
     return VOW.get(nuc, '')
 
 
+import re as _re
+_TANWIN_FATH_ALIF = _re.compile('[\u064B\u08F0][\u0627\u0670\u0653]*\u0627|[\u064B\u08F0]\u0627')
+
+
 def syllables(word):
     """→ (المقاطع المرسومة، الأشكال، المخالفات) أو None للفظ الجلالة/المقطعات."""
     if is_divine(word):
         return None                    # لفظ الجلالة مستثنى
     norm = normalize(word, mushaf=True)
+    if _TANWIN_FATH_ALIF.search(word):
+        # تنوين الفتح بعده ألف مكتوبة: وظيفة الألف غير مثبتة بعقد، فتُصدر طبقة التقطيع حالة عدم الحسم لا مدًّا
+        return [], [], [('PENDING', 'TANWIN_FATH_ALIF')], norm
     toks = cl.tokens(norm)
     # نعيد التقطيع مع الأشكال وبيانات كل مقطع
     sy, bad = [], []
