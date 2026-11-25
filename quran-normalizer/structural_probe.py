@@ -31,6 +31,15 @@ RULES = {
     'PREFIX_LETTER_SET': {'basis': 'قائمة سوابق المضارعة في الرسم، غير موثّقة بمرجع أولي', 'status': 'EXPERIMENTAL'},
     'HAMZA_SEAT': {'basis': 'لا قاعدة موثّقة؛ الهمزة تُسجَّل فقط', 'status': 'UNRESOLVED'},
     'PRONOUN_PARADIGM': {'basis': 'جدول مُجمَّع من مصادر ثانوية، غير موثّق بنص أولي', 'status': 'EXPERIMENTAL'},
+    'NO_TANWIN_BEFORE_PRONOUN': {
+        'text': 'لا يتصل ضمير متصل بمضيف منوّن في آخره؛ التنوين لا يُكتب قبل الضمير المتصل، فلا يجتمع معه.',
+        'scope': 'الأسماء المعربة فقط، مع الضمائر المتصلة الخلوية. لا يشمل الأفعال، ولا يحكم على الأفعال.',
+        'evidence': 'قاعدة نحوية عامة في تعليم العربية (كِتَابُهُ، لا *كِتَابٌهُ). لم تُثبت بنص أولي بعد.',
+        'accept_example': 'كِتَابُهُ: المضيف كِتَابُ غير منوّن.',
+        'reject_example': 'كِتَابٌهُ: المضيف منوّن بالضمة في آخره.',
+        'status': 'GENERAL_GRAMMAR_UNVERIFIED',
+        'nature': 'شرط اتصال للأسماء، وليس فحص توافق كامل مع الفعل',
+    },
     'HA_VOWEL_HARMONY': {
         'text': 'في الهاء المفردة «هُ/هِ»: إذا كان الصوت المباشر قبل الهاء كسرةً أو ياءً ساكنةً فالهاء مكسورة، وإلا فمضمومة. '
                 'لا يُتجاوز الصامت الساكن بحثًا عن حركة سابقة، فالنون في «مِنْهُ» تُعامَل بوصفها غير كسرة.',
@@ -221,6 +230,9 @@ def _pronoun_hypotheses(word):
         tail_owners = {c.idx for c in suffix}
         range_comps = [c for c in comps if c['owner_cell'] in tail_owners]     # كل مكوّنات اللاحقة، بما فيها المدّ
         shadda_cut = _cut_inside_shadda(cells, len(host))
+        host_last = cells[len(host) - 1] if host else None
+        tanwin_bad = bool(host_last and host_last.tanwin)
+        tanwin_check = ('DONE', 'TANWIN_BEFORE_PRONOUN' if tanwin_bad else 'NO_TANWIN_ON_HOST')
         if e['form'] in HA_SINGULAR_FORMS:
             state, expected, got, ctx = ha_vowel_rule(cells, len(host))
             if state == 'NOT_APPLICABLE':
@@ -234,6 +246,7 @@ def _pronoun_hypotheses(word):
             'WHOLE_WORD_SYLLABLES': ('DONE', 'FOUND' if legal else 'FAILED'),
             'PARADIGM_ENTRY': ('DONE', 'FOUND:%s:%s' % (e['form'], e['note'])),
             'HA_VOWEL_FIT': ha_check,
+            'NO_TANWIN_BEFORE_PRONOUN': tanwin_check,
             'HA_VOWEL_FIT_SCOPE_NOTE': ('DONE', 'فحص جزئي: توافق حركة الهاء فقط، لا صلاحية المضيف ولا الحد الصرفي'),
             'HOST_REPRESENTATION': ('DONE', 'FOUND' if partition_ok else 'FAILED'),
             'HOST_IN_WORD_BOUNDARY': ('DONE', _boundary(sy, len(host))),
@@ -245,6 +258,8 @@ def _pronoun_hypotheses(word):
         rejects = []
         conflicts = [] if state != 'CONFLICT' else [
             'HA_VOWEL_FIT: تعارض بين القاعدة التجريبية والمكتوب؛ لا يُحكم على النص']
+        if tanwin_bad:
+            rejects.append('NO_TANWIN_BEFORE_PRONOUN: المضيف منوّن في آخره')
         if shadda_cut:
             rejects.append('CUT_INSIDE_SHADDA')
         if not partition_ok:

@@ -294,6 +294,22 @@ def test_verify_rejects_unknown_key_and_dropped_component_even_if_text_same():
     assert P.verify(cert2, w) != []
 
 
+def test_tanwin_host_rejects_pronoun_accept_control_passes():
+    # قبول: كِتَابُهُ (مضيف غير منوّن). رفض: كِتَابٌهُ (مضيف منوّن في آخره)
+    ok = _ha('كِتَابُهُ', 'هُ')
+    assert ok['structural']['checks']['NO_TANWIN_BEFORE_PRONOUN'][1] == 'NO_TANWIN_ON_HOST'
+    assert ok['verdict'] == 'STRUCTURAL_OPEN'
+    bad = _ha('كِتَابٌهُ', 'هُ')
+    assert bad['structural']['checks']['NO_TANWIN_BEFORE_PRONOUN'][1] == 'TANWIN_BEFORE_PRONOUN'
+    assert bad['verdict'] == 'STRUCTURAL_REJECTED'
+    assert any('NO_TANWIN_BEFORE_PRONOUN' in r for r in bad['structural']['rejections'])
+
+
+def test_verb_host_tanwin_rule_does_not_reject_verb_forms():
+    # الأفعال لا تُنوَّن؛ الشرط لا يحكم عليها: نَكْتُبُهُ تبقى مفتوحة
+    assert _ha('نَكْتُبُهُ', 'هُ')['verdict'] == 'STRUCTURAL_OPEN'
+    assert 'NO_TANWIN_BEFORE_PRONOUN' in P.RULES
+
 if __name__ == '__main__':
     fails = 0
     for name, fn in list(globals().items()):
