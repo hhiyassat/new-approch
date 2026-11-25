@@ -41,10 +41,17 @@ def certify(raw):
         if c.long and c.vowel is None:
             problems.append(f'الخلية {c.idx} الساكنة (الهمزة الصامت) صارت مدًّا')   # المدّ على حركة لها مسموح
     sy, bad = syllabify(copy.deepcopy(cells))
-    covered = [i for x in sy for i in x['cells']]
-    if sorted(covered) != list(range(len(cells))) or len(covered) != len(set(covered)):
+    if bad:
+        problems.append(f'بقايا في التقطيع تمنع الشهادة: {bad[:1]}')
+    if not coverage_ok(sy, len(cells)):
         problems.append('المقاطع لا تغطي الخلايا بترتيبها دون فقد أو تكرار')
     return {'raw': raw, 'norm': norm, 'seats': len(seat_cells), 'ok': not problems, 'problems': problems}
+
+
+def coverage_ok(sy, n):
+    """ترتيب الخلايا نفسه: ما تغطيه المقاطع بالتسلسل يساوي 0..n-1 تمامًا."""
+    seq = [i for x in sy for i in x['cells']]
+    return seq == list(range(n))
 
 if __name__ == '__main__':
     import sys

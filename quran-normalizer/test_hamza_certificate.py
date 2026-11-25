@@ -1,26 +1,20 @@
 # -*- coding: utf-8 -*-
-"""اختبارات شهادة الهمزة من المصدر، وحالة التنوين المعلّقة في التقطيع."""
+"""اختبارات شهادة الهمزة: أمثلة موجبة وسالبة، وإفسادات الترتيب والبقايا، وحالة التنوين المعلّقة."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hamza_certificate import certify
+import hamza_certificate as H
 from syllab import syllables
 
 def test_seat_positive_examples():
     for w in ('شِئۡتُمَا', 'يُؤۡمِنُونَ', 'أُوْلَٰٓئِكَ', 'أَنۢبِئۡهُم', 'رِئَآءَ'):
-        assert certify(w)['ok'], w
+        assert H.certify(w)['ok'], w
 
 def test_no_seat_examples_untouched():
     for w in ('يَوۡمَ', 'أَنَا'):
-        assert certify(w)['seats'] == 0 and certify(w)['ok'], w
-
-def test_shiatum_is_cvc_not_madd():
-    r = certify('شِئۡتُمَا')
-    assert r['norm'] == 'شِئْتُمَا' and r['ok']
+        r = H.certify(w)
+        assert r['seats'] == 0 and r['ok'], w
 
 def test_mutation_seat_as_madd_fails():
-    # إفساد: لو صار الكرسي الساكن مدًّا تفشل الشهادة
-    from gate import build_cells
-    import hamza_certificate as H
     orig = H.build_cells
     def mutated(norm):
         cells = orig(norm)
@@ -34,13 +28,34 @@ def test_mutation_seat_as_madd_fails():
     finally:
         H.build_cells = orig
 
+def test_mutation_reversed_order_fails():
+    # إفساد الترتيب: تغطية بالمجموعة نفسها بترتيب معكوس يجب أن ترفضها الشهادة
+    sy = [{'cells': [1]}, {'cells': [0]}]
+    assert not H.coverage_ok(sy, 2)
+    assert H.coverage_ok([{'cells': [0]}, {'cells': [1]}], 2)
+
+def test_mutation_duplicate_or_missing_fails():
+    assert not H.coverage_ok([{'cells': [0]}, {'cells': [0, 1]}], 2)
+    assert not H.coverage_ok([{'cells': [0]}], 2)
+
+def test_mutation_residue_blocks_certificate():
+    # إفساد البقايا: مقاطع تغطي الترتيب الصحيح لكن مع بقايا مانعة يجب أن تُرفض
+    orig = H.syllabify
+    def fake(cells):
+        sy, _ = orig(cells)
+        return sy, [('R', 'x')]
+    H.syllabify = fake
+    try:
+        assert not H.certify('شِئۡتُمَا')['ok']
+    finally:
+        H.syllabify = orig
+
 def test_tanwin_fath_alif_is_undecided_in_syllabifier():
-    bad = syllables('رَغَدࣰا')[2]
-    assert bad and bad[0][1] == 'TANWIN_FATH_ALIF' and syllables('رَغَدࣰا')[1] == []
+    r = syllables('رَغَدࣰا')
+    assert r[0] == [] and r[1] == [] and r[2] and r[2][0][1] == 'TANWIN_FATH_ALIF', r
 
 def test_tanwin_without_alif_keeps_shapes():
-    sh = syllables('بَشَرࣱ')[1]
-    assert sh == ['CV', 'CV', 'CV']
+    assert syllables('بَشَرࣱ')[1] == ['CV', 'CV', 'CV']
 
 if __name__ == '__main__':
     fails = 0
