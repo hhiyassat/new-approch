@@ -1,0 +1,82 @@
+# -*- coding: utf-8 -*-
+"""اختبارات أمر التشغيل الواحد: عدّ الحالات، والنص غير المشكول، والرمز غير المدعوم، والاتساق،
+وإعادة التحقق من certificates.jsonl، والإفساد."""
+import sys, os, json, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import run_structural as R
+import structural_probe as P
+
+FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tests_fixtures', 'sura2_sample.tsv')
+
+
+def _run():
+    out = tempfile.mkdtemp(prefix='runstruct_')
+    summary = R.run(FIX, 2, out)
+    return out, summary
+
+
+def test_run_counts_unvocalized_and_unsupported_without_judgement():
+    out, s = _run()
+    expected = sum(len(R.join_split_maqsura(line.rstrip('\n').split('\t')[2].split()))
+                   for line in open(FIX, encoding='utf-8') if line.strip())
+    assert s['words'] == expected                    # عدّ مستقل من الملف نفسه
+    assert s['unvocalized'] == 1          # الم
+    assert s['unsupported'] == 1          # مِاْئَةَ: الألف بلا حامل في الرمز المدعوم
+    assert s['inconsistent'] == 0
+    assert s['licensed'] == 0
+
+
+def test_occurrence_table_has_every_word_and_hypothesis_rows():
+    out, s = _run()
+    occ = open(os.path.join(out, 'structural_occurrences.tsv'), encoding='utf-8').read().splitlines()
+    assert len(occ) - 1 == s['words']
+    hyp = open(os.path.join(out, 'structural_hypotheses.tsv'), encoding='utf-8').read().splitlines()
+    assert 'occurrence_id' in hyp[0] and 'verdict' in hyp[0]
+    assert all(line.count('\t') == hyp[0].count('\t') for line in hyp)   # كل صف بالأعمدة نفسها
+
+
+def test_no_licensed_verdict_in_outputs():
+    out, _ = _run()
+    text = open(os.path.join(out, 'structural_hypotheses.tsv'), encoding='utf-8').read()
+    assert 'LICENSED' not in text
+
+
+def test_reverify_jsonl_passes_then_detects_tamper():
+    out, _ = _run()
+    words = {}
+    for line in open(FIX, encoding='utf-8'):
+        s, ay, text = line.rstrip('\n').split('\t')
+        for i, w in enumerate(R.join_split_maqsura(text.split()), 1):
+            words[f'{s}:{ay}:{i}'] = w
+    n, bad = R.verify_jsonl(os.path.join(out, 'certificates.jsonl'), words)
+    assert n > 0 and bad == []
+    # إفساد: تغيير الكلمة المسجّلة في سجل واحد يجب أن يُكشف
+    tampered = os.path.join(out, 'tampered.jsonl')
+    lines = open(os.path.join(out, 'certificates.jsonl'), encoding='utf-8').read().splitlines()
+    rec = json.loads(lines[0])
+    rec['certificate']['word'] = rec['certificate']['word'] + 'ً'
+    lines[0] = json.dumps(rec, ensure_ascii=False)
+    open(tampered, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    _, bad2 = R.verify_jsonl(tampered, words)
+    assert rec['occurrence_id'] in bad2
+
+
+def test_consistency_detects_verdict_without_reason():
+    cert = P.certificate('كِتَابٌهُ')
+    for h in cert['hypotheses']:
+        if h['verdict'] == 'STRUCTURAL_REJECTED':
+            h['structural']['rejections'] = []
+            break
+    assert any(e.startswith('REJECTED_WITHOUT_REASON') for e in R.consistency_errors(cert, 'كِتَابٌهُ'))
+
+
+if __name__ == '__main__':
+    fails = 0
+    for name, fn in list(globals().items()):
+        if name.startswith('test_') and callable(fn):
+            try:
+                fn(); print('PASS', name)
+            except Exception as e:
+                fails += 1; print('FAIL', name, type(e).__name__, str(e)[:200])
+    print('ALL PASS' if not fails else f'{fails} FAILED')
+    sys.exit(1 if fails else 0)
