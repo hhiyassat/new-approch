@@ -45,6 +45,39 @@ def consistency_errors(cert, word):
     return errs
 
 
+VERB_HOST_DEFERRAL = [
+    'VERB_FORM_IDENTITY: NEEDS_LEXICON (تحديد صيغة الفعل الصرفية يحتاج معجمًا؛ لا جدول صيغ في المستودع)',
+    'VERB_HOST_RULE_TABLE: NEEDS_SOURCE (قواعد اتصال اللاحقة بالفعل حسب الصيغة لم تُوثَّق بنص أولي)',
+]
+
+
+def pair_rows(sura, ayah, idx, word, cert):
+    """فحص السابقة والجذع واللاحقة معًا على الخلايا نفسها، دون تقطيع الجذع وحده ودون تسمية جذر.
+    الحكم المجمّع: مرفوض إذا رُفض أحد أطرافه، وإلا مفتوح مع تأجيل صيغة الفعل وجدول القواعد بسببهما."""
+    occ = f'{sura}:{ayah}:{idx}'
+    hyps = cert['hypotheses']
+    pre = [h for h in hyps if h['hypothesis'] == 'PRESENT_PREFIX']
+    suf = [h for h in hyps if h['hypothesis'].startswith('PRONOUN_SUFFIX[') and 'none' not in h['hypothesis']]
+    rows = []
+    for p in pre:
+        for s in suf:
+            stem = s['structural'].get('stem_slice_identities')
+            if stem is None:
+                continue
+            rejected = p['verdict'] == 'STRUCTURAL_REJECTED' or s['verdict'] == 'STRUCTURAL_REJECTED'
+            reasons = (p['structural']['rejections'] + s['structural']['rejections']) if rejected else []
+            rows.append({
+                'occurrence_id': occ, 'raw': word,
+                'prefix_verdict': p['verdict'], 'suffix': s['hypothesis'], 'suffix_verdict': s['verdict'],
+                'stem_identities': ' '.join(f'{c[0]}{c[1] or ""}{"ْ" if c[2] else ""}' for c in stem),
+                'pair_verdict': 'STRUCTURAL_REJECTED' if rejected else 'STRUCTURAL_OPEN',
+                'pair_reasons': ' | '.join(reasons),
+                'deferred': ' | '.join(VERB_HOST_DEFERRAL) if not rejected else '',
+                'license': 'NOT_AVAILABLE',
+            })
+    return rows
+
+
 def word_rows(sura, ayah, idx, word, cert, errs):
     occ = f'{sura}:{ayah}:{idx}'
     rows = []
@@ -73,7 +106,8 @@ def word_rows(sura, ayah, idx, word, cert, errs):
 
 def run(tsv, sura_filter, out_dir, jsonl_path=None):
     os.makedirs(out_dir, exist_ok=True)
-    rows_word, rows_hyp, certs = [], [], []
+    rows_word, rows_hyp, rows_pair, certs = [], [], [], []
+    raw_tokens = after_join = 0
     counts = {'words': 0, 'unvocalized': 0, 'unsupported': 0, 'verdicts': {}, 'inconsistent': 0}
     t0 = time.time()
     with open(tsv, encoding='utf-8') as f:
@@ -81,7 +115,9 @@ def run(tsv, sura_filter, out_dir, jsonl_path=None):
     for sura, ayah, text in verses:
         if sura_filter and sura != str(sura_filter):
             continue
+        raw_tokens += len(text.split())
         words = join_split_maqsura(text.split())
+        after_join += len(words)
         for i, word in enumerate(words, 1):
             counts['words'] += 1
             occ = f'{sura}:{ayah}:{i}'
@@ -103,6 +139,7 @@ def run(tsv, sura_filter, out_dir, jsonl_path=None):
             for h in cert['hypotheses']:
                 counts['verdicts'][h['verdict']] = counts['verdicts'].get(h['verdict'], 0) + 1
             rows_hyp.extend(word_rows(sura, ayah, i, word, cert, errs))
+            rows_pair.extend(pair_rows(sura, ayah, i, word, cert))
             rows_word.append({'occurrence_id': occ, 'raw': word, 'status': 'ANALYSED',
                               'consistency': 'OK' if not errs else 'ERRORS',
                               'hypotheses': len(cert['hypotheses']),
@@ -123,10 +160,13 @@ def run(tsv, sura_filter, out_dir, jsonl_path=None):
             w.writeheader(); w.writerows(rows)
     _write('structural_occurrences.tsv', rows_word)
     _write('structural_hypotheses.tsv', rows_hyp)
+    _write('structural_pairs.tsv', rows_pair)
     with open(os.path.join(out_dir, 'certificates.jsonl'), 'w', encoding='utf-8') as f:
         for c in certs:
             f.write(json.dumps(c, ensure_ascii=False) + '\n')
-    summary = dict(counts, seconds=round(time.time() - t0, 2), sura=sura_filter, source=os.path.basename(tsv),
+    summary = dict(counts, pairs=len(rows_pair), seconds=round(time.time() - t0, 2), sura=sura_filter, source=os.path.basename(tsv),
+                   source_sha256=__import__('hashlib').sha256(open(tsv, 'rb').read()).hexdigest(),
+                   raw_split_tokens=raw_tokens, tokens_after_join=after_join,
                    rules_version=P.RULES_VERSION, rules_sha256=P._sha(P.RULES),
                    resource_sha256=P.PARADIGM['sha256'], licensed=0)
     with open(os.path.join(out_dir, 'summary.json'), 'w', encoding='utf-8') as f:

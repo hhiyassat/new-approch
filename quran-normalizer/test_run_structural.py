@@ -70,6 +70,24 @@ def test_consistency_detects_verdict_without_reason():
     assert any(e.startswith('REJECTED_WITHOUT_REASON') for e in R.consistency_errors(cert, 'كِتَابٌهُ'))
 
 
+def test_pair_layer_keeps_open_with_deferral_and_rejects_when_a_side_rejects():
+    import run_structural as RS
+    cert = P.certificate('نَكْتُبُهُمَا')
+    rows = RS.pair_rows('2', '1', 1, 'نَكْتُبُهُمَا', cert)
+    assert len(rows) == 1 and rows[0]['pair_verdict'] == 'STRUCTURAL_OPEN'
+    assert 'VERB_FORM_IDENTITY' in rows[0]['deferred'] and 'VERB_HOST_RULE_TABLE' in rows[0]['deferred']
+    assert rows[0]['stem_identities'].startswith('ك')
+    rej = RS.pair_rows('2', '1', 1, 'كَتَبْتُ', P.certificate('كَتَبْتُ'))
+    assert rej and all(r['pair_verdict'] == 'STRUCTURAL_REJECTED' and r['deferred'] == '' for r in rej)
+
+
+def test_pairs_never_license():
+    import run_structural as RS
+    for w in ('نَكْتُبُهُمَا', 'كَتَبْتُ', 'مِنْهُ'):
+        for r in RS.pair_rows('2', '1', 1, w, P.certificate(w)):
+            assert r['license'] == 'NOT_AVAILABLE' and r['pair_verdict'] != 'LICENSED'
+
+
 if __name__ == '__main__':
     fails = 0
     for name, fn in list(globals().items()):
