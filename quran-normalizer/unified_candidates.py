@@ -93,6 +93,7 @@ def _cand(cells, comps, pre, mid, suf, kind):
         'prefix': _source(pre), 'remainder': _source(mid), 'suffix': _source(suf),
         'prefix_ids': [c['id'] for c in pre], 'remainder_ids': [c['id'] for c in mid],
         'suffix_ids': [c['id'] for c in suf],
+        'prefix_owners': sorted({c['owner_cell'] for c in pre}), 'suffix_owners': sorted({c['owner_cell'] for c in suf}),
         'verdict': 'REJECTED' if reasons else 'OPEN',
         'reasons': reasons, 'pending': sorted(set(pending)), 'checks': checks,
     }
@@ -101,7 +102,9 @@ def _cand(cells, comps, pre, mid, suf, kind):
 def _not_proposed(pre, mid, suf, kind, why):
     return {'kind': kind, 'prefix': _source(pre), 'remainder': _source(mid), 'suffix': _source(suf),
             'prefix_ids': [c['id'] for c in pre], 'remainder_ids': [c['id'] for c in mid],
-            'suffix_ids': [c['id'] for c in suf], 'verdict': 'NOT_PROPOSED', 'reasons': [why],
+            'suffix_ids': [c['id'] for c in suf],
+            'prefix_owners': sorted({c['owner_cell'] for c in pre}), 'suffix_owners': sorted({c['owner_cell'] for c in suf}),
+            'verdict': 'NOT_PROPOSED', 'reasons': [why],
             'pending': [], 'checks': {'REMAINDER_PRONOUNCEABLE_ALONE': 'NOT_JUDGED'}}
 
 
