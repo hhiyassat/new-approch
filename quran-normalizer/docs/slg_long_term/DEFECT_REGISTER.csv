@@ -1,0 +1,7 @@
+id,source,defect,status,evidence,note
+D01,audit-2:282,خانات الآية تستعمل 130 خامًا بدل 129 وقوعًا,FIXED_LOCAL,slot_282.json units=129,تم بمحاذاة التقسيم
+D02,audit-2:282,أَجَلࣲ مصنفة حرف جواب,FIXED_LOCAL,test_word_class_fixes::test_tanwin_noun_not_matched_to_particle,التنوين قبل المطابقة المجردة
+D03,audit-2:282,كَانَ مصنفة حرفًا,FIXED_LOCAL_PARTIAL,test_word_class_fixes::test_kana_not_mislabeled_as_particle,صارت PENDING لا فعلًا
+D04,audit-2:282,بيان البصمات يفشل ويغطي ملفات ناقصة,FIXED_LOCAL,sha256sum -c بلا فشل,المخرجات ومنها الـHTML داخلة الآن
+D05,audit-2:282,اختبار phi الفاشل,FIXED_EARLIER,test_phi_letters ينجح,تحديث الهدف إلى مَجرِيهَا
+A01..A22,audit-2:282,بقية البنود,UNCLASSIFIED,—,تحتاج جولة M0 لاحقة
