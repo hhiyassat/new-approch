@@ -17,6 +17,8 @@ import word_class as W
 
 SIGMA = {'CV', 'CVV', 'CVC', 'CVVC', 'CVCC', 'CVVCC'}
 SENT_END = {'.', '؟', '!', '؛'}
+# علامات الوقف القرآنية: حدود جملة قرينة لا شهادة؛ تُحفظ في النص ولا تدخل الكلمة
+STOP_MARKS = {'\u06D6', '\u06D7', '\u06D8', '\u06D9', '\u06DA', '\u06DB', '\u06DC', '\u06DD'}
 DOUBLE_CODA = {'CVCC', 'CVVCC'}
 
 
@@ -26,11 +28,12 @@ def _split_words(text):
     for p_idx, para in enumerate([p for p in text.split('\n') if p.strip()]):
         s_idx = 0
         for tok in para.split():
-            core = tok.rstrip(''.join(SENT_END))
+            ends_set = SENT_END | STOP_MARKS
+            core = tok.rstrip(''.join(ends_set))
             ends = tok[len(core):]
             if core:
                 tokens.append({'word': core, 'para': p_idx, 'sent': s_idx})
-            if any(ch in SENT_END for ch in ends):
+            if any(ch in ends_set for ch in ends):
                 s_idx += 1
     return tokens
 

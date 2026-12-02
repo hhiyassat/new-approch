@@ -21,11 +21,17 @@ def _vocal(w):
     return ''.join(c for c in unicodedata.normalize('NFC', w) if c not in ('\u0640', '\u0671'))
 
 
+def _strict(w):
+    """حروف الكلمة دون حركات، مع إبقاء الهمزات والشدة (لا تطابق كَأَنَّ كَانَ)."""
+    s = ''.join(c for c in unicodedata.normalize('NFC', w) if c not in MK and c != '\u0640')
+    return s.replace('ٱ', 'ا')
+
+
 def _lexicon():
     lex, vocal = {}, {}
     with open(os.path.join(HERE, 'lexicon', 'mabniyat.tsv'), encoding='utf-8') as f:
         for r in csv.DictReader(f, delimiter='\t'):
-            lex.setdefault(bare(r['headword']), []).append(r['domain'])
+            lex.setdefault(_strict(r['headword']), []).append(r['domain'])
             vocal.setdefault(_vocal(r['headword']), []).append(r['domain'])
     return lex, vocal
 
@@ -52,8 +58,11 @@ def classify(word):
     global _LEX, _VOC
     if _LEX is None:
         _LEX, _VOC = _lexicon()
-    b = bare(word)
-    doms = _VOC.get(_vocal(word)) or _LEX.get(b, [])     # المشكول أولًا: مِنَ ليست مَنْ
+    exact = _VOC.get(_vocal(word))
+    # التنوين علامة اسمية: لا تُسند كلمة منوّنة إلى مدخل مجرد الحروف إذا لم تطابق مشكولة
+    if not exact and any(c in TAN for c in word):
+        return {'word': word, 'class': 'اسم', 'build': 'معرب', 'evidence': 'TANWIN'}
+    doms = exact or _LEX.get(_strict(word), [])          # المشكول أولًا، ثم الحروف دون حركات
     cls = [CLASS_OF[d] for d in doms if d in CLASS_OF]
     if len(set(cls)) == 1:
         return {'word': word, 'class': cls[0], 'build': 'مبني', 'evidence': 'LEXICON:' + doms[0]}
