@@ -87,7 +87,7 @@ class Sentence:
         slot = {'id': 'S%d' % (len(self.slots) + 1), 'kind': kind, 'accepts': accepts,
                 'occupant': None, 'open_by': cause}
         self.slots.append(slot)
-        self._log(rule, 'NONE', 'OPEN:' + slot['id'], cause, 'LICENSED', kind)
+        self._log(rule, 'NONE', 'OPEN:' + slot['id'], cause, 'STEP_ACCEPTED_NOT_LICENSED', kind)
         return slot
 
     def _open(self):
@@ -118,7 +118,7 @@ class Sentence:
         if target is not None:
             target['occupant'] = unit_index
             self._log(R_FILL_NOUN if cls == 'اسم' else R_FILL_PP, target['id'] + ':OPEN',
-                      target['id'] + ':FILLED', cause, 'LICENSED', 'ملء ' + target['kind'])
+                      target['id'] + ':FILLED', cause, 'STEP_ACCEPTED_NOT_LICENSED', 'ملء ' + target['kind'])
         elif cls == 'حرف' and ev.startswith('LEXICON:حرف جر'):
             self._open_slot('GENITIVE', ['اسم'], R_PREP_OPENS_GENITIVE, cause)
             return
@@ -136,7 +136,7 @@ class Sentence:
             if host is not None:
                 host['occupant'] = ('PP', target['id'])
                 self._log(R_FILL_PP, host['id'] + ':OPEN', host['id'] + ':FILLED',
-                          cause, 'LICENSED', 'شبه الجملة تملأ الخبر')
+                          cause, 'STEP_ACCEPTED_NOT_LICENSED', 'شبه الجملة تملأ الخبر')
 
     def finish(self):
         open_slots = self._open()
