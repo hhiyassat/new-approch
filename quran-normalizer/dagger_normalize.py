@@ -16,6 +16,8 @@
 
 لفظ الجلالة والحروف المقطعة لا تُطبَّع (normalize تعيد None لها).
 """
+import os
+import unicodedata
 import re
 from collections import Counter
 
@@ -243,14 +245,23 @@ def normalize_sukun(text, counts):
     return ''.join(out)
 
 
+def normalize_tanwin_pairs(pairs, counts):
+    """التنفيذ الوحيد لقاعدة التنوين، على أزواج (محرف، أصله في الدخل).
+    كل محرف يحمل أصله؛ التغيير محرف بمحرف فيبقى الأصل كما هو."""
+    out = []
+    for ch, origin in pairs:
+        if ch in TANWIN_TO_VOWEL:
+            counts['TANWIN_TO_VOWEL'] += 1
+            out.append((TANWIN_TO_VOWEL[ch], origin))
+        else:
+            out.append((ch, origin))
+    return out
+
+
 def normalize_tanwin(text, counts):
-    """التنوين حركة التنوين: ً ٌ ٍ → َ ُ ِ."""
-    for k, v in TANWIN_TO_VOWEL.items():
-        n = text.count(k)
-        if n:
-            counts['TANWIN_TO_VOWEL'] += n
-            text = text.replace(k, v)
-    return text
+    """التنوين حركة التنوين: ً ٌ ٍ → َ ُ ِ. تُنفَّذ بالقاعدة نفسها على الأزواج."""
+    pairs = normalize_tanwin_pairs([(c, i) for i, c in enumerate(text)], counts)
+    return ''.join(c for c, _ in pairs)
 
 
 # ---------------------------------------------------------------- مراحل المصحف
@@ -416,6 +427,64 @@ def normalize_vocative_ya(text, counts):
     return ('يَا ' + rest).rstrip()
 
 
+_ROOTS_CSV = os.environ.get('ROOTS_CSV', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'ROOTS_VERBS_WITH_MASDAR_v1.csv'))
+_ROOT_VOWEL = None   # {جذر: True إن كانت عين المضارع مضمومة، False إن لم تكن}
+
+
+def _fold_root(w):
+    w = ''.join(c for c in unicodedata.normalize('NFD', w) if unicodedata.category(c) != 'Mn')
+    for a in 'أإآٱا':
+        w = w.replace(a, 'ا')
+    return w.replace('ء', 'ا').replace('ؤ', 'ا').replace('ئ', 'ا').replace('ى', 'ي').replace('ة', 'ه')
+
+
+def _load_root_vowels():
+    global _ROOT_VOWEL
+    if _ROOT_VOWEL is not None:
+        return _ROOT_VOWEL
+    table = {}
+    try:
+        import csv
+        with open(_ROOTS_CSV, encoding='utf-8') as f:
+            for r in csv.DictReader(f):
+                root = _fold_root(r.get('الجذر', ''))
+                pat = r.get('باب الصرفي', '')
+                damma = 'يَفْعُلُ' in pat
+                table.setdefault(root, set()).add(damma)
+    except OSError:
+        table = None
+    _ROOT_VOWEL = table
+    return table
+
+
+def _imperative_root_candidates(text):
+    """جذور مرشّحة لفعل أمر بهمزة وصل: أول ثلاثة صوامت، ثم بعد «است» أو «ان» إن وُجدتا."""
+    cons = [c for c in _fold_root(text[1:]) if c not in ' ']
+    cons = [c for c in cons if c not in 'ـ']
+    out = [''.join(cons[:3])]
+    if ''.join(cons[:2]) == 'ست':          # استفعل: السين والتاء زائدتان
+        out.append(''.join(cons[2:5]))
+    if cons[:1] == ['ن']:                  # انفعل: النون زائدة
+        out.append(''.join(cons[1:4]))
+    return [x for x in out if len(x) == 3]
+
+
+def _wasla_vowel_by_root(text):
+    """DAMMA أو KASRA إن اتفقت الجذور المرشّحة، أو None إن تعارضت أو لم توجد."""
+    table = _load_root_vowels()
+    if not table:
+        return 'NO_TABLE'
+    found = [table[r] for r in _imperative_root_candidates(text) if r in table]
+    if not found:
+        return None
+    votes = set().union(*found)
+    if votes == {True}:
+        return DAMMA
+    if votes == {False}:
+        return KASRA
+    return None
+
+
 def normalize_imperative_wasla(text, counts):
     """فعل أمر: همزة الوصل بلا حركة مكتوبة، والحرف بعدها ساكن، والكلمة تنتهي بسكون (ٱسۡكُنۡ).
     تأخذ ضمة إن كان الحرف الثالث (الهمزة أولًا) مضمومًا، وإلا كسرة.
@@ -426,8 +495,15 @@ def normalize_imperative_wasla(text, counts):
     letters = list(_LETTER_MARKS.finditer(rest))
     if not letters or letters[0].group(1) == 'ل' or SUKUN not in letters[0].group(2) and SMALL_SUKUN not in letters[0].group(2):
         return text
-    vowel = DAMMA if len(letters) > 1 and DAMMA in letters[1].group(2) else KASRA
-    counts['WASLA_IMPERATIVE_VOWEL'] += 1
+    by_root = _wasla_vowel_by_root(text)
+    if by_root == 'NO_TABLE' or by_root is None:
+        if by_root is None:
+            counts['WASLA_ROOT_PENDING'] += 1
+        vowel = DAMMA if len(letters) > 1 and DAMMA in letters[1].group(2) else KASRA
+        counts['WASLA_IMPERATIVE_VOWEL_FALLBACK'] += 1
+    else:
+        vowel = by_root
+        counts['WASLA_IMPERATIVE_VOWEL_ROOT'] += 1
     return WASLA_CHAR + vowel + rest
 
 

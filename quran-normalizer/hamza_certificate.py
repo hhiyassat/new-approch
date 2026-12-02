@@ -26,7 +26,10 @@ def seat_positions(norm):
 
 def certify(raw):
     norm = normalize(raw, counts=Counter(), mushaf=True)
-    cells = build_cells(norm)
+    try:
+        cells = build_cells(norm)
+    except ValueError as e:
+        return {'raw': raw, 'norm': norm, 'seats': 0, 'ok': False, 'problems': [f'البوابة ترفض الصيغة المطبّعة: {str(e)[:60]}']}
     seats = seat_positions(norm)
     problems = []
     seat_cells = [c for c in cells if 'HAMZA_SEAT_COMPOSED' in c.flags or 'HAMZA_SEAT_SEAT' in c.flags]
@@ -40,12 +43,48 @@ def certify(raw):
             problems.append(f'الخلية {c.idx} صامتها {c.carrier!r} لا ء')
         if c.long and c.vowel is None:
             problems.append(f'الخلية {c.idx} الساكنة (الهمزة الصامت) صارت مدًّا')   # المدّ على حركة لها مسموح
+    # هوية الهمزات: ما في المطبّع من ء والكراسي (ئ/ؤ) يجب أن يساوي ما في الخام من ء والكراسي
+    raw_h = raw_hamza_count(raw) + seat_count_raw(raw)
+    norm_h = norm.count('\u0621') + sum(norm.count(c) for c in SEAT)
+    if norm_h != raw_h:
+        problems.append(f'هوية الهمزات تغيّرت: خام={raw_h} مطبّع={norm_h} (إنشاء صامت أو فقده)')
     sy, bad = syllabify(copy.deepcopy(cells))
     if bad:
         problems.append(f'بقايا في التقطيع تمنع الشهادة: {bad[:1]}')
     if not coverage_ok(sy, len(cells)):
         problems.append('المقاطع لا تغطي الخلايا بترتيبها دون فقد أو تكرار')
     return {'raw': raw, 'norm': norm, 'seats': len(seat_cells), 'ok': not problems, 'problems': problems}
+
+
+def raw_hamza_count(raw):
+    """الهمزات الصامتة المكتوبة في الخام: ء، وأ/إ (حاملتان للهمزة)، وا+ٔ، وآ في أول الكلمة فقط (الوسط مدّ)."""
+    n = raw.count('\u0621') + raw.count('\u0623') + raw.count('\u0625')
+    for i, c in enumerate(raw):
+        if c == '\u0627':                      # ا وعلامات الهمزة على حرفه (بعد الحركات)
+            j = i + 1
+            while j < len(raw) and unicodedata.category(raw[j]) == 'Mn':
+                if raw[j] == '\u0654':
+                    n += 1
+                    break
+                j += 1
+    if raw[:1] == '\u0622':
+        n += 1
+    return n
+
+
+def seat_count_raw(raw):
+    n = 0
+    for i, c in enumerate(raw):
+        if c in SEAT:
+            n += 1
+        elif c in ('ي', 'و'):
+            j = i + 1
+            while j < len(raw) and unicodedata.category(raw[j]) == 'Mn':
+                if raw[j] == '\u0654':
+                    n += 1
+                    break
+                j += 1
+    return n
 
 
 def coverage_ok(sy, n):
