@@ -57,18 +57,40 @@ def match_part(raw, rows, role, ident=None):
 # مداخل لا تدخل إلا على الأسماء، بحسب الاستعمال المعلن من المالك (لا يذكرها المورد نفسه).
 NAME_ONLY_PREFIX_ENTRIES = {'تَ': 'تاء القسم تدخل على الاسم'}
 VERB_PREFIX_BASE = {'أ', 'ن', 'ي', 'ت', 'س'}
+# قاعدة المالك: تاء القسم لا تدخل إلا على لفظ الجلالة (اسم)، وتاء المضارعة لا تدخل إلا على الفعل.
+# فيها: كل تاء قبل لفظ الجلالة تُعد استعمالًا مرفوضًا، وتاء القسم على غير الجلالة مرفوضة.
+OATH_HOST_SKELETON = 'الله'
+TA_BASE = 'ت'
 
 
-def function_check(part, role, row, raw=''):
-    """توافق فئة المدخل مع دور الجزء. لا يشهد للوظيفة؛ يسجّل الصورة فقط أو تعارض الدور."""
+def _skeleton(s):
+    s = unicodedata.normalize('NFC', s).replace('ٱ', 'ا')
+    return ''.join(ch for ch in s if unicodedata.category(ch) not in ('Mn', 'Mc', 'Me') and ch.isalpha())
+
+
+def _is_allah_host(host):
+    return _skeleton(host).startswith(OATH_HOST_SKELETON)
+
+
+def function_check(part, role, row, raw='', host=None):
+    """توافق فئة المدخل مع دور الجزء. لا يشهد للوظيفة؛ يسجّل الصورة فقط أو تعارض الدور.
+    host: بقية الكلمة بعد السابقة؛ إن أُعطيت تُفحص قاعدة تاء القسم وتاء المضارعة."""
     if row is None:
         return 'NO_ENTRY'
     src = row['source_file']
     if role == 'PREFIX':
         base = next((ch for ch in unicodedata.normalize('NFC', raw) if ch not in MARKCHARS and ch != 'ٱ'), '')
         hw = unicodedata.normalize('NFC', row['headword'])
-        if hw in NAME_ONLY_PREFIX_ENTRIES and base in VERB_PREFIX_BASE:
-            return 'USAGE_CONFLICT: ' + NAME_ONLY_PREFIX_ENTRIES[hw] + '، والمرشح سابقة فعلية'
+        if host is None and hw in NAME_ONLY_PREFIX_ENTRIES:
+            return 'FORM_ONLY:AMBIGUOUS_PREFIX_NO_HOST (تَ قد تكون قسمًا أو مضارعة؛ يلزم المضيف)'
+        if host is not None:
+            allah = _is_allah_host(host)
+            if hw in NAME_ONLY_PREFIX_ENTRIES:
+                if not allah:
+                    return 'USAGE_CONFLICT: تاء القسم لا تدخل إلا على لفظ الجلالة، والمضيف ليس كذلك (المرشح سابقة فعلية)'
+                return 'FORM_ONLY:OATH_PARTICLE_HOST_IS_ALLAH'
+            if base == TA_BASE and allah:
+                return 'USAGE_CONFLICT: تاء المضارعة لا تدخل إلا على الفعل، والمضيف لفظ الجلالة (اسم)'
         if src == 'preposition_meanings.json':
             return 'FORM_ONLY:PREPOSITION_ENTRY_FOR_PREFIX_SLOT (لا يحسم وظيفة الزائدة)'
         if src == 'coordinating_conjunctions.json':
@@ -124,7 +146,7 @@ def bind_word(word, rows):
                         'part_ids': ';'.join(c['prefix_ids'] if part == 'prefix' else c['suffix_ids']),
                         'entry_headword': row['headword'] if row else '', 'entry_category': row['category'] if row else '',
                         'surface_equal': (row['headword'] == unicodedata.normalize('NFC', raw)) if row else '',
-                        'function_check': function_check(part, role, row, raw),
+                        'function_check': function_check(part, role, row, raw, host=(c['remainder'] if part == 'prefix' else None)),
                         'binding_status': status, 'source_file': row['source_file'] if row else '',
                         'row_id': row['row_id'] if row else '', 'row_sha256': row['row_sha256'] if row else '',
                         'isolated_same_headword': ' ; '.join(isolated),

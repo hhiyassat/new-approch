@@ -45,8 +45,12 @@ def test_decomposed_hamza_on_yaa_is_stripped():
 def test_word_equivalence_is_only_for_its_word():
     used = []
     cells = C.cells_for('مَجۡرٜىٰهَا', L, C.load_subs(), used)
-    assert len(cells) == len(build_cells('مَجۡرِىهَا')) == 4
-    assert used == [('مَجۡرٜىٰهَا', 'مَجۡرِىهَا')]
+    assert len(cells) == len(build_cells('مَجرِيهَا')) == 4
+    assert used == [('مَجۡرٜىٰهَا', 'مَجرِيهَا')]
+    used2 = []
+    cells2 = C.cells_for('مِاْئَةَ', L, C.load_subs(), used2)
+    assert len(cells2) == len(build_cells('مِئَةَ')) == 3
+    assert used2 == [('مِاْئَةَ', 'مِئَةَ')]
     try:
         C.cells_for('مَجۡرىٰهَا', L, C.load_subs(), [])   # كلمة أخرى لا تنالها القاعدة
     except ValueError:
