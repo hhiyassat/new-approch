@@ -21,6 +21,17 @@ def _vocal(w):
     return ''.join(c for c in unicodedata.normalize('NFC', w) if c not in ('\u0640', '\u0671'))
 
 
+# هوية الوقوع المشكولة: توحيد صور Unicode المتكافئة فقط (تكافؤ موثّق، لا حذف حركات).
+#  ٱ (همزة وصل) ≡ ا ؛ U+08F0/08F1/08F2 ≡ ً/ٌ/ٍ ؛ U+06E1 (سكون صغير قرآني) ≡ U+0652 ؛ حذف التطويل.
+_EQUIV = {'\u0671': '\u0627', '\u08F0': '\u064B', '\u08F1': '\u064C', '\u08F2': '\u064D', '\u06E1': '\u0652'}
+
+
+def vid(w):
+    """هوية مشكولة: NFC + التكافؤات أعلاه. لا تُحذف حركة ولا همزة ولا شدة."""
+    t = unicodedata.normalize('NFC', w).replace('\u0640', '')
+    return ''.join(_EQUIV.get(c, c) for c in t)
+
+
 def _strict(w):
     """حروف الكلمة دون حركات، مع إبقاء الهمزات والشدة (لا تطابق كَأَنَّ كَانَ)."""
     s = ''.join(c for c in unicodedata.normalize('NFC', w) if c not in MK and c != '\u0640')
@@ -31,8 +42,7 @@ def _lexicon():
     lex, vocal = {}, {}
     with open(os.path.join(HERE, 'lexicon', 'mabniyat.tsv'), encoding='utf-8') as f:
         for r in csv.DictReader(f, delimiter='\t'):
-            lex.setdefault(_strict(r['headword']), []).append(r['domain'])
-            vocal.setdefault(_vocal(r['headword']), []).append(r['domain'])
+            vocal.setdefault(vid(r['headword']), []).append(r['domain'])
     return lex, vocal
 
 
@@ -58,11 +68,10 @@ def classify(word):
     global _LEX, _VOC
     if _LEX is None:
         _LEX, _VOC = _lexicon()
-    exact = _VOC.get(_vocal(word))
-    # التنوين علامة اسمية: لا تُسند كلمة منوّنة إلى مدخل مجرد الحروف إذا لم تطابق مشكولة
-    if not exact and any(c in TAN for c in word):
-        return {'word': word, 'class': 'اسم', 'build': 'معرب', 'evidence': 'TANWIN'}
-    doms = exact or _LEX.get(_strict(word), [])          # المشكول أولًا، ثم الحروف دون حركات
+    # القرار للصنف من المشكول وحده. المطابقة المجردة تُسجَّل مرشحات ولا تحسم شيئًا.
+    doms = _VOC.get(vid(word), [])
+    if not doms and any(c in TAN for c in vid(word)):
+        return {'word': word, 'class': 'اسم', 'build': 'معرب', 'evidence': 'TANWIN_STRUCTURAL'}
     cls = [CLASS_OF[d] for d in doms if d in CLASS_OF]
     if len(set(cls)) == 1:
         return {'word': word, 'class': cls[0], 'build': 'مبني', 'evidence': 'LEXICON:' + doms[0]}

@@ -7,7 +7,12 @@ import word_class as W
 
 def test_tanwin_noun_not_matched_to_particle():
     c = W.classify('أَجَلࣲ')          # موجود في 2:282؛ كان يطابق أَجَلْ حرف الجواب
-    assert c['class'] == 'اسم' and c['evidence'] == 'TANWIN', c
+    assert c['class'] == 'اسم' and c['evidence'].startswith('TANWIN'), c
+
+
+def test_bare_match_does_not_decide_class():
+    import word_class as W2
+    assert W2.vid('كَأَنَّ') != W2.vid('كَانَ')
 
 
 def test_kana_not_mislabeled_as_particle():
