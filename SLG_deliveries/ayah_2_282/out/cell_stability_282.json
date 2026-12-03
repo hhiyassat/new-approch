@@ -1,0 +1,72 @@
+[
+ {
+  "case": "madd_NFD_vs_NFC",
+  "a": "إِلَّآ",
+  "b": "إِلَّآ",
+  "expected": "EQUAL",
+  "observed": "EQUAL",
+  "state": "DECLARED_UNICODE_EQUIVALENCE",
+  "note": "ID-0",
+  "pass": true
+ },
+ {
+  "case": "madd_on_hamza_alif_NFD",
+  "a": "يُضَآرَّ",
+  "b": "يُضَآرَّ",
+  "expected": "EQUAL",
+  "observed": "EQUAL",
+  "state": "DECLARED_UNICODE_EQUIVALENCE",
+  "note": "ID-0",
+  "pass": true
+ },
+ {
+  "case": "waw_madd_dropped_must_differ",
+  "a": "ءَامَنُوٓاْ",
+  "b": "ءَامَنُواْ",
+  "expected": "DIFFERENT",
+  "observed": "DIFFERENT",
+  "state": "DECLARED_MADD_MARK",
+  "note": "ٓ على الواو تغيّر الخلايا",
+  "pass": true
+ },
+ {
+  "case": "small_sukun_vs_sukun",
+  "a": "تَسۡـَٔمُوٓاْ",
+  "b": "تَسْـَٔمُوٓاْ",
+  "expected": "EQUAL",
+  "observed": "EQUAL",
+  "state": "OBSERVED_GATE_RULE_UNREGISTERED",
+  "note": "G-SUKUN: gate.SMALL_SUKUN",
+  "pass": true
+ },
+ {
+  "case": "wasl_vs_alif",
+  "a": "ٱلشُّهَدَآءِ",
+  "b": "الشُّهَدَآءِ",
+  "expected": "EQUAL",
+  "observed": "EQUAL",
+  "state": "OBSERVED_GATE_RULE_UNREGISTERED",
+  "note": "G-WASL: gate يعامل ٱ كا في هذا الموضع",
+  "pass": true
+ },
+ {
+  "case": "khanjariyya_vs_alif_must_differ",
+  "a": "ذَٰلِكَ",
+  "b": "ذَالِكَ",
+  "expected": "DIFFERENT",
+  "observed": "DIFFERENT",
+  "state": "AMBIGUOUS_NOT_RESOLVED",
+  "note": "الخنجرية علامة على ذ، ولا تُعد ألفًا حتى يُحسم",
+  "pass": true
+ },
+ {
+  "case": "shadda_must_differ",
+  "a": "مُّسَمًّى",
+  "b": "مُسَمًّى",
+  "expected": "DIFFERENT",
+  "observed": "DIFFERENT",
+  "state": "DECLARED_CELL_TEST",
+  "note": "الشدة تغيّر الخلايا",
+  "pass": true
+ }
+]

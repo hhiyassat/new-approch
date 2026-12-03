@@ -1,0 +1,29 @@
+{
+ "mutations": {
+  "drop_link": {
+   "detected": 129,
+   "undetected": 0
+  },
+  "swap_links": {
+   "detected": 129,
+   "undetected": 0
+  },
+  "duplicate_link": {
+   "detected": 129,
+   "undetected": 0
+  },
+  "hidden_char_change": {
+   "detected": 129,
+   "undetected": 0
+  },
+  "raw_drop_part": {
+   "detected": 129,
+   "undetected": 0
+  },
+  "raw_source_change": {
+   "detected": 129,
+   "undetected": 0
+  }
+ },
+ "undetected": []
+}
