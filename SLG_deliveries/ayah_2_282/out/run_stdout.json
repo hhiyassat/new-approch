@@ -1,0 +1,31 @@
+{
+  "sura": "2",
+  "ayah": "282",
+  "raw_tokens": 130,
+  "words_after_join": 129,
+  "word_status": {
+    "ANALYSED": 129
+  },
+  "candidates_total": 1004,
+  "candidates_by_verdict": {
+    "NO_AFFIX_PROPOSAL": 129,
+    "OPEN": 113,
+    "NOT_PROPOSED": 762
+  },
+  "parts_total": 1202,
+  "parts_by_binding_status": {
+    "NO_MATCH": 827,
+    "OUT_OF_CURRENT_COVERAGE": 120,
+    "UNVOCALIZED_PART": 99,
+    "IDENTITY_MATCH": 156
+  },
+  "identity_matches": 156,
+  "out_of_current_coverage": 120,
+  "candidates_deferred_open": 113,
+  "candidates_rejected": 0,
+  "candidates_not_proposed": 762,
+  "source_not_preserved_words": [],
+  "errors": [],
+  "LICENSED": 0,
+  "note": "لا تُعد OPEN ولا IDENTITY_MATCH تقشيرًا مرخّصًا. الحكم بنيوي وتجريبي."
+}
