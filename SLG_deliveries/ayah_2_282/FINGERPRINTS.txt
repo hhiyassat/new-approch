@@ -1,4 +1,4 @@
-code_commit: f27cf0e (main). الشيفرة في code/ لقطة من المستودع مع تعديلات مذكورة في SHA256SUMS.txt؛ report_ayah.py وmake_occurrence_csv.py وslot_282.py موجودة في التسليم فقط.
+code_commit: لم يعد يشير إلى commit واحد بعد M1 الحالية؛ الإسناد لكل ملف هو تاريخ Git للمجلد نفسه (السجل الأول f27cf0e، ثم تحديث M1). الشيفرة في code/ لقطة من المستودع مع تعديلات مذكورة في SHA256SUMS.txt؛ report_ayah.py وmake_occurrence_csv.py وslot_282.py موجودة في التسليم فقط.
 note: the working tree of the repo has uncommitted changes; the exact code used is the snapshot in code/ (see SHA256SUMS.txt).
 input quran_hafs.tsv sha256: d37c6b2cf81d31acb627ef9ff97aab8bd524bb5193787c9bd388b2ff8aa7a4f5
 mabniyat zip sha256: b2b6bdf8a1896a2a913b262695dc48e8f3e1ae959698f7078b06bbe46ebaacef
