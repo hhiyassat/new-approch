@@ -1,23 +1,23 @@
 id,status,finding_and_evidence,test_or_artifact,remaining
-A01,CLOSED_WITH_EVIDENCE,بيان البصمات يجتاز sha256sum -c بعد إعادة التوليد؛ FINGERPRINTS ليس قائمة sha256 بل ملف معلومات,deliveries manifest,الحزمة الحالية db3f79...
-A02,CLOSED_WITH_EVIDENCE,المشغّل يخرج 0 في شجرة نظيفة من HEAD a8b9c48، 19 مجموعة,clean worktree run_all_tests.sh,اختبار phi ينجح في HEAD
-A03,OPEN_CHECKER_DEFECT,"source_record(كَتَبَ, []) يعيد true؛ الفاحص لا يشهد للخلايا",—,يتطلب فحص هوية الخلايا قبل إعلان الحفظ
-A04,OPEN_REPRESENTATION_GAP,12 كلمة تفقد 16 محرفًا من المكونات؛ السجل الجانبي يحفظها دون إثبات تمثيل,—,لا تغيير في المكونات بعد
-A05,PARTIAL,هوية مشكولة مع تكافؤات موثقة في word_class.vid؛ خريطة الخام إلى NFC بمواضع المحارف لم تبنَ بعد,test_word_class_fixes,OPEN للخريطة
-A06,OPEN_REPRESENTATION_GAP,آ تُركب من ا+ٓ ثم تحوّل إلى حامل ء؛ لم يُعالج,—,يحتاج قاعدة تمثيل
-A07,OPEN_REPRESENTATION_GAP,الواو المدّية مع ٓ تصير قفلًا؛ لم يُعالج,—,
-A08,OPEN_REPRESENTATION_GAP,الخنجرية وعلامات المدّ الصغيرة لا تؤثر في الخلايا؛ لم يُعالج,—,
+A01,CLOSED_WITH_EVIDENCE,بيان البصمات: 112 مدخلًا تغطي كل ملفات الحزمة عدا البيان نفسه؛ sha256sum -c ينجح بعد الاستخراج في مجلد فارغ,SLG_deliveries/ayah_2_282/SHA256SUMS.txt بعد استخراج الأرشيف,تكرار عند كل إعادة توليد للحزمة
+A02,CLOSED_WITH_EVIDENCE,المشغّل يخرج 0 في شجرة نظيفة من 989e64b (19 مجموعة قبل إضافة وحدات الهوية والربط والخريطة),run_all_tests.sh في worktree مفكوك,تُعاد الدورة عند HEAD الجديد
+A03,PARTIAL,الفاحص source_link.check_link موجود ويرفض النسخ دون خلايا (8 اختبارات)، لكنه غير موصول بمسار source_record في التسليم,test_source_link.py,ربطه بمسار التسليم؛ إلى حينه لا يُعد source_record دليلًا
+A04,OPEN_REPRESENTATION_GAP,12 كلمة تفقد 16 محرفًا من المكونات؛ لم يُعالج,—,تحليل التمثيل في M1
+A05,PARTIAL,خريطة الخام → الكلمة المدمجة (source_map.trace/validate) مطابقة لـ join على 129 وقوعًا؛ مرحلة NFC وبوابة الخلايا غير مخرّطة بعد,test_source_map.py؛ test_identity_rules.py,خريطة المحارف الخام→NFC→الخلايا
+A06,OPEN_REPRESENTATION_GAP,آ تُركب من ا+ٓ ثم تحوّل إلى حامل ء؛ لم يُعالج,—,قاعدة تمثيل في M1
+A07,OPEN_REPRESENTATION_GAP,الواو المدّية مع ٓ تصير قفلًا؛ لم يُعالج,—,قاعدة تمثيل في M1
+A08,OPEN_REPRESENTATION_GAP,الخنجرية وعلامات المدّ الصغيرة لا تؤثر في الخلايا؛ لم يُعالج,—,قاعدة تمثيل في M1
 A09,OPEN_DEFECT,التنوين والألف ما زالا يمران إلى CVV؛ لم يُعالج,—,
 A10,OPEN_DEFECT,الحركات غير المكتوبة تدخل المقاطع؛ لم يُعالج,—,
 A11,OPEN_DEFECT,4 بقايا و8 مقاطع غير صالحة، منها CVCCC؛ لم يُعالج,—,الأعداد نفسها حتى الآن
 A12,OPEN_DEFECT,أهلية السابقة بالحامل لا الهوية؛ لم يُعالج,—,
 A13,OPEN_DEFECT,حارس قطع الشدة غير متماثل؛ لم يُعالج,—,
 A14,COVERAGE_LIMIT,قيود التوليد على طول السابقة واللاحقة معلنة,—,ليست عيبًا لغويًا
-A15,COVERAGE_LIMIT_AND_CHECKER,المطابقة بالمورد تبقى FORM_ONLY، وشروط الوظيفة والمضيف ناقصة,—,لا تُعد ترخيصًا
+A15,COVERAGE_LIMIT_AND_CHECKER,المطابقة بالمورد تبقى FORM_ONLY؛ شروط الوظيفة والمضيف ناقصة,test_mabniyat_usage.py (5 اختبارات مضيف),لا تُعد ترخيصًا
 A16,OPEN_DEFECT,عمود الخلايا يعيد بناء الجزء منفردًا؛ لم يُعالج,—,
-A17,PARTIAL,word_class يحسم بالمشكول الآن؛ mabniyat_bind ما زال يستعمل skeleton,—,OPEN لطبقة mabniyat
-A18,PARTIAL,أجل: تنوين يسمي اسمًا (مغلق بالاختبار). كان: PENDING لا فعل بعد. أن: لم يُراجع,test_word_class_fixes,OPEN لـكان وأن
-A19,PARTIAL_CLOSED_COUNT_AND_IDENTITY,129 وقوعًا متطابقة الهوية بين التحليل والخانات (reconcile_282.csv: 0 عدم تطابق). بقي تمثيل يا/أيها ومسمى داخل الدمج,reconcile_282.csv,OPEN للتمثيل
+A17,PARTIAL,word_class يحسم بالمشكول وحده (test_word_class_fixes)؛ mabniyat_bind ما زال skeleton,test_word_class_fixes.py,طبقة mabniyat
+A18,PARTIAL,أجل: تنوين يسمّي اسمًا (مغلق بالاختبار). كان: مؤجل لا فعل. أن: لم تُحسم بعد. موارد الاستشهاد الموجودة في REQUIREMENTS_REGISTER.md بلا تحقق أولي,test_word_class_fixes.py؛ REQUIREMENTS_REGISTER.md,تحقق أولي من الموارد؛ إسناد القاعدة إلى مصدر أولي
+A19,PARTIAL_CLOSED_OCCURRENCE_SET,بند واحد: توحيد مجموعة الوقائع (129 وقوعًا) بين التحليل والخانات وخريطة المصدر؛ reconcile_282: 129/129 بلا عدم تطابق بالهوية. ربط المواضع الخام بالخلايا ليس من هذا البند بل M1,out/reconcile_282.csv؛ reconcile_282.py,ربط المواضع الخام بالخلايا (M1)
 A20,OPEN_SAFETY_DEFECT,التشبع ما زال يقبل أي اسم يملأ الخبر؛ لم يُعالج,—,
-A21,PARTIAL,تسمية الخطوات تغيرت من LICENSED إلى STEP_ACCEPTED_NOT_LICENSED؛ لم تُعالج حدود الوقف نفسها,test_slot_geometry,OPEN لحدود الوقف
-A22,COVERAGE_LIMIT,الأفعال غير مصنفة، وجبر السعات غير مكتمل,—,M3/M6 لاحقًا
+A21,PARTIAL,تسمية الخطوات: STEP_ACCEPTED_NOT_LICENSED بدل LICENSED؛ حدود الوقف تُسجل في boundaries_282.csv (15 STOP_MARK و1 نهاية نص)، لكنها ليست إغلاق جمل بعد,test_slot_geometry.py؛ boundaries_282.csv,إغلاق كل حد جملة بسبب فردي
+A22,COVERAGE_LIMIT,الأفعال غير مصنفة، وجبر السعات غير مكتمل,—,M3/M6

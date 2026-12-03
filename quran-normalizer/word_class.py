@@ -21,15 +21,12 @@ def _vocal(w):
     return ''.join(c for c in unicodedata.normalize('NFC', w) if c not in ('\u0640', '\u0671'))
 
 
-# هوية الوقوع المشكولة: توحيد صور Unicode المتكافئة فقط (تكافؤ موثّق، لا حذف حركات).
-#  ٱ (همزة وصل) ≡ ا ؛ U+08F0/08F1/08F2 ≡ ً/ٌ/ٍ ؛ U+06E1 (سكون صغير قرآني) ≡ U+0652 ؛ حذف التطويل.
-_EQUIV = {'\u0671': '\u0627', '\u08F0': '\u064B', '\u08F1': '\u064C', '\u08F2': '\u064D', '\u06E1': '\u0652'}
+import identity_rules as _IR
 
 
 def vid(w):
-    """هوية مشكولة: NFC + التكافؤات أعلاه. لا تُحذف حركة ولا همزة ولا شدة."""
-    t = unicodedata.normalize('NFC', w).replace('\u0640', '')
-    return ''.join(_EQUIV.get(c, c) for c in t)
+    """هوية المطابقة المشكولة: قواعدها في identity_rules.RULES مع نطاقها وأثرها."""
+    return _IR.vid(w)
 
 
 def _strict(w):
