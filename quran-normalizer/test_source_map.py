@@ -6,7 +6,7 @@ import source_map as SM
 import dagger_normalize as D
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TSV = os.environ.get('QURAN_TSV', '/home/user/SLG_deliveries/ayah_2_282/resources/quran_hafs_input.tsv')
+TSV = os.environ.get('QURAN_TSV', os.path.join(HERE, 'tests_fixtures', 'ayah_2_282.tsv'))
 
 
 def _text():
