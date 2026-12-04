@@ -7,24 +7,24 @@
     "word_status": {
       "ANALYSED": 129
     },
-    "candidates_total": 1004,
+    "candidates_total": 997,
     "candidates_by_verdict": {
       "NO_AFFIX_PROPOSAL": 129,
       "OPEN": 113,
-      "NOT_PROPOSED": 762
+      "NOT_PROPOSED": 755
     },
-    "parts_total": 1202,
+    "parts_total": 1190,
     "parts_by_binding_status": {
-      "NO_MATCH": 827,
-      "OUT_OF_CURRENT_COVERAGE": 120,
+      "NO_MATCH": 817,
+      "OUT_OF_CURRENT_COVERAGE": 118,
       "UNVOCALIZED_PART": 99,
       "IDENTITY_MATCH": 156
     },
     "identity_matches": 156,
-    "out_of_current_coverage": 120,
+    "out_of_current_coverage": 118,
     "candidates_deferred_open": 113,
     "candidates_rejected": 0,
-    "candidates_not_proposed": 762,
+    "candidates_not_proposed": 755,
     "source_not_preserved_words": [],
     "errors": [],
     "LICENSED": 0,
@@ -44,18 +44,21 @@
             "ي",
             "a",
             false,
-            0
+            2
           ],
           "marks": [
-            "فتحة"
+            "فتحة",
+            "مدّ"
           ],
-          "flags": []
+          "flags": [
+            "DAGGER_MADD_ALIF"
+          ]
         }
       ],
       "cell_error": "",
       "syllables": [
         {
-          "shape": "CV",
+          "shape": "CVV",
           "cells": [
             0
           ],
@@ -39512,20 +39515,6 @@
             "د",
             "a",
             false,
-            0
-          ],
-          "marks": [
-            "فتحة"
-          ],
-          "flags": []
-        },
-        {
-          "idx": 5,
-          "carrier": "ء",
-          "identity": [
-            "ء",
-            "a",
-            false,
             2
           ],
           "marks": [
@@ -39533,12 +39522,11 @@
             "مدّ"
           ],
           "flags": [
-            "HAMZA_ON_ALIF",
-            "MADDA_AS_LONG_A"
+            "NFC_COMPOSED_MADDA_ALIF"
           ]
         },
         {
-          "idx": 6,
+          "idx": 5,
           "carrier": "ء",
           "identity": [
             "ء",
@@ -39580,7 +39568,7 @@
           "reason": "مقطع مرخّص"
         },
         {
-          "shape": "CV",
+          "shape": "CVV",
           "cells": [
             4
           ],
@@ -39588,17 +39576,9 @@
           "reason": "مقطع مرخّص"
         },
         {
-          "shape": "CVV",
-          "cells": [
-            5
-          ],
-          "valid": true,
-          "reason": "مقطع مرخّص"
-        },
-        {
           "shape": "CV",
           "cells": [
-            6
+            5
           ],
           "valid": true,
           "reason": "مقطع مرخّص"
@@ -39697,7 +39677,7 @@
             "MARK@6",
             "LETTER@7",
             "MARK@8",
-            "LETTER@9",
+            "EXTRA_LETTER@9",
             "LETTER@10",
             "MARK@11"
           ],
@@ -39726,7 +39706,7 @@
             "MARK@6",
             "LETTER@7",
             "MARK@8",
-            "LETTER@9"
+            "EXTRA_LETTER@9"
           ],
           "suffix_ids": [
             "LETTER@10",
@@ -39734,7 +39714,7 @@
           ],
           "prefix_owners": [],
           "suffix_owners": [
-            6
+            5
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -39746,45 +39726,6 @@
           },
           "partition_ok": true,
           "id": "P0S1",
-          "_src_ok": true
-        },
-        {
-          "kind": "CELL",
-          "prefix": "",
-          "remainder": "ٱشُّهَدَ",
-          "suffix": "آءِ",
-          "prefix_ids": [],
-          "remainder_ids": [
-            "LETTER@0",
-            "LETTER@2",
-            "MARK@3",
-            "MARK@4",
-            "DERIVED_LETTER@2#2",
-            "LETTER@5",
-            "MARK@6",
-            "LETTER@7",
-            "MARK@8"
-          ],
-          "suffix_ids": [
-            "LETTER@9",
-            "LETTER@10",
-            "MARK@11"
-          ],
-          "prefix_owners": [],
-          "suffix_owners": [
-            5,
-            6
-          ],
-          "verdict": "NOT_PROPOSED",
-          "reasons": [
-            "NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
-          ],
-          "pending": [],
-          "checks": {
-            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
-          },
-          "partition_ok": true,
-          "id": "P0S2",
           "_src_ok": true
         },
         {
@@ -39805,15 +39746,54 @@
           "suffix_ids": [
             "LETTER@7",
             "MARK@8",
-            "LETTER@9",
+            "EXTRA_LETTER@9",
             "LETTER@10",
             "MARK@11"
           ],
           "prefix_owners": [],
           "suffix_owners": [
             4,
-            5,
-            6
+            5
+          ],
+          "verdict": "NOT_PROPOSED",
+          "reasons": [
+            "NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
+          ],
+          "pending": [],
+          "checks": {
+            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
+          },
+          "partition_ok": true,
+          "id": "P0S2",
+          "_src_ok": true
+        },
+        {
+          "kind": "CELL",
+          "prefix": "",
+          "remainder": "ٱشُّ",
+          "suffix": "هَدَآءِ",
+          "prefix_ids": [],
+          "remainder_ids": [
+            "LETTER@0",
+            "LETTER@2",
+            "MARK@3",
+            "MARK@4",
+            "DERIVED_LETTER@2#2"
+          ],
+          "suffix_ids": [
+            "LETTER@5",
+            "MARK@6",
+            "LETTER@7",
+            "MARK@8",
+            "EXTRA_LETTER@9",
+            "LETTER@10",
+            "MARK@11"
+          ],
+          "prefix_owners": [],
+          "suffix_owners": [
+            3,
+            4,
+            5
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -39844,7 +39824,7 @@
             "MARK@6",
             "LETTER@7",
             "MARK@8",
-            "LETTER@9",
+            "EXTRA_LETTER@9",
             "LETTER@10",
             "MARK@11"
           ],
@@ -39882,7 +39862,7 @@
             "MARK@6",
             "LETTER@7",
             "MARK@8",
-            "LETTER@9"
+            "EXTRA_LETTER@9"
           ],
           "suffix_ids": [
             "LETTER@10",
@@ -39892,7 +39872,7 @@
             0
           ],
           "suffix_owners": [
-            6
+            5
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -39904,48 +39884,6 @@
           },
           "partition_ok": true,
           "id": "P1S1",
-          "_src_ok": true
-        },
-        {
-          "kind": "CELL",
-          "prefix": "ٱ",
-          "remainder": "شُّهَدَ",
-          "suffix": "آءِ",
-          "prefix_ids": [
-            "LETTER@0"
-          ],
-          "remainder_ids": [
-            "LETTER@2",
-            "MARK@3",
-            "MARK@4",
-            "DERIVED_LETTER@2#2",
-            "LETTER@5",
-            "MARK@6",
-            "LETTER@7",
-            "MARK@8"
-          ],
-          "suffix_ids": [
-            "LETTER@9",
-            "LETTER@10",
-            "MARK@11"
-          ],
-          "prefix_owners": [
-            0
-          ],
-          "suffix_owners": [
-            5,
-            6
-          ],
-          "verdict": "NOT_PROPOSED",
-          "reasons": [
-            "NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
-          ],
-          "pending": [],
-          "checks": {
-            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
-          },
-          "partition_ok": true,
-          "id": "P1S2",
           "_src_ok": true
         },
         {
@@ -39967,7 +39905,7 @@
           "suffix_ids": [
             "LETTER@7",
             "MARK@8",
-            "LETTER@9",
+            "EXTRA_LETTER@9",
             "LETTER@10",
             "MARK@11"
           ],
@@ -39976,8 +39914,50 @@
           ],
           "suffix_owners": [
             4,
-            5,
-            6
+            5
+          ],
+          "verdict": "NOT_PROPOSED",
+          "reasons": [
+            "NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
+          ],
+          "pending": [],
+          "checks": {
+            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
+          },
+          "partition_ok": true,
+          "id": "P1S2",
+          "_src_ok": true
+        },
+        {
+          "kind": "CELL",
+          "prefix": "ٱ",
+          "remainder": "شُّ",
+          "suffix": "هَدَآءِ",
+          "prefix_ids": [
+            "LETTER@0"
+          ],
+          "remainder_ids": [
+            "LETTER@2",
+            "MARK@3",
+            "MARK@4",
+            "DERIVED_LETTER@2#2"
+          ],
+          "suffix_ids": [
+            "LETTER@5",
+            "MARK@6",
+            "LETTER@7",
+            "MARK@8",
+            "EXTRA_LETTER@9",
+            "LETTER@10",
+            "MARK@11"
+          ],
+          "prefix_owners": [
+            0
+          ],
+          "suffix_owners": [
+            3,
+            4,
+            5
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -40008,7 +39988,7 @@
             "MARK@6",
             "LETTER@7",
             "MARK@8",
-            "LETTER@9",
+            "EXTRA_LETTER@9",
             "LETTER@10",
             "MARK@11"
           ],
@@ -40047,7 +40027,7 @@
             "MARK@6",
             "LETTER@7",
             "MARK@8",
-            "LETTER@9"
+            "EXTRA_LETTER@9"
           ],
           "suffix_ids": [
             "LETTER@10",
@@ -40058,7 +40038,7 @@
             1
           ],
           "suffix_owners": [
-            6
+            5
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -40070,49 +40050,6 @@
           },
           "partition_ok": true,
           "id": "P2S1",
-          "_src_ok": true
-        },
-        {
-          "kind": "CELL",
-          "prefix": "ٱشُّ",
-          "remainder": "هَدَ",
-          "suffix": "آءِ",
-          "prefix_ids": [
-            "LETTER@0",
-            "LETTER@2",
-            "MARK@3",
-            "MARK@4"
-          ],
-          "remainder_ids": [
-            "DERIVED_LETTER@2#2",
-            "LETTER@5",
-            "MARK@6",
-            "LETTER@7",
-            "MARK@8"
-          ],
-          "suffix_ids": [
-            "LETTER@9",
-            "LETTER@10",
-            "MARK@11"
-          ],
-          "prefix_owners": [
-            0,
-            1
-          ],
-          "suffix_owners": [
-            5,
-            6
-          ],
-          "verdict": "NOT_PROPOSED",
-          "reasons": [
-            "COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
-          ],
-          "pending": [],
-          "checks": {
-            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
-          },
-          "partition_ok": true,
-          "id": "P2S2",
           "_src_ok": true
         },
         {
@@ -40134,7 +40071,7 @@
           "suffix_ids": [
             "LETTER@7",
             "MARK@8",
-            "LETTER@9",
+            "EXTRA_LETTER@9",
             "LETTER@10",
             "MARK@11"
           ],
@@ -40144,8 +40081,7 @@
           ],
           "suffix_owners": [
             4,
-            5,
-            6
+            5
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -40156,7 +40092,7 @@
             "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
           },
           "partition_ok": true,
-          "id": "P2S3",
+          "id": "P2S2",
           "_src_ok": true
         }
       ],
@@ -40182,11 +40118,11 @@
         },
         {
           "part": "suffix",
-          "part_raw": "آءِ",
+          "part_raw": "دَآءِ",
           "candidate_id": "P0S2",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءa* ءi",
-          "part_ids": "LETTER@9;LETTER@10;MARK@11",
+          "cells": "دa* ءi",
+          "part_ids": "LETTER@7;MARK@8;EXTRA_LETTER@9;LETTER@10;MARK@11",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -40201,11 +40137,11 @@
         },
         {
           "part": "suffix",
-          "part_raw": "دَآءِ",
+          "part_raw": "هَدَآءِ",
           "candidate_id": "P0S3",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "دa ءa* ءi",
-          "part_ids": "LETTER@7;MARK@8;LETTER@9;LETTER@10;MARK@11",
+          "cells": "هa دa* ءi",
+          "part_ids": "LETTER@5;MARK@6;LETTER@7;MARK@8;EXTRA_LETTER@9;LETTER@10;MARK@11",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -40296,11 +40232,11 @@
         },
         {
           "part": "suffix",
-          "part_raw": "آءِ",
+          "part_raw": "دَآءِ",
           "candidate_id": "P1S2",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءa* ءi",
-          "part_ids": "LETTER@9;LETTER@10;MARK@11",
+          "cells": "دa* ءi",
+          "part_ids": "LETTER@7;MARK@8;EXTRA_LETTER@9;LETTER@10;MARK@11",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -40334,11 +40270,11 @@
         },
         {
           "part": "suffix",
-          "part_raw": "دَآءِ",
+          "part_raw": "هَدَآءِ",
           "candidate_id": "P1S3",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "دa ءa* ءi",
-          "part_ids": "LETTER@7;MARK@8;LETTER@9;LETTER@10;MARK@11",
+          "cells": "هa دa* ءi",
+          "part_ids": "LETTER@5;MARK@6;LETTER@7;MARK@8;EXTRA_LETTER@9;LETTER@10;MARK@11",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -40429,49 +40365,11 @@
         },
         {
           "part": "suffix",
-          "part_raw": "آءِ",
+          "part_raw": "دَآءِ",
           "candidate_id": "P2S2",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءa* ءi",
-          "part_ids": "LETTER@9;LETTER@10;MARK@11",
-          "entry_headword": "",
-          "entry_category": "",
-          "surface_equal": "",
-          "function_check": "NO_ENTRY",
-          "binding_status": "NO_MATCH",
-          "source_file": "",
-          "row_id": "",
-          "row_sha256": "",
-          "isolated_same_headword": "",
-          "conditions_met": "SOURCE_VOCALIZED ; ROLE_SUFFIX",
-          "conditions_missing": "ENTRY_USABLE ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
-        },
-        {
-          "part": "prefix",
-          "part_raw": "ٱشُّ",
-          "candidate_id": "P2S3",
-          "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءi شْ شu",
-          "part_ids": "LETTER@0;LETTER@2;MARK@3;MARK@4",
-          "entry_headword": "",
-          "entry_category": "",
-          "surface_equal": "",
-          "function_check": "NO_ENTRY",
-          "binding_status": "NO_MATCH",
-          "source_file": "",
-          "row_id": "",
-          "row_sha256": "",
-          "isolated_same_headword": "",
-          "conditions_met": "SOURCE_VOCALIZED ; ROLE_PREFIX",
-          "conditions_missing": "ENTRY_USABLE ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
-        },
-        {
-          "part": "suffix",
-          "part_raw": "دَآءِ",
-          "candidate_id": "P2S3",
-          "unified_verdict": "NOT_PROPOSED",
-          "cells": "دa ءa* ءi",
-          "part_ids": "LETTER@7;MARK@8;LETTER@9;LETTER@10;MARK@11",
+          "cells": "دa* ءi",
+          "part_ids": "LETTER@7;MARK@8;EXTRA_LETTER@9;LETTER@10;MARK@11",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -40487,7 +40385,7 @@
       ],
       "counts": {
         "NO_AFFIX_PROPOSAL": 1,
-        "NOT_PROPOSED": 11
+        "NOT_PROPOSED": 10
       }
     },
     {
@@ -45820,20 +45718,6 @@
             "د",
             "a",
             false,
-            0
-          ],
-          "marks": [
-            "فتحة"
-          ],
-          "flags": []
-        },
-        {
-          "idx": 5,
-          "carrier": "ء",
-          "identity": [
-            "ء",
-            "a",
-            false,
             2
           ],
           "marks": [
@@ -45841,12 +45725,11 @@
             "مدّ"
           ],
           "flags": [
-            "HAMZA_ON_ALIF",
-            "MADDA_AS_LONG_A"
+            "NFC_COMPOSED_MADDA_ALIF"
           ]
         },
         {
-          "idx": 6,
+          "idx": 5,
           "carrier": "ء",
           "identity": [
             "ء",
@@ -45888,7 +45771,7 @@
           "reason": "مقطع مرخّص"
         },
         {
-          "shape": "CV",
+          "shape": "CVV",
           "cells": [
             4
           ],
@@ -45896,17 +45779,9 @@
           "reason": "مقطع مرخّص"
         },
         {
-          "shape": "CVV",
-          "cells": [
-            5
-          ],
-          "valid": true,
-          "reason": "مقطع مرخّص"
-        },
-        {
           "shape": "CV",
           "cells": [
-            6
+            5
           ],
           "valid": true,
           "reason": "مقطع مرخّص"
@@ -46005,7 +45880,7 @@
             "MARK@6",
             "LETTER@7",
             "MARK@8",
-            "LETTER@9",
+            "EXTRA_LETTER@9",
             "LETTER@10",
             "MARK@11"
           ],
@@ -46034,7 +45909,7 @@
             "MARK@6",
             "LETTER@7",
             "MARK@8",
-            "LETTER@9"
+            "EXTRA_LETTER@9"
           ],
           "suffix_ids": [
             "LETTER@10",
@@ -46042,7 +45917,7 @@
           ],
           "prefix_owners": [],
           "suffix_owners": [
-            6
+            5
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -46054,45 +45929,6 @@
           },
           "partition_ok": true,
           "id": "P0S1",
-          "_src_ok": true
-        },
-        {
-          "kind": "CELL",
-          "prefix": "",
-          "remainder": "ٱشُّهَدَ",
-          "suffix": "آءُ",
-          "prefix_ids": [],
-          "remainder_ids": [
-            "LETTER@0",
-            "LETTER@2",
-            "MARK@3",
-            "MARK@4",
-            "DERIVED_LETTER@2#2",
-            "LETTER@5",
-            "MARK@6",
-            "LETTER@7",
-            "MARK@8"
-          ],
-          "suffix_ids": [
-            "LETTER@9",
-            "LETTER@10",
-            "MARK@11"
-          ],
-          "prefix_owners": [],
-          "suffix_owners": [
-            5,
-            6
-          ],
-          "verdict": "NOT_PROPOSED",
-          "reasons": [
-            "NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
-          ],
-          "pending": [],
-          "checks": {
-            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
-          },
-          "partition_ok": true,
-          "id": "P0S2",
           "_src_ok": true
         },
         {
@@ -46113,15 +45949,54 @@
           "suffix_ids": [
             "LETTER@7",
             "MARK@8",
-            "LETTER@9",
+            "EXTRA_LETTER@9",
             "LETTER@10",
             "MARK@11"
           ],
           "prefix_owners": [],
           "suffix_owners": [
             4,
-            5,
-            6
+            5
+          ],
+          "verdict": "NOT_PROPOSED",
+          "reasons": [
+            "NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
+          ],
+          "pending": [],
+          "checks": {
+            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
+          },
+          "partition_ok": true,
+          "id": "P0S2",
+          "_src_ok": true
+        },
+        {
+          "kind": "CELL",
+          "prefix": "",
+          "remainder": "ٱشُّ",
+          "suffix": "هَدَآءُ",
+          "prefix_ids": [],
+          "remainder_ids": [
+            "LETTER@0",
+            "LETTER@2",
+            "MARK@3",
+            "MARK@4",
+            "DERIVED_LETTER@2#2"
+          ],
+          "suffix_ids": [
+            "LETTER@5",
+            "MARK@6",
+            "LETTER@7",
+            "MARK@8",
+            "EXTRA_LETTER@9",
+            "LETTER@10",
+            "MARK@11"
+          ],
+          "prefix_owners": [],
+          "suffix_owners": [
+            3,
+            4,
+            5
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -46152,7 +46027,7 @@
             "MARK@6",
             "LETTER@7",
             "MARK@8",
-            "LETTER@9",
+            "EXTRA_LETTER@9",
             "LETTER@10",
             "MARK@11"
           ],
@@ -46190,7 +46065,7 @@
             "MARK@6",
             "LETTER@7",
             "MARK@8",
-            "LETTER@9"
+            "EXTRA_LETTER@9"
           ],
           "suffix_ids": [
             "LETTER@10",
@@ -46200,7 +46075,7 @@
             0
           ],
           "suffix_owners": [
-            6
+            5
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -46212,48 +46087,6 @@
           },
           "partition_ok": true,
           "id": "P1S1",
-          "_src_ok": true
-        },
-        {
-          "kind": "CELL",
-          "prefix": "ٱ",
-          "remainder": "شُّهَدَ",
-          "suffix": "آءُ",
-          "prefix_ids": [
-            "LETTER@0"
-          ],
-          "remainder_ids": [
-            "LETTER@2",
-            "MARK@3",
-            "MARK@4",
-            "DERIVED_LETTER@2#2",
-            "LETTER@5",
-            "MARK@6",
-            "LETTER@7",
-            "MARK@8"
-          ],
-          "suffix_ids": [
-            "LETTER@9",
-            "LETTER@10",
-            "MARK@11"
-          ],
-          "prefix_owners": [
-            0
-          ],
-          "suffix_owners": [
-            5,
-            6
-          ],
-          "verdict": "NOT_PROPOSED",
-          "reasons": [
-            "NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
-          ],
-          "pending": [],
-          "checks": {
-            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
-          },
-          "partition_ok": true,
-          "id": "P1S2",
           "_src_ok": true
         },
         {
@@ -46275,7 +46108,7 @@
           "suffix_ids": [
             "LETTER@7",
             "MARK@8",
-            "LETTER@9",
+            "EXTRA_LETTER@9",
             "LETTER@10",
             "MARK@11"
           ],
@@ -46284,8 +46117,50 @@
           ],
           "suffix_owners": [
             4,
-            5,
-            6
+            5
+          ],
+          "verdict": "NOT_PROPOSED",
+          "reasons": [
+            "NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
+          ],
+          "pending": [],
+          "checks": {
+            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
+          },
+          "partition_ok": true,
+          "id": "P1S2",
+          "_src_ok": true
+        },
+        {
+          "kind": "CELL",
+          "prefix": "ٱ",
+          "remainder": "شُّ",
+          "suffix": "هَدَآءُ",
+          "prefix_ids": [
+            "LETTER@0"
+          ],
+          "remainder_ids": [
+            "LETTER@2",
+            "MARK@3",
+            "MARK@4",
+            "DERIVED_LETTER@2#2"
+          ],
+          "suffix_ids": [
+            "LETTER@5",
+            "MARK@6",
+            "LETTER@7",
+            "MARK@8",
+            "EXTRA_LETTER@9",
+            "LETTER@10",
+            "MARK@11"
+          ],
+          "prefix_owners": [
+            0
+          ],
+          "suffix_owners": [
+            3,
+            4,
+            5
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -46316,7 +46191,7 @@
             "MARK@6",
             "LETTER@7",
             "MARK@8",
-            "LETTER@9",
+            "EXTRA_LETTER@9",
             "LETTER@10",
             "MARK@11"
           ],
@@ -46355,7 +46230,7 @@
             "MARK@6",
             "LETTER@7",
             "MARK@8",
-            "LETTER@9"
+            "EXTRA_LETTER@9"
           ],
           "suffix_ids": [
             "LETTER@10",
@@ -46366,7 +46241,7 @@
             1
           ],
           "suffix_owners": [
-            6
+            5
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -46378,49 +46253,6 @@
           },
           "partition_ok": true,
           "id": "P2S1",
-          "_src_ok": true
-        },
-        {
-          "kind": "CELL",
-          "prefix": "ٱشُّ",
-          "remainder": "هَدَ",
-          "suffix": "آءُ",
-          "prefix_ids": [
-            "LETTER@0",
-            "LETTER@2",
-            "MARK@3",
-            "MARK@4"
-          ],
-          "remainder_ids": [
-            "DERIVED_LETTER@2#2",
-            "LETTER@5",
-            "MARK@6",
-            "LETTER@7",
-            "MARK@8"
-          ],
-          "suffix_ids": [
-            "LETTER@9",
-            "LETTER@10",
-            "MARK@11"
-          ],
-          "prefix_owners": [
-            0,
-            1
-          ],
-          "suffix_owners": [
-            5,
-            6
-          ],
-          "verdict": "NOT_PROPOSED",
-          "reasons": [
-            "COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
-          ],
-          "pending": [],
-          "checks": {
-            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
-          },
-          "partition_ok": true,
-          "id": "P2S2",
           "_src_ok": true
         },
         {
@@ -46442,7 +46274,7 @@
           "suffix_ids": [
             "LETTER@7",
             "MARK@8",
-            "LETTER@9",
+            "EXTRA_LETTER@9",
             "LETTER@10",
             "MARK@11"
           ],
@@ -46452,8 +46284,7 @@
           ],
           "suffix_owners": [
             4,
-            5,
-            6
+            5
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -46464,7 +46295,7 @@
             "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
           },
           "partition_ok": true,
-          "id": "P2S3",
+          "id": "P2S2",
           "_src_ok": true
         }
       ],
@@ -46490,11 +46321,11 @@
         },
         {
           "part": "suffix",
-          "part_raw": "آءُ",
+          "part_raw": "دَآءُ",
           "candidate_id": "P0S2",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءa* ءu",
-          "part_ids": "LETTER@9;LETTER@10;MARK@11",
+          "cells": "دa* ءu",
+          "part_ids": "LETTER@7;MARK@8;EXTRA_LETTER@9;LETTER@10;MARK@11",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -46509,11 +46340,11 @@
         },
         {
           "part": "suffix",
-          "part_raw": "دَآءُ",
+          "part_raw": "هَدَآءُ",
           "candidate_id": "P0S3",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "دa ءa* ءu",
-          "part_ids": "LETTER@7;MARK@8;LETTER@9;LETTER@10;MARK@11",
+          "cells": "هa دa* ءu",
+          "part_ids": "LETTER@5;MARK@6;LETTER@7;MARK@8;EXTRA_LETTER@9;LETTER@10;MARK@11",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -46604,11 +46435,11 @@
         },
         {
           "part": "suffix",
-          "part_raw": "آءُ",
+          "part_raw": "دَآءُ",
           "candidate_id": "P1S2",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءa* ءu",
-          "part_ids": "LETTER@9;LETTER@10;MARK@11",
+          "cells": "دa* ءu",
+          "part_ids": "LETTER@7;MARK@8;EXTRA_LETTER@9;LETTER@10;MARK@11",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -46642,11 +46473,11 @@
         },
         {
           "part": "suffix",
-          "part_raw": "دَآءُ",
+          "part_raw": "هَدَآءُ",
           "candidate_id": "P1S3",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "دa ءa* ءu",
-          "part_ids": "LETTER@7;MARK@8;LETTER@9;LETTER@10;MARK@11",
+          "cells": "هa دa* ءu",
+          "part_ids": "LETTER@5;MARK@6;LETTER@7;MARK@8;EXTRA_LETTER@9;LETTER@10;MARK@11",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -46737,49 +46568,11 @@
         },
         {
           "part": "suffix",
-          "part_raw": "آءُ",
+          "part_raw": "دَآءُ",
           "candidate_id": "P2S2",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءa* ءu",
-          "part_ids": "LETTER@9;LETTER@10;MARK@11",
-          "entry_headword": "",
-          "entry_category": "",
-          "surface_equal": "",
-          "function_check": "NO_ENTRY",
-          "binding_status": "NO_MATCH",
-          "source_file": "",
-          "row_id": "",
-          "row_sha256": "",
-          "isolated_same_headword": "",
-          "conditions_met": "SOURCE_VOCALIZED ; ROLE_SUFFIX",
-          "conditions_missing": "ENTRY_USABLE ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
-        },
-        {
-          "part": "prefix",
-          "part_raw": "ٱشُّ",
-          "candidate_id": "P2S3",
-          "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءi شْ شu",
-          "part_ids": "LETTER@0;LETTER@2;MARK@3;MARK@4",
-          "entry_headword": "",
-          "entry_category": "",
-          "surface_equal": "",
-          "function_check": "NO_ENTRY",
-          "binding_status": "NO_MATCH",
-          "source_file": "",
-          "row_id": "",
-          "row_sha256": "",
-          "isolated_same_headword": "",
-          "conditions_met": "SOURCE_VOCALIZED ; ROLE_PREFIX",
-          "conditions_missing": "ENTRY_USABLE ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
-        },
-        {
-          "part": "suffix",
-          "part_raw": "دَآءُ",
-          "candidate_id": "P2S3",
-          "unified_verdict": "NOT_PROPOSED",
-          "cells": "دa ءa* ءu",
-          "part_ids": "LETTER@7;MARK@8;LETTER@9;LETTER@10;MARK@11",
+          "cells": "دa* ءu",
+          "part_ids": "LETTER@7;MARK@8;EXTRA_LETTER@9;LETTER@10;MARK@11",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -46795,7 +46588,7 @@
       ],
       "counts": {
         "NO_AFFIX_PROPOSAL": 1,
-        "NOT_PROPOSED": 11
+        "NOT_PROPOSED": 10
       }
     },
     {
@@ -51722,12 +51515,15 @@
             "ذ",
             "a",
             false,
-            0
+            2
           ],
           "marks": [
-            "فتحة"
+            "فتحة",
+            "مدّ"
           ],
-          "flags": []
+          "flags": [
+            "DAGGER_MADD_ALIF"
+          ]
         },
         {
           "idx": 1,
@@ -51775,7 +51571,7 @@
       "cell_error": "",
       "syllables": [
         {
-          "shape": "CV",
+          "shape": "CVV",
           "cells": [
             0
           ],
@@ -52013,7 +51809,7 @@
           "suffix_owners": [],
           "verdict": "NOT_PROPOSED",
           "reasons": [
-            "NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض"
+            "PREFIX_WITH_MADD_NOT_IN_TABLE: المدّ داخل الجزء لا يدخل جدول الأهلية التجريبي"
           ],
           "pending": [],
           "checks": {
@@ -52051,7 +51847,7 @@
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
-            "NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
+            "PREFIX_WITH_MADD_NOT_IN_TABLE: المدّ داخل الجزء لا يدخل جدول الأهلية التجريبي | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
           ],
           "pending": [],
           "checks": {
@@ -52090,7 +51886,7 @@
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
-            "NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض"
+            "PREFIX_WITH_MADD_NOT_IN_TABLE: المدّ داخل الجزء لا يدخل جدول الأهلية التجريبي"
           ],
           "pending": [],
           "checks": {
@@ -52239,7 +52035,7 @@
           "part_raw": "ذَٰ",
           "candidate_id": "P1S0",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "ذa",
+          "cells": "ذa*",
           "part_ids": "LETTER@0;MARK@1;MARK@2",
           "entry_headword": "",
           "entry_category": "",
@@ -52258,7 +52054,7 @@
           "part_raw": "ذَٰ",
           "candidate_id": "P1S1",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "ذa",
+          "cells": "ذa*",
           "part_ids": "LETTER@0;MARK@1;MARK@2",
           "entry_headword": "",
           "entry_category": "",
@@ -52296,7 +52092,7 @@
           "part_raw": "ذَٰ",
           "candidate_id": "P1S2",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "ذa",
+          "cells": "ذa*",
           "part_ids": "LETTER@0;MARK@1;MARK@2",
           "entry_headword": "",
           "entry_category": "",
@@ -52334,7 +52130,7 @@
           "part_raw": "ذَٰلِ",
           "candidate_id": "P2S0",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "ذa لi",
+          "cells": "ذa* لi",
           "part_ids": "LETTER@0;MARK@1;MARK@2;LETTER@3;MARK@4",
           "entry_headword": "",
           "entry_category": "",
@@ -52353,7 +52149,7 @@
           "part_raw": "ذَٰلِ",
           "candidate_id": "P2S1",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "ذa لi",
+          "cells": "ذa* لi",
           "part_ids": "LETTER@0;MARK@1;MARK@2;LETTER@3;MARK@4",
           "entry_headword": "",
           "entry_category": "",
@@ -55028,12 +54824,15 @@
             "ه",
             "a",
             false,
-            0
+            2
           ],
           "marks": [
-            "فتحة"
+            "فتحة",
+            "مدّ"
           ],
-          "flags": []
+          "flags": [
+            "DAGGER_MADD_ALIF"
+          ]
         },
         {
           "idx": 5,
@@ -55085,7 +54884,7 @@
           "reason": "مقطع مرخّص"
         },
         {
-          "shape": "CV",
+          "shape": "CVV",
           "cells": [
             4
           ],
@@ -55731,7 +55530,7 @@
           "part_raw": "هَٰدَةِ",
           "candidate_id": "P0S3",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "هa دa ةi",
+          "cells": "هa* دa ةi",
           "part_ids": "LETTER@6;MARK@7;MARK@8;LETTER@9;MARK@10;LETTER@11;MARK@12",
           "entry_headword": "",
           "entry_category": "",
@@ -55864,7 +55663,7 @@
           "part_raw": "هَٰدَةِ",
           "candidate_id": "P1S3",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "هa دa ةi",
+          "cells": "هa* دa ةi",
           "part_ids": "LETTER@6;MARK@7;MARK@8;LETTER@9;MARK@10;LETTER@11;MARK@12",
           "entry_headword": "",
           "entry_category": "",
@@ -55997,7 +55796,7 @@
           "part_raw": "هَٰدَةِ",
           "candidate_id": "P2S3",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "هa دa ةi",
+          "cells": "هa* دa ةi",
           "part_ids": "LETTER@6;MARK@7;MARK@8;LETTER@9;MARK@10;LETTER@11;MARK@12",
           "entry_headword": "",
           "entry_category": "",
@@ -58084,32 +57883,16 @@
             "ل",
             "a",
             false,
-            0
-          ],
-          "marks": [
-            "فتحة",
-            "شدة(second)"
-          ],
-          "flags": [
-            "SHADDA_SPLIT"
-          ]
-        },
-        {
-          "idx": 3,
-          "carrier": "ء",
-          "identity": [
-            "ء",
-            "a",
-            false,
             2
           ],
           "marks": [
             "فتحة",
-            "مدّ"
+            "مدّ",
+            "شدة(second)"
           ],
           "flags": [
-            "HAMZA_ON_ALIF",
-            "MADDA_AS_LONG_A"
+            "NFC_COMPOSED_MADDA_ALIF",
+            "SHADDA_SPLIT"
           ]
         }
       ],
@@ -58125,17 +57908,9 @@
           "reason": "مقطع مرخّص"
         },
         {
-          "shape": "CV",
-          "cells": [
-            2
-          ],
-          "valid": true,
-          "reason": "مقطع مرخّص"
-        },
-        {
           "shape": "CVV",
           "cells": [
-            3
+            2
           ],
           "valid": true,
           "reason": "مقطع مرخّص"
@@ -58193,7 +57968,7 @@
             "MARK@3",
             "MARK@4",
             "DERIVED_LETTER@2#2",
-            "LETTER@5"
+            "EXTRA_LETTER@5"
           ],
           "suffix_ids": [],
           "verdict": "NO_AFFIX_PROPOSAL",
@@ -58215,15 +57990,15 @@
             "MARK@1",
             "LETTER@2",
             "MARK@3",
-            "MARK@4",
-            "DERIVED_LETTER@2#2"
+            "MARK@4"
           ],
           "suffix_ids": [
-            "LETTER@5"
+            "DERIVED_LETTER@2#2",
+            "EXTRA_LETTER@5"
           ],
           "prefix_owners": [],
           "suffix_owners": [
-            3
+            2
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -58235,40 +58010,6 @@
           },
           "partition_ok": true,
           "id": "P0S1",
-          "_src_ok": true
-        },
-        {
-          "kind": "CELL",
-          "prefix": "",
-          "remainder": "إِلَّ",
-          "suffix": "آ",
-          "prefix_ids": [],
-          "remainder_ids": [
-            "LETTER@0",
-            "MARK@1",
-            "LETTER@2",
-            "MARK@3",
-            "MARK@4"
-          ],
-          "suffix_ids": [
-            "DERIVED_LETTER@2#2",
-            "LETTER@5"
-          ],
-          "prefix_owners": [],
-          "suffix_owners": [
-            2,
-            3
-          ],
-          "verdict": "NOT_PROPOSED",
-          "reasons": [
-            "NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
-          ],
-          "pending": [],
-          "checks": {
-            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
-          },
-          "partition_ok": true,
-          "id": "P0S2",
           "_src_ok": true
         },
         {
@@ -58286,13 +58027,12 @@
             "MARK@3",
             "MARK@4",
             "DERIVED_LETTER@2#2",
-            "LETTER@5"
+            "EXTRA_LETTER@5"
           ],
           "prefix_owners": [],
           "suffix_owners": [
             1,
-            2,
-            3
+            2
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -58303,7 +58043,7 @@
             "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
           },
           "partition_ok": true,
-          "id": "P0S3",
+          "id": "P0S2",
           "_src_ok": true
         },
         {
@@ -58320,7 +58060,7 @@
             "MARK@3",
             "MARK@4",
             "DERIVED_LETTER@2#2",
-            "LETTER@5"
+            "EXTRA_LETTER@5"
           ],
           "suffix_ids": [],
           "prefix_owners": [
@@ -58351,17 +58091,17 @@
           "remainder_ids": [
             "LETTER@2",
             "MARK@3",
-            "MARK@4",
-            "DERIVED_LETTER@2#2"
+            "MARK@4"
           ],
           "suffix_ids": [
-            "LETTER@5"
+            "DERIVED_LETTER@2#2",
+            "EXTRA_LETTER@5"
           ],
           "prefix_owners": [
             0
           ],
           "suffix_owners": [
-            3
+            2
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -58374,77 +58114,6 @@
           "partition_ok": true,
           "id": "P1S1",
           "_src_ok": true
-        },
-        {
-          "kind": "CELL",
-          "prefix": "إِ",
-          "remainder": "لَّ",
-          "suffix": "آ",
-          "prefix_ids": [
-            "LETTER@0",
-            "MARK@1"
-          ],
-          "remainder_ids": [
-            "LETTER@2",
-            "MARK@3",
-            "MARK@4"
-          ],
-          "suffix_ids": [
-            "DERIVED_LETTER@2#2",
-            "LETTER@5"
-          ],
-          "prefix_owners": [
-            0
-          ],
-          "suffix_owners": [
-            2,
-            3
-          ],
-          "verdict": "NOT_PROPOSED",
-          "reasons": [
-            "NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
-          ],
-          "pending": [],
-          "checks": {
-            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
-          },
-          "partition_ok": true,
-          "id": "P1S2",
-          "_src_ok": true
-        },
-        {
-          "kind": "CELL",
-          "prefix": "إِلَّ",
-          "remainder": "آ",
-          "suffix": "",
-          "prefix_ids": [
-            "LETTER@0",
-            "MARK@1",
-            "LETTER@2",
-            "MARK@3",
-            "MARK@4"
-          ],
-          "remainder_ids": [
-            "DERIVED_LETTER@2#2",
-            "LETTER@5"
-          ],
-          "suffix_ids": [],
-          "prefix_owners": [
-            0,
-            1
-          ],
-          "suffix_owners": [],
-          "verdict": "NOT_PROPOSED",
-          "reasons": [
-            "COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق"
-          ],
-          "pending": [],
-          "checks": {
-            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
-          },
-          "partition_ok": true,
-          "id": "P2S0",
-          "_src_ok": true
         }
       ],
       "bindings": [
@@ -58454,26 +58123,7 @@
           "candidate_id": "P0S1",
           "unified_verdict": "NOT_PROPOSED",
           "cells": "ءa*",
-          "part_ids": "LETTER@5",
-          "entry_headword": "",
-          "entry_category": "",
-          "surface_equal": "",
-          "function_check": "NO_ENTRY",
-          "binding_status": "NO_MATCH",
-          "source_file": "",
-          "row_id": "",
-          "row_sha256": "",
-          "isolated_same_headword": "",
-          "conditions_met": "",
-          "conditions_missing": "ENTRY_USABLE ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
-        },
-        {
-          "part": "suffix",
-          "part_raw": "آ",
-          "candidate_id": "P0S2",
-          "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءa*",
-          "part_ids": "DERIVED_LETTER@2#2;LETTER@5",
+          "part_ids": "DERIVED_LETTER@2#2;EXTRA_LETTER@5",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -58489,10 +58139,10 @@
         {
           "part": "suffix",
           "part_raw": "لَّآ",
-          "candidate_id": "P0S3",
+          "candidate_id": "P0S2",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "لْ لa ءa*",
-          "part_ids": "LETTER@2;MARK@3;MARK@4;DERIVED_LETTER@2#2;LETTER@5",
+          "cells": "لْ لa*",
+          "part_ids": "LETTER@2;MARK@3;MARK@4;DERIVED_LETTER@2#2;EXTRA_LETTER@5",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -58549,45 +58199,7 @@
           "candidate_id": "P1S1",
           "unified_verdict": "NOT_PROPOSED",
           "cells": "ءa*",
-          "part_ids": "LETTER@5",
-          "entry_headword": "",
-          "entry_category": "",
-          "surface_equal": "",
-          "function_check": "NO_ENTRY",
-          "binding_status": "NO_MATCH",
-          "source_file": "",
-          "row_id": "",
-          "row_sha256": "",
-          "isolated_same_headword": "",
-          "conditions_met": "",
-          "conditions_missing": "ENTRY_USABLE ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
-        },
-        {
-          "part": "prefix",
-          "part_raw": "إِ",
-          "candidate_id": "P1S2",
-          "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءi",
-          "part_ids": "LETTER@0;MARK@1",
-          "entry_headword": "",
-          "entry_category": "",
-          "surface_equal": "",
-          "function_check": "NO_ENTRY",
-          "binding_status": "NO_MATCH",
-          "source_file": "",
-          "row_id": "",
-          "row_sha256": "",
-          "isolated_same_headword": "",
-          "conditions_met": "SOURCE_VOCALIZED ; ROLE_PREFIX",
-          "conditions_missing": "ENTRY_USABLE ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
-        },
-        {
-          "part": "suffix",
-          "part_raw": "آ",
-          "candidate_id": "P1S2",
-          "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءa*",
-          "part_ids": "DERIVED_LETTER@2#2;LETTER@5",
+          "part_ids": "DERIVED_LETTER@2#2;EXTRA_LETTER@5",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -58599,30 +58211,11 @@
           "isolated_same_headword": "",
           "conditions_met": "",
           "conditions_missing": "ENTRY_USABLE ; SHADDA_DERIVED_CELL_COVERAGE_DECLARED ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
-        },
-        {
-          "part": "prefix",
-          "part_raw": "إِلَّ",
-          "candidate_id": "P2S0",
-          "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءi لْ لa",
-          "part_ids": "LETTER@0;MARK@1;LETTER@2;MARK@3;MARK@4",
-          "entry_headword": "",
-          "entry_category": "",
-          "surface_equal": "",
-          "function_check": "NO_ENTRY",
-          "binding_status": "NO_MATCH",
-          "source_file": "",
-          "row_id": "",
-          "row_sha256": "",
-          "isolated_same_headword": "",
-          "conditions_met": "SOURCE_VOCALIZED ; ROLE_PREFIX",
-          "conditions_missing": "ENTRY_USABLE ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
         }
       ],
       "counts": {
         "NO_AFFIX_PROPOSAL": 1,
-        "NOT_PROPOSED": 7
+        "NOT_PROPOSED": 4
       }
     },
     {
@@ -59295,12 +58888,15 @@
             "ج",
             "a",
             false,
-            0
+            2
           ],
           "marks": [
-            "فتحة"
+            "فتحة",
+            "مدّ"
           ],
-          "flags": []
+          "flags": [
+            "DAGGER_MADD_ALIF"
+          ]
         },
         {
           "idx": 2,
@@ -59342,7 +58938,7 @@
           "reason": "مقطع مرخّص"
         },
         {
-          "shape": "CV",
+          "shape": "CVV",
           "cells": [
             1
           ],
@@ -59787,7 +59383,7 @@
           "part_raw": "جَٰرَةً",
           "candidate_id": "P0S3",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "جa رa ةa",
+          "cells": "جa* رa ةa",
           "part_ids": "LETTER@2;MARK@3;MARK@4;LETTER@5;MARK@6;LETTER@7;MARK@8",
           "entry_headword": "",
           "entry_category": "",
@@ -59901,7 +59497,7 @@
           "part_raw": "تِجَٰ",
           "candidate_id": "P2S0",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "تi جa",
+          "cells": "تi جa*",
           "part_ids": "LETTER@0;MARK@1;LETTER@2;MARK@3;MARK@4",
           "entry_headword": "",
           "entry_category": "",
@@ -59920,7 +59516,7 @@
           "part_raw": "تِجَٰ",
           "candidate_id": "P2S1",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "تi جa",
+          "cells": "تi جa*",
           "part_ids": "LETTER@0;MARK@1;LETTER@2;MARK@3;MARK@4",
           "entry_headword": "",
           "entry_category": "",
@@ -68330,20 +67926,6 @@
             "ض",
             "a",
             false,
-            0
-          ],
-          "marks": [
-            "فتحة"
-          ],
-          "flags": []
-        },
-        {
-          "idx": 2,
-          "carrier": "ء",
-          "identity": [
-            "ء",
-            "a",
-            false,
             2
           ],
           "marks": [
@@ -68351,12 +67933,11 @@
             "مدّ"
           ],
           "flags": [
-            "HAMZA_ON_ALIF",
-            "MADDA_AS_LONG_A"
+            "NFC_COMPOSED_MADDA_ALIF"
           ]
         },
         {
-          "idx": 3,
+          "idx": 2,
           "carrier": "ر",
           "identity": [
             "ر",
@@ -68371,7 +67952,7 @@
           "flags": []
         },
         {
-          "idx": 4,
+          "idx": 3,
           "carrier": "ر",
           "identity": [
             "ر",
@@ -68399,18 +67980,10 @@
           "reason": "مقطع مرخّص"
         },
         {
-          "shape": "CV",
-          "cells": [
-            1
-          ],
-          "valid": true,
-          "reason": "مقطع مرخّص"
-        },
-        {
           "shape": "CVVC",
           "cells": [
-            2,
-            3
+            1,
+            2
           ],
           "valid": true,
           "reason": "مقطع مرخّص"
@@ -68418,7 +67991,7 @@
         {
           "shape": "CV",
           "cells": [
-            4
+            3
           ],
           "valid": true,
           "reason": "مقطع مرخّص"
@@ -68484,11 +68057,11 @@
             "MARK@1",
             "LETTER@2",
             "MARK@3",
-            "LETTER@4",
+            "EXTRA_LETTER@4",
             "LETTER@5",
             "MARK@6",
             "MARK@7",
-            "DERIVED_LETTER@5#4"
+            "DERIVED_LETTER@5#3"
           ],
           "suffix_ids": [],
           "verdict": "NO_AFFIX_PROPOSAL",
@@ -68510,17 +68083,17 @@
             "MARK@1",
             "LETTER@2",
             "MARK@3",
-            "LETTER@4",
+            "EXTRA_LETTER@4",
             "LETTER@5",
             "MARK@6",
             "MARK@7"
           ],
           "suffix_ids": [
-            "DERIVED_LETTER@5#4"
+            "DERIVED_LETTER@5#3"
           ],
           "prefix_owners": [],
           "suffix_owners": [
-            4
+            3
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -68545,18 +68118,18 @@
             "MARK@1",
             "LETTER@2",
             "MARK@3",
-            "LETTER@4"
+            "EXTRA_LETTER@4"
           ],
           "suffix_ids": [
             "LETTER@5",
             "MARK@6",
             "MARK@7",
-            "DERIVED_LETTER@5#4"
+            "DERIVED_LETTER@5#3"
           ],
           "prefix_owners": [],
           "suffix_owners": [
-            3,
-            4
+            2,
+            3
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -68573,27 +68146,27 @@
         {
           "kind": "CELL",
           "prefix": "",
-          "remainder": "يُضَ",
-          "suffix": "آرَّ",
+          "remainder": "يُ",
+          "suffix": "ضَآرَّ",
           "prefix_ids": [],
           "remainder_ids": [
             "LETTER@0",
-            "MARK@1",
-            "LETTER@2",
-            "MARK@3"
+            "MARK@1"
           ],
           "suffix_ids": [
-            "LETTER@4",
+            "LETTER@2",
+            "MARK@3",
+            "EXTRA_LETTER@4",
             "LETTER@5",
             "MARK@6",
             "MARK@7",
-            "DERIVED_LETTER@5#4"
+            "DERIVED_LETTER@5#3"
           ],
           "prefix_owners": [],
           "suffix_owners": [
+            1,
             2,
-            3,
-            4
+            3
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -68619,11 +68192,11 @@
           "remainder_ids": [
             "LETTER@2",
             "MARK@3",
-            "LETTER@4",
+            "EXTRA_LETTER@4",
             "LETTER@5",
             "MARK@6",
             "MARK@7",
-            "DERIVED_LETTER@5#4"
+            "DERIVED_LETTER@5#3"
           ],
           "suffix_ids": [],
           "prefix_owners": [
@@ -68655,19 +68228,19 @@
           "remainder_ids": [
             "LETTER@2",
             "MARK@3",
-            "LETTER@4",
+            "EXTRA_LETTER@4",
             "LETTER@5",
             "MARK@6",
             "MARK@7"
           ],
           "suffix_ids": [
-            "DERIVED_LETTER@5#4"
+            "DERIVED_LETTER@5#3"
           ],
           "prefix_owners": [
             0
           ],
           "suffix_owners": [
-            4
+            3
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -68693,20 +68266,20 @@
           "remainder_ids": [
             "LETTER@2",
             "MARK@3",
-            "LETTER@4"
+            "EXTRA_LETTER@4"
           ],
           "suffix_ids": [
             "LETTER@5",
             "MARK@6",
             "MARK@7",
-            "DERIVED_LETTER@5#4"
+            "DERIVED_LETTER@5#3"
           ],
           "prefix_owners": [
             0
           ],
           "suffix_owners": [
-            3,
-            4
+            2,
+            3
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -68722,61 +68295,21 @@
         },
         {
           "kind": "CELL",
-          "prefix": "يُ",
-          "remainder": "ضَ",
-          "suffix": "آرَّ",
-          "prefix_ids": [
-            "LETTER@0",
-            "MARK@1"
-          ],
-          "remainder_ids": [
-            "LETTER@2",
-            "MARK@3"
-          ],
-          "suffix_ids": [
-            "LETTER@4",
-            "LETTER@5",
-            "MARK@6",
-            "MARK@7",
-            "DERIVED_LETTER@5#4"
-          ],
-          "prefix_owners": [
-            0
-          ],
-          "suffix_owners": [
-            2,
-            3,
-            4
-          ],
-          "verdict": "NOT_PROPOSED",
-          "reasons": [
-            "NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
-          ],
-          "pending": [],
-          "checks": {
-            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
-          },
-          "partition_ok": true,
-          "id": "P1S3",
-          "_src_ok": true
-        },
-        {
-          "kind": "CELL",
-          "prefix": "يُضَ",
-          "remainder": "آرَّ",
+          "prefix": "يُضَآ",
+          "remainder": "رَّ",
           "suffix": "",
           "prefix_ids": [
             "LETTER@0",
             "MARK@1",
             "LETTER@2",
-            "MARK@3"
+            "MARK@3",
+            "EXTRA_LETTER@4"
           ],
           "remainder_ids": [
-            "LETTER@4",
             "LETTER@5",
             "MARK@6",
             "MARK@7",
-            "DERIVED_LETTER@5#4"
+            "DERIVED_LETTER@5#3"
           ],
           "suffix_ids": [],
           "prefix_owners": [
@@ -68798,30 +68331,30 @@
         },
         {
           "kind": "CELL",
-          "prefix": "يُضَ",
-          "remainder": "آرَّ",
+          "prefix": "يُضَآ",
+          "remainder": "رَّ",
           "suffix": "",
           "prefix_ids": [
             "LETTER@0",
             "MARK@1",
             "LETTER@2",
-            "MARK@3"
+            "MARK@3",
+            "EXTRA_LETTER@4"
           ],
           "remainder_ids": [
-            "LETTER@4",
             "LETTER@5",
             "MARK@6",
             "MARK@7"
           ],
           "suffix_ids": [
-            "DERIVED_LETTER@5#4"
+            "DERIVED_LETTER@5#3"
           ],
           "prefix_owners": [
             0,
             1
           ],
           "suffix_owners": [
-            4
+            3
           ],
           "verdict": "NOT_PROPOSED",
           "reasons": [
@@ -68834,46 +68367,6 @@
           "partition_ok": true,
           "id": "P2S1",
           "_src_ok": true
-        },
-        {
-          "kind": "CELL",
-          "prefix": "يُضَ",
-          "remainder": "آ",
-          "suffix": "رَّ",
-          "prefix_ids": [
-            "LETTER@0",
-            "MARK@1",
-            "LETTER@2",
-            "MARK@3"
-          ],
-          "remainder_ids": [
-            "LETTER@4"
-          ],
-          "suffix_ids": [
-            "LETTER@5",
-            "MARK@6",
-            "MARK@7",
-            "DERIVED_LETTER@5#4"
-          ],
-          "prefix_owners": [
-            0,
-            1
-          ],
-          "suffix_owners": [
-            3,
-            4
-          ],
-          "verdict": "NOT_PROPOSED",
-          "reasons": [
-            "COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي"
-          ],
-          "pending": [],
-          "checks": {
-            "REMAINDER_PRONOUNCEABLE_ALONE": "NOT_JUDGED"
-          },
-          "partition_ok": true,
-          "id": "P2S2",
-          "_src_ok": true
         }
       ],
       "bindings": [
@@ -68883,7 +68376,7 @@
           "candidate_id": "P0S2",
           "unified_verdict": "NOT_PROPOSED",
           "cells": "رْ رa",
-          "part_ids": "LETTER@5;MARK@6;MARK@7;DERIVED_LETTER@5#4",
+          "part_ids": "LETTER@5;MARK@6;MARK@7;DERIVED_LETTER@5#3",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -68898,11 +68391,11 @@
         },
         {
           "part": "suffix",
-          "part_raw": "آرَّ",
+          "part_raw": "ضَآرَّ",
           "candidate_id": "P0S3",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءa* رْ رa",
-          "part_ids": "LETTER@4;LETTER@5;MARK@6;MARK@7;DERIVED_LETTER@5#4",
+          "cells": "ضa* رْ رa",
+          "part_ids": "LETTER@2;MARK@3;EXTRA_LETTER@4;LETTER@5;MARK@6;MARK@7;DERIVED_LETTER@5#3",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -68978,7 +68471,7 @@
           "candidate_id": "P1S2",
           "unified_verdict": "NOT_PROPOSED",
           "cells": "رْ رa",
-          "part_ids": "LETTER@5;MARK@6;MARK@7;DERIVED_LETTER@5#4",
+          "part_ids": "LETTER@5;MARK@6;MARK@7;DERIVED_LETTER@5#3",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -68993,49 +68486,11 @@
         },
         {
           "part": "prefix",
-          "part_raw": "يُ",
-          "candidate_id": "P1S3",
-          "unified_verdict": "NOT_PROPOSED",
-          "cells": "يu",
-          "part_ids": "LETTER@0;MARK@1",
-          "entry_headword": "",
-          "entry_category": "",
-          "surface_equal": "",
-          "function_check": "NO_ENTRY",
-          "binding_status": "NO_MATCH",
-          "source_file": "",
-          "row_id": "",
-          "row_sha256": "",
-          "isolated_same_headword": "",
-          "conditions_met": "SOURCE_VOCALIZED ; ROLE_PREFIX",
-          "conditions_missing": "ENTRY_USABLE ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
-        },
-        {
-          "part": "suffix",
-          "part_raw": "آرَّ",
-          "candidate_id": "P1S3",
-          "unified_verdict": "NOT_PROPOSED",
-          "cells": "ءa* رْ رa",
-          "part_ids": "LETTER@4;LETTER@5;MARK@6;MARK@7;DERIVED_LETTER@5#4",
-          "entry_headword": "",
-          "entry_category": "",
-          "surface_equal": "",
-          "function_check": "NO_ENTRY",
-          "binding_status": "OUT_OF_CURRENT_COVERAGE",
-          "source_file": "",
-          "row_id": "",
-          "row_sha256": "",
-          "isolated_same_headword": "",
-          "conditions_met": "SOURCE_VOCALIZED ; ROLE_SUFFIX",
-          "conditions_missing": "ENTRY_USABLE ; SHADDA_DERIVED_CELL_COVERAGE_DECLARED ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
-        },
-        {
-          "part": "prefix",
-          "part_raw": "يُضَ",
+          "part_raw": "يُضَآ",
           "candidate_id": "P2S0",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "يu ضa",
-          "part_ids": "LETTER@0;MARK@1;LETTER@2;MARK@3",
+          "cells": "يu ضa*",
+          "part_ids": "LETTER@0;MARK@1;LETTER@2;MARK@3;EXTRA_LETTER@4",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -69050,11 +68505,11 @@
         },
         {
           "part": "prefix",
-          "part_raw": "يُضَ",
+          "part_raw": "يُضَآ",
           "candidate_id": "P2S1",
           "unified_verdict": "NOT_PROPOSED",
-          "cells": "يu ضa",
-          "part_ids": "LETTER@0;MARK@1;LETTER@2;MARK@3",
+          "cells": "يu ضa*",
+          "part_ids": "LETTER@0;MARK@1;LETTER@2;MARK@3;EXTRA_LETTER@4",
           "entry_headword": "",
           "entry_category": "",
           "surface_equal": "",
@@ -69066,49 +68521,11 @@
           "isolated_same_headword": "",
           "conditions_met": "SOURCE_VOCALIZED ; ROLE_PREFIX",
           "conditions_missing": "ENTRY_USABLE ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
-        },
-        {
-          "part": "prefix",
-          "part_raw": "يُضَ",
-          "candidate_id": "P2S2",
-          "unified_verdict": "NOT_PROPOSED",
-          "cells": "يu ضa",
-          "part_ids": "LETTER@0;MARK@1;LETTER@2;MARK@3",
-          "entry_headword": "",
-          "entry_category": "",
-          "surface_equal": "",
-          "function_check": "NO_ENTRY",
-          "binding_status": "NO_MATCH",
-          "source_file": "",
-          "row_id": "",
-          "row_sha256": "",
-          "isolated_same_headword": "",
-          "conditions_met": "SOURCE_VOCALIZED ; ROLE_PREFIX",
-          "conditions_missing": "ENTRY_USABLE ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
-        },
-        {
-          "part": "suffix",
-          "part_raw": "رَّ",
-          "candidate_id": "P2S2",
-          "unified_verdict": "NOT_PROPOSED",
-          "cells": "رْ رa",
-          "part_ids": "LETTER@5;MARK@6;MARK@7;DERIVED_LETTER@5#4",
-          "entry_headword": "",
-          "entry_category": "",
-          "surface_equal": "",
-          "function_check": "NO_ENTRY",
-          "binding_status": "OUT_OF_CURRENT_COVERAGE",
-          "source_file": "",
-          "row_id": "",
-          "row_sha256": "",
-          "isolated_same_headword": "",
-          "conditions_met": "SOURCE_VOCALIZED ; ROLE_SUFFIX",
-          "conditions_missing": "ENTRY_USABLE ; SHADDA_DERIVED_CELL_COVERAGE_DECLARED ; FUNCTION_RULE_DOCUMENTED ; HOST_COMPAT_DOCUMENTED ; RESOURCE_COMPLETENESS_DECLARED"
         }
       ],
       "counts": {
         "NO_AFFIX_PROPOSAL": 1,
-        "NOT_PROPOSED": 9,
+        "NOT_PROPOSED": 7,
         "OPEN": 1
       }
     },

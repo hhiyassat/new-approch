@@ -26,7 +26,7 @@ CASES = [
     # همزة الوصل ٱ مقابل ا: الخلايا تبنيهما بالتساوي (قاعدة gate غير مسجلة)
     ('wasl_vs_alif', 'ٱلشُّهَدَآءِ', 'الشُّهَدَآءِ', 'EQUAL', 'OBSERVED_GATE_RULE_UNREGISTERED', 'G-WASL: gate يعامل ٱ كا في هذا الموضع'),
     # الخنجرية U+0670 ليست ألفًا: لا يُنشأ حامل ألف، ولا تتطابق مع ألف
-    ('khanjariyya_vs_alif_must_differ', 'ذَٰلِكَ', 'ذَالِكَ', 'DIFFERENT', 'AMBIGUOUS_NOT_RESOLVED', 'الخنجرية علامة على ذ، ولا تُعد ألفًا حتى يُحسم'),
+    ('khanjariyya_vs_alif_equal', 'ذَٰلِكَ', 'ذَالِكَ', 'EQUAL', 'DECIDED_KHANJARIYYA_IS_MADD_ALIF', 'الخنجرية بعد فتحة = ألف المدّ (قرار المنفِّذ، قابل للمراجعة من المالك)'),
     # تنوين وشدة: فرق الشدة يغيّر الخلايا
     ('shadda_must_differ', 'مُّسَمًّى', 'مُسَمًّى', 'DIFFERENT', 'DECLARED_CELL_TEST', 'الشدة تغيّر الخلايا'),
 ]

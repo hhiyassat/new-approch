@@ -6,24 +6,24 @@
   "word_status": {
     "ANALYSED": 129
   },
-  "candidates_total": 1004,
+  "candidates_total": 997,
   "candidates_by_verdict": {
     "NO_AFFIX_PROPOSAL": 129,
     "OPEN": 113,
-    "NOT_PROPOSED": 762
+    "NOT_PROPOSED": 755
   },
-  "parts_total": 1202,
+  "parts_total": 1190,
   "parts_by_binding_status": {
-    "NO_MATCH": 827,
-    "OUT_OF_CURRENT_COVERAGE": 120,
+    "NO_MATCH": 817,
+    "OUT_OF_CURRENT_COVERAGE": 118,
     "UNVOCALIZED_PART": 99,
     "IDENTITY_MATCH": 156
   },
   "identity_matches": 156,
-  "out_of_current_coverage": 120,
+  "out_of_current_coverage": 118,
   "candidates_deferred_open": 113,
   "candidates_rejected": 0,
-  "candidates_not_proposed": 762,
+  "candidates_not_proposed": 755,
   "source_not_preserved_words": [],
   "errors": [],
   "LICENSED": 0,

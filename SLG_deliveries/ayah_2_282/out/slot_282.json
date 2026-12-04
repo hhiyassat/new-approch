@@ -18,7 +18,7 @@
      "shape_ok": true,
      "shape_reason": "OK",
      "shapes": [
-      "CV"
+      "CVV"
      ]
     },
     {
@@ -2310,7 +2310,7 @@
      "shape_ok": true,
      "shape_reason": "OK",
      "shapes": [
-      "CV",
+      "CVV",
       "CV",
       "CVC"
      ]
@@ -2377,7 +2377,7 @@
      "shapes": [
       "CVCC",
       "CV",
-      "CV",
+      "CVV",
       "CV",
       "CV"
      ]
@@ -2465,7 +2465,7 @@
      "shape_reason": "OK",
      "shapes": [
       "CV",
-      "CV",
+      "CVV",
       "CV",
       "CV"
      ]

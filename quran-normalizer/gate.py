@@ -141,6 +141,12 @@ def build_cells(word):
                 i += 1
                 continue
             raise ValueError(f'ألف بلا حامل عند الموضع {i} في {word!r}')
+        if ch == 'آ' and cells and cells[-1].vowel == 'a' and not cells[-1].long:
+            # آ المركّبة (NFC) بعد فتحة = ا+ٓ بعد فتحة: مدّ على الحرف السابق، لا حامل جديد
+            cells[-1].long = 2
+            cells[-1].flags.append('NFC_COMPOSED_MADDA_ALIF')
+            i += 1
+            continue
         if ch == WASLA or ch in HAMZA_ALIF:
             carrier = 'ء'
             marks, j = _marks_after(word, i + 1)
@@ -237,6 +243,13 @@ def _cell_from_marks(idx, carrier, marks, span):
             c.vowel = VOWEL_OF_MARKS[m]
         elif m in (SUKUN, SMALL_SUKUN):
             c.sukun = True
+    if DAGGER in marks:
+        # الخنجرية U+0670: بعد فتحة هي ألف المدّ (ذَٰلِكَ = ذالِكَ)، وغير ذلك لا تُقرأ وتُوسم
+        if c.vowel == 'a' and not c.long:
+            c.long = 2
+            c.flags.append('DAGGER_MADD_ALIF')
+        else:
+            c.flags.append('DAGGER_NOT_READ')
     if c.vowel is None and not c.sukun:
         c.sukun = True
         c.flags.append('UNMARKED')          # حركة غير مكتوبة: تُوسم استنتاجاً

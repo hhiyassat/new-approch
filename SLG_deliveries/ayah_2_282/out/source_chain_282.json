@@ -11942,10 +11942,6 @@
     {
      "idx": 5,
      "carrier": "ء"
-    },
-    {
-     "idx": 6,
-     "carrier": "ء"
     }
    ],
    "links": [
@@ -12075,13 +12071,13 @@
      "char": "آ",
      "status": "COMPONENT",
      "cells": [
-      5
+      4
      ],
      "comp_ids": [
-      "LETTER@9"
+      "EXTRA_LETTER@9"
      ],
      "kinds": [
-      "LETTER"
+      "EXTRA_LETTER"
      ]
     },
     {
@@ -12089,7 +12085,7 @@
      "char": "ء",
      "status": "COMPONENT",
      "cells": [
-      6
+      5
      ],
      "comp_ids": [
       "LETTER@10"
@@ -12103,7 +12099,7 @@
      "char": "ِ",
      "status": "COMPONENT",
      "cells": [
-      6
+      5
      ],
      "comp_ids": [
       "MARK@11"
@@ -13777,10 +13773,6 @@
     {
      "idx": 5,
      "carrier": "ء"
-    },
-    {
-     "idx": 6,
-     "carrier": "ء"
     }
    ],
    "links": [
@@ -13910,13 +13902,13 @@
      "char": "آ",
      "status": "COMPONENT",
      "cells": [
-      5
+      4
      ],
      "comp_ids": [
-      "LETTER@9"
+      "EXTRA_LETTER@9"
      ],
      "kinds": [
-      "LETTER"
+      "EXTRA_LETTER"
      ]
     },
     {
@@ -13924,7 +13916,7 @@
      "char": "ء",
      "status": "COMPONENT",
      "cells": [
-      6
+      5
      ],
      "comp_ids": [
       "LETTER@10"
@@ -13938,7 +13930,7 @@
      "char": "ُ",
      "status": "COMPONENT",
      "cells": [
-      6
+      5
      ],
      "comp_ids": [
       "MARK@11"
@@ -17748,10 +17740,6 @@
     {
      "idx": 2,
      "carrier": "ل"
-    },
-    {
-     "idx": 3,
-     "carrier": "ء"
     }
    ],
    "links": [
@@ -17833,13 +17821,13 @@
      "char": "آ",
      "status": "COMPONENT",
      "cells": [
-      3
+      2
      ],
      "comp_ids": [
-      "LETTER@5"
+      "EXTRA_LETTER@5"
      ],
      "kinds": [
-      "LETTER"
+      "EXTRA_LETTER"
      ]
     }
    ]
@@ -20863,14 +20851,10 @@
     },
     {
      "idx": 2,
-     "carrier": "ء"
-    },
-    {
-     "idx": 3,
      "carrier": "ر"
     },
     {
-     "idx": 4,
+     "idx": 3,
      "carrier": "ر"
     }
    ],
@@ -20936,13 +20920,13 @@
      "char": "آ",
      "status": "COMPONENT",
      "cells": [
-      2
+      1
      ],
      "comp_ids": [
-      "LETTER@4"
+      "EXTRA_LETTER@4"
      ],
      "kinds": [
-      "LETTER"
+      "EXTRA_LETTER"
      ]
     },
     {
@@ -20950,11 +20934,11 @@
      "char": "ر",
      "status": "COMPONENT",
      "cells": [
-      3,
-      4
+      2,
+      3
      ],
      "comp_ids": [
-      "DERIVED_LETTER@5#4",
+      "DERIVED_LETTER@5#3",
       "LETTER@5"
      ],
      "kinds": [
@@ -20967,7 +20951,7 @@
      "char": "َ",
      "status": "COMPONENT",
      "cells": [
-      3
+      2
      ],
      "comp_ids": [
       "MARK@6"
@@ -20981,7 +20965,7 @@
      "char": "ّ",
      "status": "COMPONENT",
      "cells": [
-      3
+      2
      ],
      "comp_ids": [
       "MARK@7"

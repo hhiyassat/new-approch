@@ -505,16 +505,15 @@ occurrence_id,word,candidate_id,kind,prefix,remainder,suffix,verdict,reasons,pen
 2:282:65,مِنَ,P1S0,CELL,مِ,نَ,,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض,,True,True
 2:282:66,ٱلشُّهَدَآءِ,P0S0,CELL,,ٱشُّهَدَآءِ,,NO_AFFIX_PROPOSAL,,,True,True
 2:282:66,ٱلشُّهَدَآءِ,P0S1,CELL,,ٱشُّهَدَآ,ءِ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:66,ٱلشُّهَدَآءِ,P0S2,CELL,,ٱشُّهَدَ,آءِ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:66,ٱلشُّهَدَآءِ,P0S3,CELL,,ٱشُّهَ,دَآءِ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:66,ٱلشُّهَدَآءِ,P0S2,CELL,,ٱشُّهَ,دَآءِ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:66,ٱلشُّهَدَآءِ,P0S3,CELL,,ٱشُّ,هَدَآءِ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:66,ٱلشُّهَدَآءِ,P1S0,CELL,ٱ,شُّهَدَآءِ,,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض,,True,True
 2:282:66,ٱلشُّهَدَآءِ,P1S1,CELL,ٱ,شُّهَدَآ,ءِ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:66,ٱلشُّهَدَآءِ,P1S2,CELL,ٱ,شُّهَدَ,آءِ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:66,ٱلشُّهَدَآءِ,P1S3,CELL,ٱ,شُّهَ,دَآءِ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:66,ٱلشُّهَدَآءِ,P1S2,CELL,ٱ,شُّهَ,دَآءِ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:66,ٱلشُّهَدَآءِ,P1S3,CELL,ٱ,شُّ,هَدَآءِ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:66,ٱلشُّهَدَآءِ,P2S0,CELL,ٱشُّ,هَدَآءِ,,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق,,True,True
 2:282:66,ٱلشُّهَدَآءِ,P2S1,CELL,ٱشُّ,هَدَآ,ءِ,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:66,ٱلشُّهَدَآءِ,P2S2,CELL,ٱشُّ,هَدَ,آءِ,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:66,ٱلشُّهَدَآءِ,P2S3,CELL,ٱشُّ,هَ,دَآءِ,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:66,ٱلشُّهَدَآءِ,P2S2,CELL,ٱشُّ,هَ,دَآءِ,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:67,أَن,P0S0,CELL,,أَن,,NO_AFFIX_PROPOSAL,,,True,True
 2:282:67,أَن,P0S1,CELL,,أَ,ن,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:67,أَن,P1S0,CELL,أَ,ن,,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض,,True,True
@@ -583,16 +582,15 @@ occurrence_id,word,candidate_id,kind,prefix,remainder,suffix,verdict,reasons,pen
 2:282:74,يَأۡبَ,P2S0,CELL,يَأۡ,بَ,,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق,,True,True
 2:282:75,ٱلشُّهَدَآءُ,P0S0,CELL,,ٱشُّهَدَآءُ,,NO_AFFIX_PROPOSAL,,,True,True
 2:282:75,ٱلشُّهَدَآءُ,P0S1,CELL,,ٱشُّهَدَآ,ءُ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:75,ٱلشُّهَدَآءُ,P0S2,CELL,,ٱشُّهَدَ,آءُ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:75,ٱلشُّهَدَآءُ,P0S3,CELL,,ٱشُّهَ,دَآءُ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:75,ٱلشُّهَدَآءُ,P0S2,CELL,,ٱشُّهَ,دَآءُ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:75,ٱلشُّهَدَآءُ,P0S3,CELL,,ٱشُّ,هَدَآءُ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:75,ٱلشُّهَدَآءُ,P1S0,CELL,ٱ,شُّهَدَآءُ,,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض,,True,True
 2:282:75,ٱلشُّهَدَآءُ,P1S1,CELL,ٱ,شُّهَدَآ,ءُ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:75,ٱلشُّهَدَآءُ,P1S2,CELL,ٱ,شُّهَدَ,آءُ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:75,ٱلشُّهَدَآءُ,P1S3,CELL,ٱ,شُّهَ,دَآءُ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:75,ٱلشُّهَدَآءُ,P1S2,CELL,ٱ,شُّهَ,دَآءُ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:75,ٱلشُّهَدَآءُ,P1S3,CELL,ٱ,شُّ,هَدَآءُ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:75,ٱلشُّهَدَآءُ,P2S0,CELL,ٱشُّ,هَدَآءُ,,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق,,True,True
 2:282:75,ٱلشُّهَدَآءُ,P2S1,CELL,ٱشُّ,هَدَآ,ءُ,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:75,ٱلشُّهَدَآءُ,P2S2,CELL,ٱشُّ,هَدَ,آءُ,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:75,ٱلشُّهَدَآءُ,P2S3,CELL,ٱشُّ,هَ,دَآءُ,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:75,ٱلشُّهَدَآءُ,P2S2,CELL,ٱشُّ,هَ,دَآءُ,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:76,إِذَا,P0S0,CELL,,إِذَا,,NO_AFFIX_PROPOSAL,,,True,True
 2:282:76,إِذَا,P0S1,CELL,,إِ,ذَا,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:76,إِذَا,P1S0,CELL,إِ,ذَا,,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض,,True,True
@@ -660,9 +658,9 @@ occurrence_id,word,candidate_id,kind,prefix,remainder,suffix,verdict,reasons,pen
 2:282:88,ذَٰلِكُمۡ,P0S1,CELL,,ذَٰلِكُ,مۡ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:88,ذَٰلِكُمۡ,P0S2,CELL,,ذَٰلِ,كُمۡ,OPEN,,SUFFIX_FUNCTION_NEEDS_SOURCE: وظيفة اللاحقة لم تُوثَّق بعد,True,True
 2:282:88,ذَٰلِكُمۡ,P0S3,CELL,,ذَٰ,لِكُمۡ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:88,ذَٰلِكُمۡ,P1S0,CELL,ذَٰ,لِكُمۡ,,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض,,True,True
-2:282:88,ذَٰلِكُمۡ,P1S1,CELL,ذَٰ,لِكُ,مۡ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:88,ذَٰلِكُمۡ,P1S2,CELL,ذَٰ,لِ,كُمۡ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض,,True,True
+2:282:88,ذَٰلِكُمۡ,P1S0,CELL,ذَٰ,لِكُمۡ,,NOT_PROPOSED,PREFIX_WITH_MADD_NOT_IN_TABLE: المدّ داخل الجزء لا يدخل جدول الأهلية التجريبي,,True,True
+2:282:88,ذَٰلِكُمۡ,P1S1,CELL,ذَٰ,لِكُ,مۡ,NOT_PROPOSED,PREFIX_WITH_MADD_NOT_IN_TABLE: المدّ داخل الجزء لا يدخل جدول الأهلية التجريبي | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:88,ذَٰلِكُمۡ,P1S2,CELL,ذَٰ,لِ,كُمۡ,NOT_PROPOSED,PREFIX_WITH_MADD_NOT_IN_TABLE: المدّ داخل الجزء لا يدخل جدول الأهلية التجريبي,,True,True
 2:282:88,ذَٰلِكُمۡ,P2S0,CELL,ذَٰلِ,كُمۡ,,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق,,True,True
 2:282:88,ذَٰلِكُمۡ,P2S1,CELL,ذَٰلِ,كُ,مۡ,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:89,أَقۡسَطُ,P0S0,CELL,,أَقۡسَطُ,,NO_AFFIX_PROPOSAL,,,True,True
@@ -738,12 +736,9 @@ occurrence_id,word,candidate_id,kind,prefix,remainder,suffix,verdict,reasons,pen
 2:282:96,تَرۡتَابُوٓاْ,P2S2,CELL,تَرۡ,تَا,بُوٓ,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:97,إِلَّآ,P0S0,CELL,,إِلَّآ,,NO_AFFIX_PROPOSAL,,,True,True
 2:282:97,إِلَّآ,P0S1,CELL,,إِلَّ,آ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:97,إِلَّآ,P0S2,CELL,,إِلَّ,آ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:97,إِلَّآ,P0S3,CELL,,إِ,لَّآ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:97,إِلَّآ,P0S2,CELL,,إِ,لَّآ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:97,إِلَّآ,P1S0,CELL,إِ,لَّآ,,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض,,True,True
 2:282:97,إِلَّآ,P1S1,CELL,إِ,لَّ,آ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:97,إِلَّآ,P1S2,CELL,إِ,لَّ,آ,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:97,إِلَّآ,P2S0,CELL,إِلَّ,آ,,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق,,True,True
 2:282:98,أَن,P0S0,CELL,,أَن,,NO_AFFIX_PROPOSAL,,,True,True
 2:282:98,أَن,P0S1,CELL,,أَ,ن,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:98,أَن,P1S0,CELL,أَ,ن,,NOT_PROPOSED,NOT_IN_ELIGIBILITY_TABLE: الجزء المشكول خارج الجدول التجريبي؛ لا يُطرح ولا يُرفض,,True,True
@@ -868,14 +863,12 @@ occurrence_id,word,candidate_id,kind,prefix,remainder,suffix,verdict,reasons,pen
 2:282:113,يُضَآرَّ,P0S0,CELL,,يُضَآرَّ,,NO_AFFIX_PROPOSAL,,,True,True
 2:282:113,يُضَآرَّ,P0S1,CELL,,يُضَآرَّ,,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:113,يُضَآرَّ,P0S2,CELL,,يُضَآ,رَّ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:113,يُضَآرَّ,P0S3,CELL,,يُضَ,آرَّ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:113,يُضَآرَّ,P0S3,CELL,,يُ,ضَآرَّ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:113,يُضَآرَّ,P1S0,CELL,يُ,ضَآرَّ,,OPEN,,PREFIX_FUNCTION_NEEDS_SOURCE: وظيفة السابقة لم تُوثَّق بعد,True,True
 2:282:113,يُضَآرَّ,P1S1,CELL,يُ,ضَآرَّ,,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:113,يُضَآرَّ,P1S2,CELL,يُ,ضَآ,رَّ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:113,يُضَآرَّ,P1S3,CELL,يُ,ضَ,آرَّ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:113,يُضَآرَّ,P2S0,CELL,يُضَ,آرَّ,,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق,,True,True
-2:282:113,يُضَآرَّ,P2S1,CELL,يُضَ,آرَّ,,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
-2:282:113,يُضَآرَّ,P2S2,CELL,يُضَ,آ,رَّ,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
+2:282:113,يُضَآرَّ,P2S0,CELL,يُضَآ,رَّ,,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق,,True,True
+2:282:113,يُضَآرَّ,P2S1,CELL,يُضَآ,رَّ,,NOT_PROPOSED,COMPOSITION_RULE_NOT_IMPLEMENTED: تركيب سابقتين يحتاج قواعد ترتيب وتوافق | NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:114,كَاتِبࣱ,P0S0,CELL,,كَاتِبࣱ,,NO_AFFIX_PROPOSAL,,,True,True
 2:282:114,كَاتِبࣱ,P0S1,CELL,,كَاتِ,بࣱ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True
 2:282:114,كَاتِبࣱ,P0S2,CELL,,كَا,تِبࣱ,NOT_PROPOSED,NOT_IN_RESOURCE_IDENTITY: الهوية المشكولة غير موجودة في المورد التجريبي,,True,True

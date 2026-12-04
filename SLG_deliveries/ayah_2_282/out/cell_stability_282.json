@@ -50,13 +50,13 @@
   "pass": true
  },
  {
-  "case": "khanjariyya_vs_alif_must_differ",
+  "case": "khanjariyya_vs_alif_equal",
   "a": "ذَٰلِكَ",
   "b": "ذَالِكَ",
-  "expected": "DIFFERENT",
-  "observed": "DIFFERENT",
-  "state": "AMBIGUOUS_NOT_RESOLVED",
-  "note": "الخنجرية علامة على ذ، ولا تُعد ألفًا حتى يُحسم",
+  "expected": "EQUAL",
+  "observed": "EQUAL",
+  "state": "DECIDED_KHANJARIYYA_IS_MADD_ALIF",
+  "note": "الخنجرية بعد فتحة = ألف المدّ (قرار المنفِّذ، قابل للمراجعة من المالك)",
   "pass": true
  },
  {
