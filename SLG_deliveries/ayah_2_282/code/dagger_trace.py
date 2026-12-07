@@ -15,6 +15,7 @@ STEPS = [
     ('normalize_silent_waw_alif', lambda t, c: D.normalize_silent_waw_alif(t, c)),
     ('normalize_hamza_on_alif', lambda t, c: D.normalize_hamza_on_alif(t, c)),
     ('normalize_dagger_alif', lambda t, c: D.normalize_dagger_alif(t, c)),
+    ('normalize_tanwin_orthographic_alif', lambda t, c: D.normalize_tanwin_orthographic_alif(t, c)),
     ('split_shadda', lambda t, c: D.split_shadda(t, c, mushaf=False)),
     ('normalize_sukun', lambda t, c: D.normalize_sukun(t, c)),
     ('normalize_tanwin', lambda t, c: D.normalize_tanwin(t, c)),

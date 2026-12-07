@@ -28,7 +28,8 @@ CASES = [
     # الخنجرية U+0670 ليست ألفًا: لا يُنشأ حامل ألف، ولا تتطابق مع ألف
     ('khanjariyya_vs_alif_equal', 'ذَٰلِكَ', 'ذَالِكَ', 'EQUAL', 'DECIDED_KHANJARIYYA_IS_MADD_ALIF', 'الخنجرية بعد فتحة = ألف المدّ (قرار المنفِّذ، قابل للمراجعة من المالك)'),
     # تنوين وشدة: فرق الشدة يغيّر الخلايا
-    ('shadda_must_differ', 'مُّسَمًّى', 'مُسَمًّى', 'DIFFERENT', 'DECLARED_CELL_TEST', 'الشدة تغيّر الخلايا'),
+    # شدة أول الكلمة أدائية (قرار المالك): لا تُنشئ خلية ولا تغيّر الهوية؛ تبقى موسومة INITIAL_SHADDA_PERFORMATIVE
+    ('initial_shadda_performative_equal', 'مُّسَمًّى', 'مُسَمًّى', 'EQUAL', 'DECIDED_INITIAL_SHADDA_PERFORMATIVE', 'شدة أول الكلمة أدائية: لا تغيّر الهوية، وتبقى موسومة في السجل'),
 ]
 
 def run(cases=CASES):
