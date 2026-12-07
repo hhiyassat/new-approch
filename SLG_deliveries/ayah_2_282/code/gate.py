@@ -128,13 +128,29 @@ def build_cells(word):
                     cells[-1].flags.append('SILENT_ALIF_WAW_PLURAL')
                 i = _marks_after(word, i + 1)[1]      # الألف مع سكونها أو خنجريتها
                 continue
+            if ch == ALIF and cells and cells[-1].tanwin and cells[-1].vowel == 'a' and not cells[-1].long:
+                # ألف الرسم بعد تنوين الفتح (رَغَدًا): ليست مدًّا (G05)، ولا حاملًا، ولا تُقرأ حركةً.
+                # تبقى في سجل المصدر: تُضم إلى امتداد خلية التنوين فيبقى النص مستعادًا حرفيًّا.
+                j = _marks_after(word, i + 1)[1]
+                cells[-1].flags.append('ORTHOGRAPHIC_ALIF_AFTER_TANWIN')
+                cells[-1].span = (cells[-1].span[0], j)
+                i = j
+                continue
             if cells and cells[-1].vowel == 'a' and not cells[-1].long:
                 cells[-1].long = 2
                 cells[-1].flags.append('MADD_ALIF')
                 i = _marks_after(word, i + 1)[1] if ch == ALIF else i + 1
                 continue
             if not cells and ch == ALIF:
-                # ألف مكتوبة في أول الكلمة (ال، ا...): حامل ء بفتحة مستنتجة، موسومة
+                marks, j = _marks_after(word, i + 1)
+                if marks:
+                    # ألف في أول الكلمة عليها حركة مكتوبة (اِضْرِبْ): الحركة مكتوبة لا مستنتجة
+                    c = _cell_from_marks(0, 'ء', marks, (i, j))
+                    c.flags.append('ALIF_INITIAL')
+                    cells.append(c)
+                    i = j
+                    continue
+                # ألف مكتوبة في أول الكلمة بلا حركة (ال، ا...): حامل ء بفتحة مستنتجة، موسومة
                 c = Cell(0, 'ء', vowel='a', span=(i, i + 1))
                 c.flags += ['ALIF_INITIAL', 'INFERRED_VOWEL']
                 cells.append(c)
@@ -171,7 +187,19 @@ def build_cells(word):
                     cells[-1].flags.append('SILENT_CARRIER_DROPPED')
                 i = j
                 continue
-            if SHADDA in marks:
+            if SHADDA in marks and not cells:
+                # شدة أول الكلمة: أدائية (مالك)، لا تُنشئ حاملًا ساكنًا قبل الحرف.
+                # تُكتب الحركة المكتوبة فقط، وتُوسم الشدة. (شدة الحرف الشمسي بعد «ال» لم تُغيَّر بعد:
+                # مرتبطة بترخيص ART-WRITTEN في peel وتحتاج إعادة تصميم في الدفعة التالية.)
+                rest = [m for m in marks if m != SHADDA]
+                c = _cell_from_marks(len(cells), ch, rest, (i, j))
+                c.flags.append('INITIAL_SHADDA_PERFORMATIVE')
+                if c.vowel is None:
+                    # بلا حركة مكتوبة: لا يُفترض سكون ولا حركة، فلا يُنشأ حامل ساكن
+                    c.sukun = False
+                    c.flags = [f for f in c.flags if f != 'UNMARKED'] + ['NO_VOWEL_MARK']
+                cells.append(c)
+            elif SHADDA in marks:
                 first = Cell(len(cells), ch, sukun=True, shadda='first', span=(i, j))
                 rest = [m for m in marks if m != SHADDA]
                 second = _cell_from_marks(len(cells) + 1, ch, rest, (i, j))
