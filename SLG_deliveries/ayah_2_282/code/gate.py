@@ -38,6 +38,14 @@ HAMZA_ALIF = {'أ': 'ء', 'إ': 'ء', 'آ': 'ء'}
 MADD_OF = {'و': 'u', 'ي': 'i'}                              # حرف المدّ بعد الحركة المطابقة
 
 
+def _prev_base(word, i):
+    """الحرف الأساسي السابق للموضع i (تجاهل العلامات)، أو سلسلة فارغة."""
+    k = i - 1
+    while k >= 0 and word[k] in MARKCHARS:
+        k -= 1
+    return word[k] if k >= 0 else ''
+
+
 def atom(carrier, state):
     """منظومة 116: 4·c + m، حيث c فهرس الحامل وm حالة الحركة."""
     return 4 * CARRIERS.index(carrier) + state
@@ -198,6 +206,12 @@ def build_cells(word):
                     # بلا حركة مكتوبة: لا يُفترض سكون ولا حركة، فلا يُنشأ حامل ساكن
                     c.sukun = False
                     c.flags = [f for f in c.flags if f != 'UNMARKED'] + ['NO_VOWEL_MARK']
+                cells.append(c)
+            elif SHADDA in marks and ch in 'تد' and _prev_base(word, i) in ('ت', 'د') and _prev_base(word, i) != ch:
+                # شدة على ت/د بعد د/ت: علامة إدغام المتماثلين (د ت)، تُحذف بلا أثر في الخلايا.
+                # لا فكّ ولا قراءة صرفية؛ تبقى في سجل المصدر (الهوية = الحرف بحركته فقط).
+                c = _cell_from_marks(len(cells), ch, [m for m in marks if m != SHADDA], (i, j))
+                c.flags.append('IDGHAM_SHADDA_NO_EFFECT')
                 cells.append(c)
             elif SHADDA in marks:
                 first = Cell(len(cells), ch, sukun=True, shadda='first', span=(i, j))
