@@ -122,11 +122,14 @@ def build_cells(word):
             continue
         if ch in MADD_OF and i + 1 <= n:
             # واو/ياء بلا حركة بعد الحركة المطابقة = مدّ
-            nxt_marks = _marks_after(word, i + 1)[0]
-            if not nxt_marks and cells and cells[-1].vowel == MADD_OF[ch] and not cells[-1].long:
+            nxt_marks, after = _marks_after(word, i + 1)
+            # واو الجماعة المدّية قبل الألف الصامتة (ءَامَنُوٓاْ): المدّة (ٓ) فوق الواو لا تجعلها حاملًا
+            madda_before_silent_alif = (nxt_marks == [MADDA_MARK] and after < n and word[after] == ALIF
+                                        and ch == 'و' and cells and cells[-1].vowel == 'u' and not cells[-1].long)
+            if (not nxt_marks or madda_before_silent_alif) and cells and cells[-1].vowel == MADD_OF[ch] and not cells[-1].long:
                 cells[-1].long = 2
                 cells[-1].flags.append('MADD_' + ch)
-                i += 1
+                i = after if madda_before_silent_alif else i + 1
                 continue
         if ch == ALIF or ch == DAGGER:
             prev_base = next((word[k] for k in range(i - 1, -1, -1) if word[k] not in MARKCHARS), '')
@@ -176,6 +179,9 @@ def build_cells(word):
             marks, j = _marks_after(word, i + 1)
             c = _cell_from_marks(len(cells), carrier, marks, (i, j))
             c.flags.append('WASLA' if ch == WASLA else 'HAMZA_ON_ALIF')
+            if ch == WASLA and cells:
+                # همزة الوصل في وسط الكلمة صامتة: الخلية تبقى (للتقشير ومطابقة السجل)، ولا تُعطي صامتًا في التقطيع
+                c.flags.append('WASLA_MIDWORD_SILENT')
             if ch == WASLA and not cells and not marks:
                 # همزة الوصل في أول الكلمة بلا حركة مكتوبة: الحركة مستنتجة وموسومة
                 # (فتحة مع «ال»، وكسرة في غيرها)، والصامت لا يبقى بلا مقطع
@@ -308,6 +314,10 @@ FINAL_ONLY = ('CVCC', 'CVVCC')
 def _tokens(cells):
     toks = []
     for c in cells:
+        if 'WASLA_MIDWORD_SILENT' in c.flags:
+            if c.vowel:
+                toks.append(('V', c.idx, c))
+            continue
         if c.vowel:
             toks.append(('C', c.idx, c))
             toks.append(('VV' if c.long else 'V', c.idx, c))
@@ -340,7 +350,13 @@ def syllabify(cells):
     out = []
     for k, s in enumerate(sy):
         cell_ids = [s['onset']] + [x for x in s['coda']]
-        shape = 'C' + ('VV' if s['nuc'] == 'VV' else 'V') + 'C' * len(s['coda'])
+        # الصامت المدغم (ل+لّ في وَلْلَهُ): نصف الشدة بعد الصامت نفسه يُحسب مرة واحدة لا قفلين
+        real_coda = []
+        for x in s['coda']:
+            if real_coda and cells[x].shadda == 'first' and cells[real_coda[-1]].carrier == cells[x].carrier:
+                continue
+            real_coda.append(x)
+        shape = 'C' + ('VV' if s['nuc'] == 'VV' else 'V') + 'C' * len(real_coda)
         last = k == len(sy) - 1
         nxt_onset = sy[k + 1]['onset'] if not last else None
         # الاستثناء: نصف الشدة المكتوبة وحده قفل، بعده الصامت التالي نفسه؛ لا قفل قبله

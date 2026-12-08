@@ -20,7 +20,8 @@ CASES = [
     ('madd_NFD_vs_NFC', 'إِلَّآ', U.normalize('NFD', 'إِلَّآ'), 'EQUAL', 'DECLARED_UNICODE_EQUIVALENCE', 'ID-0'),
     ('madd_on_hamza_alif_NFD', 'يُضَآرَّ', U.normalize('NFD', 'يُضَآرَّ'), 'EQUAL', 'DECLARED_UNICODE_EQUIVALENCE', 'ID-0'),
     # مدّ الواو: حذف ٓ يجب أن يغيّر الخلايا
-    ('waw_madd_dropped_must_differ', 'ءَامَنُوٓاْ', 'ءَامَنُواْ', 'DIFFERENT', 'DECLARED_MADD_MARK', 'ٓ على الواو تغيّر الخلايا'),
+    # ٓ على واو الجماعة قبل الألف الصامتة: المدّة تجعل الواو مدًّا في الحالتين (لا صامتًا). تغيّر سابق صُحّح في R2
+    ('waw_madda_before_silent_alif_equal', 'ءَامَنُوٓاْ', 'ءَامَنُواْ', 'EQUAL', 'DECIDED_WAW_PLURAL_MADD', 'الواو المدّية قبل الألف الصامتة: الهوية واحدة'),
     # السكون الصغير U+06E1: الخلايا تعامله سكونًا (قاعدة في gate، غير مسجلة في identity_rules بعد)
     ('small_sukun_vs_sukun', 'تَسۡـَٔمُوٓاْ', 'تَسْـَٔمُوٓاْ', 'EQUAL', 'OBSERVED_GATE_RULE_UNREGISTERED', 'G-SUKUN: gate.SMALL_SUKUN'),
     # همزة الوصل ٱ مقابل ا: الخلايا تبنيهما بالتساوي (قاعدة gate غير مسجلة)
