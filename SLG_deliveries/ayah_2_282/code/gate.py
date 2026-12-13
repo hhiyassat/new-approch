@@ -38,6 +38,14 @@ HAMZA_ALIF = {'أ': 'ء', 'إ': 'ء', 'آ': 'ء'}
 MADD_OF = {'و': 'u', 'ي': 'i'}                              # حرف المدّ بعد الحركة المطابقة
 
 
+def _prev_base(word, i):
+    """الحرف الأساسي السابق للموضع i (تجاهل العلامات)، أو سلسلة فارغة."""
+    k = i - 1
+    while k >= 0 and word[k] in MARKCHARS:
+        k -= 1
+    return word[k] if k >= 0 else ''
+
+
 def atom(carrier, state):
     """منظومة 116: 4·c + m، حيث c فهرس الحامل وm حالة الحركة."""
     return 4 * CARRIERS.index(carrier) + state
@@ -114,11 +122,14 @@ def build_cells(word):
             continue
         if ch in MADD_OF and i + 1 <= n:
             # واو/ياء بلا حركة بعد الحركة المطابقة = مدّ
-            nxt_marks = _marks_after(word, i + 1)[0]
-            if not nxt_marks and cells and cells[-1].vowel == MADD_OF[ch] and not cells[-1].long:
+            nxt_marks, after = _marks_after(word, i + 1)
+            # واو الجماعة المدّية قبل الألف الصامتة (ءَامَنُوٓاْ): المدّة (ٓ) فوق الواو لا تجعلها حاملًا
+            madda_before_silent_alif = (nxt_marks == [MADDA_MARK] and after < n and word[after] == ALIF
+                                        and ch == 'و' and cells and cells[-1].vowel == 'u' and not cells[-1].long)
+            if (not nxt_marks or madda_before_silent_alif) and cells and cells[-1].vowel == MADD_OF[ch] and not cells[-1].long:
                 cells[-1].long = 2
                 cells[-1].flags.append('MADD_' + ch)
-                i += 1
+                i = after if madda_before_silent_alif else i + 1
                 continue
         if ch == ALIF or ch == DAGGER:
             prev_base = next((word[k] for k in range(i - 1, -1, -1) if word[k] not in MARKCHARS), '')
@@ -128,13 +139,29 @@ def build_cells(word):
                     cells[-1].flags.append('SILENT_ALIF_WAW_PLURAL')
                 i = _marks_after(word, i + 1)[1]      # الألف مع سكونها أو خنجريتها
                 continue
+            if ch == ALIF and cells and cells[-1].tanwin and cells[-1].vowel == 'a' and not cells[-1].long:
+                # ألف الرسم بعد تنوين الفتح (رَغَدًا): ليست مدًّا (G05)، ولا حاملًا، ولا تُقرأ حركةً.
+                # تبقى في سجل المصدر: تُضم إلى امتداد خلية التنوين فيبقى النص مستعادًا حرفيًّا.
+                j = _marks_after(word, i + 1)[1]
+                cells[-1].flags.append('ORTHOGRAPHIC_ALIF_AFTER_TANWIN')
+                cells[-1].span = (cells[-1].span[0], j)
+                i = j
+                continue
             if cells and cells[-1].vowel == 'a' and not cells[-1].long:
                 cells[-1].long = 2
                 cells[-1].flags.append('MADD_ALIF')
                 i = _marks_after(word, i + 1)[1] if ch == ALIF else i + 1
                 continue
             if not cells and ch == ALIF:
-                # ألف مكتوبة في أول الكلمة (ال، ا...): حامل ء بفتحة مستنتجة، موسومة
+                marks, j = _marks_after(word, i + 1)
+                if marks:
+                    # ألف في أول الكلمة عليها حركة مكتوبة (اِضْرِبْ): الحركة مكتوبة لا مستنتجة
+                    c = _cell_from_marks(0, 'ء', marks, (i, j))
+                    c.flags.append('ALIF_INITIAL')
+                    cells.append(c)
+                    i = j
+                    continue
+                # ألف مكتوبة في أول الكلمة بلا حركة (ال، ا...): حامل ء بفتحة مستنتجة، موسومة
                 c = Cell(0, 'ء', vowel='a', span=(i, i + 1))
                 c.flags += ['ALIF_INITIAL', 'INFERRED_VOWEL']
                 cells.append(c)
@@ -152,6 +179,9 @@ def build_cells(word):
             marks, j = _marks_after(word, i + 1)
             c = _cell_from_marks(len(cells), carrier, marks, (i, j))
             c.flags.append('WASLA' if ch == WASLA else 'HAMZA_ON_ALIF')
+            if ch == WASLA and cells:
+                # همزة الوصل في وسط الكلمة صامتة: الخلية تبقى (للتقشير ومطابقة السجل)، ولا تُعطي صامتًا في التقطيع
+                c.flags.append('WASLA_MIDWORD_SILENT')
             if ch == WASLA and not cells and not marks:
                 # همزة الوصل في أول الكلمة بلا حركة مكتوبة: الحركة مستنتجة وموسومة
                 # (فتحة مع «ال»، وكسرة في غيرها)، والصامت لا يبقى بلا مقطع
@@ -171,7 +201,25 @@ def build_cells(word):
                     cells[-1].flags.append('SILENT_CARRIER_DROPPED')
                 i = j
                 continue
-            if SHADDA in marks:
+            if SHADDA in marks and not cells:
+                # شدة أول الكلمة: أدائية (مالك)، لا تُنشئ حاملًا ساكنًا قبل الحرف.
+                # تُكتب الحركة المكتوبة فقط، وتُوسم الشدة. (شدة الحرف الشمسي بعد «ال» لم تُغيَّر بعد:
+                # مرتبطة بترخيص ART-WRITTEN في peel وتحتاج إعادة تصميم في الدفعة التالية.)
+                rest = [m for m in marks if m != SHADDA]
+                c = _cell_from_marks(len(cells), ch, rest, (i, j))
+                c.flags.append('INITIAL_SHADDA_PERFORMATIVE')
+                if c.vowel is None:
+                    # بلا حركة مكتوبة: لا يُفترض سكون ولا حركة، فلا يُنشأ حامل ساكن
+                    c.sukun = False
+                    c.flags = [f for f in c.flags if f != 'UNMARKED'] + ['NO_VOWEL_MARK']
+                cells.append(c)
+            elif SHADDA in marks and ch in 'تد' and _prev_base(word, i) in ('ت', 'د') and _prev_base(word, i) != ch:
+                # شدة على ت/د بعد د/ت: علامة إدغام المتماثلين (د ت)، تُحذف بلا أثر في الخلايا.
+                # لا فكّ ولا قراءة صرفية؛ تبقى في سجل المصدر (الهوية = الحرف بحركته فقط).
+                c = _cell_from_marks(len(cells), ch, [m for m in marks if m != SHADDA], (i, j))
+                c.flags.append('IDGHAM_SHADDA_NO_EFFECT')
+                cells.append(c)
+            elif SHADDA in marks:
                 first = Cell(len(cells), ch, sukun=True, shadda='first', span=(i, j))
                 rest = [m for m in marks if m != SHADDA]
                 second = _cell_from_marks(len(cells) + 1, ch, rest, (i, j))
@@ -266,6 +314,10 @@ FINAL_ONLY = ('CVCC', 'CVVCC')
 def _tokens(cells):
     toks = []
     for c in cells:
+        if 'WASLA_MIDWORD_SILENT' in c.flags:
+            if c.vowel:
+                toks.append(('V', c.idx, c))
+            continue
         if c.vowel:
             toks.append(('C', c.idx, c))
             toks.append(('VV' if c.long else 'V', c.idx, c))
@@ -298,7 +350,13 @@ def syllabify(cells):
     out = []
     for k, s in enumerate(sy):
         cell_ids = [s['onset']] + [x for x in s['coda']]
-        shape = 'C' + ('VV' if s['nuc'] == 'VV' else 'V') + 'C' * len(s['coda'])
+        # الصامت المدغم (ل+لّ في وَلْلَهُ): نصف الشدة بعد الصامت نفسه يُحسب مرة واحدة لا قفلين
+        real_coda = []
+        for x in s['coda']:
+            if real_coda and cells[x].shadda == 'first' and cells[real_coda[-1]].carrier == cells[x].carrier:
+                continue
+            real_coda.append(x)
+        shape = 'C' + ('VV' if s['nuc'] == 'VV' else 'V') + 'C' * len(real_coda)
         last = k == len(sy) - 1
         nxt_onset = sy[k + 1]['onset'] if not last else None
         # الاستثناء: نصف الشدة المكتوبة وحده قفل، بعده الصامت التالي نفسه؛ لا قفل قبله
@@ -317,6 +375,17 @@ def syllabify(cells):
                        'CVCC/CVVCC وسط الكلمة بلا شدة مكتوبة'),
             'geminate_coda': geminate,
         })
+    # همزة الوصل وسط الكلمة بلا حركة مكتوبة: تحقيقها الصوتي غير مشاهَد (عقد: المكتوب فقط).
+    # الخلية محفوظة، والشكل المعروض مؤقت، ويُسجَّل التحقيق معلّقًا على المقطع السابق لها.
+    for s in out:
+        s['pending'] = []
+    for p in cells:
+        if 'WASLA_MIDWORD_SILENT' in p.flags and not p.vowel:
+            prev = [s for s in out if s['span'][0] <= p.span[0]]
+            tgt = prev[-1] if prev else (out[0] if out else None)
+            if tgt is not None:
+                tgt['pending'].append({'cell': p.idx, 'kind': 'WASLA_MIDWORD_UNREALIZED', 'status': 'PENDING',
+                                       'shape_provisional': True})
     return out, residue
 
 

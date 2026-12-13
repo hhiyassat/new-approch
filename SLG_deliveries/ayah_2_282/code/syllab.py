@@ -17,45 +17,38 @@ def _render_nuc(nuc):
     return VOW.get(nuc, '')
 
 
-import re as _re
-_TANWIN_FATH_ALIF = _re.compile('[\u064B\u08F0][\u0627\u0670\u0653]*\u0627|[\u064B\u08F0]\u0627')
+
+
+def _render_cell_nuc(c):
+    """حركة الخلية ومدّها مرسومين (للعرض وإعادة البناء في decide_from_syllables)."""
+    if not c.vowel:
+        return ''
+    if c.long:
+        return VOW[c.vowel] + {'a': 'ا', 'u': 'و', 'i': 'ي'}[c.vowel]
+    return VOW[c.vowel]
 
 
 def syllables(word):
-    """→ (المقاطع المرسومة، الأشكال، المخالفات) أو None للفظ الجلالة/المقطعات."""
+    """→ (المقاطع المرسومة، الأشكال، المخالفات، النطق المطبّع) أو None للفظ الجلالة.
+
+    مصدر التقطيع واحد: خلايا النص المكتوب (gate.build_cells) ثم gate.syllabify، وهو المعتمد في
+    التقرير. لا يُقرأ الشكل من النطق المطبّع، لأن ذلك كان يُنتج مقاطع مختلفة للكلمة نفسها."""
     if is_divine(word):
         return None                    # لفظ الجلالة مستثنى
+    import gate
     norm = normalize(word, mushaf=True)
-    if _TANWIN_FATH_ALIF.search(word):
-        # تنوين الفتح بعده ألف مكتوبة: وظيفة الألف غير مثبتة بعقد، فتُصدر طبقة التقطيع حالة عدم الحسم لا مدًّا
-        return [], [], [('PENDING', 'TANWIN_FATH_ALIF')], norm
-    toks = cl.tokens(norm)
-    # نعيد التقطيع مع الأشكال وبيانات كل مقطع
-    sy, bad = [], []
-    i, n = 0, len(toks)
-    while i < n:
-        t = toks[i]
-        if t[0] != 'C' or i + 1 >= n or toks[i + 1][0] not in ('V', 'VV'):
-            if t[0] == 'C' and sy:
-                sy[-1]['coda'].append(t[1]); i += 1; continue
-            bad.append(t); i += 1; continue
-        cur = {'onset': t[1], 'nuc': toks[i + 1][1], 'coda': []}
-        j = i + 2
-        cons = []
-        while j < n and toks[j][0] == 'C':
-            cons.append(toks[j][1]); j += 1
-        if j < n and toks[j][0] in ('V', 'VV'):
-            cur['coda'] = cons[:-1]; nxt = j - 1
-        else:
-            cur['coda'] = cons; nxt = j
-        sy.append(cur); i = nxt
+    try:
+        cells = gate.build_cells(word)
+    except ValueError as e:
+        return [], [], [('ERROR', str(e))], norm
+    sy, residue = gate.syllabify(cells)
     out, shapes = [], []
-    for k, s in enumerate(sy):
-        longv = s['nuc'] in LONG
-        shape = 'C' + ('VV' if longv else 'V') + 'C' * len(s['coda'])
-        shapes.append(shape)
-        txt = s['onset'] + _render_nuc(s['nuc']) + ''.join(c + SUK for c in s['coda'])
+    for s in sy:
+        onset = cells[s['cells'][0]]
+        txt = onset.carrier + _render_cell_nuc(onset) + ''.join(cells[c].carrier + SUK for c in s['cells'][1:])
         out.append(txt)
+        shapes.append(s['shape'])
+    bad = [('R', t[1]) for t in residue]
     return out, shapes, bad, norm
 
 

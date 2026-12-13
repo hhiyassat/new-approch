@@ -258,6 +258,24 @@ def normalize_tanwin_pairs(pairs, counts):
     return out
 
 
+def normalize_tanwin_orthographic_alif(text, counts):
+    """ألف الرسم بعد تنوين الفتح (رَغَدًا، قَمَرًا): ليست مدًّا (G05) ولا حاملًا،
+    فتُحذف من النطق المشتق ويُعدّ الحذف. إن كانت بعدها علامة لم تُمسّ، وتُعدّ ALIF_AFTER_TANWIN_MARKED."""
+    out, i, n = [], 0, len(text)
+    while i < n:
+        ch = text[i]
+        out.append(ch)
+        if ch in ('\u064B', '\u08F0') and i + 1 < n and text[i + 1] == ALIF:
+            after = text[i + 2] if i + 2 < n else ''
+            if not after or not re.match(MARK, after):
+                counts['TANWIN_ORTHOGRAPHIC_ALIF_DROPPED'] += 1
+                i += 2
+                continue
+            counts['ALIF_AFTER_TANWIN_MARKED'] += 1
+        i += 1
+    return ''.join(out)
+
+
 def normalize_tanwin(text, counts):
     """التنوين حركة التنوين: ً ٌ ٍ → َ ُ ِ. تُنفَّذ بالقاعدة نفسها على الأزواج."""
     pairs = normalize_tanwin_pairs([(c, i) for i, c in enumerate(text)], counts)
@@ -524,6 +542,7 @@ def normalize(text, counts=None, mushaf=False):
     text = normalize_silent_waw_alif(text, counts)
     text = normalize_hamza_on_alif(text, counts)
     text = normalize_dagger_alif(text, counts)
+    text = normalize_tanwin_orthographic_alif(text, counts)
     text = split_shadda(text, counts, mushaf=mushaf)
     text = normalize_sukun(text, counts)
     return normalize_tanwin(text, counts)

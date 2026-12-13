@@ -75,7 +75,8 @@ def syllables(word, cells_raw):
         sy, residue = syllabify(copy.deepcopy(cells))
     except ValueError as exc:
         return [], [], str(exc)
-    return ([{'shape': s['shape'], 'cells': s['cells'], 'valid': s['valid'], 'reason': s['reason']} for s in sy],
+    return ([{'shape': s['shape'], 'cells': s['cells'], 'valid': s['valid'], 'reason': s['reason'],
+              'pending': s.get('pending', [])} for s in sy],
             [str(r[0]) + str(r[1]) for r in residue], None)
 
 

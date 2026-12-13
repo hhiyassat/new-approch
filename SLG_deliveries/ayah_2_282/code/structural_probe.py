@@ -94,6 +94,9 @@ def components(word):
         for j in range(p + 1, c.span[1]):
             if word[j] in MARKCHARS and j not in seen:
                 seen.add(j); out.append(_comp('MARK', word[j], j, c.idx))
+            elif word[j] == 'ا' and 'ORTHOGRAPHIC_ALIF_AFTER_TANWIN' in c.flags and j not in seen:
+                # ألف الرسم بعد تنوين الفتح: مربوطة بخليتها، لا مدّ ولا حامل
+                seen.add(j); out.append(_comp('ORTHOGRAPHIC_ALIF', word[j], j, c.idx))
         if c.long:
             nxt = cells[n + 1].span[0] if n + 1 < len(cells) else len(word)
             prev_madd, last_extra = False, None
