@@ -375,6 +375,17 @@ def syllabify(cells):
                        'CVCC/CVVCC وسط الكلمة بلا شدة مكتوبة'),
             'geminate_coda': geminate,
         })
+    # همزة الوصل وسط الكلمة بلا حركة مكتوبة: تحقيقها الصوتي غير مشاهَد (عقد: المكتوب فقط).
+    # الخلية محفوظة، والشكل المعروض مؤقت، ويُسجَّل التحقيق معلّقًا على المقطع السابق لها.
+    for s in out:
+        s['pending'] = []
+    for p in cells:
+        if 'WASLA_MIDWORD_SILENT' in p.flags and not p.vowel:
+            prev = [s for s in out if s['span'][0] <= p.span[0]]
+            tgt = prev[-1] if prev else (out[0] if out else None)
+            if tgt is not None:
+                tgt['pending'].append({'cell': p.idx, 'kind': 'WASLA_MIDWORD_UNREALIZED', 'status': 'PENDING',
+                                       'shape_provisional': True})
     return out, residue
 
 
