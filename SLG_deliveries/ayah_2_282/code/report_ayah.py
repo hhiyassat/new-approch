@@ -102,7 +102,8 @@ def main():
         if not has_marks:
             status = 'UNVOCALIZED_INPUT'
         elif cells is None:
-            status = 'UNSUPPORTED_GLYPH'
+            # التمييز: رمز غير مدعوم فعلًا، أم خطأ من المحرك على رموز مدعومة
+            status = 'UNSUPPORTED_GLYPH' if 'رمز غير مدعوم' in str(cerr) else 'ENGINE_ERROR'
             errors.append(f'{occ} {w}: {cerr}')
         else:
             status = 'ANALYSED'

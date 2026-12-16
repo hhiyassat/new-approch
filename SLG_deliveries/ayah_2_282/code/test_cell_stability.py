@@ -52,3 +52,4 @@ if __name__ == '__main__':
         print('PASS' if r['pass'] else 'FAIL', r['case'], r['observed'], r['state'])
     print('ALL PASS' if not fails else f'{len(fails)} FAILED')
     sys.exit(1 if fails else 0)
+    sys.exit(1 if fails else 0)

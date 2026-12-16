@@ -13,7 +13,8 @@
 """
 import copy
 from gate import (build_cells, syllabify, _is_relative, _key, LEXICON, _solar_elision, SOLAR,
-                  MARKCHARS, NON_PHONETIC, WAQF, TATWEEL)
+                  MARKCHARS, NON_PHONETIC, WAQF, TATWEEL, UNWRITTEN_SILENT_FLAGS as UNWRITTEN_FLAGS,
+                  unwritten_outcomes)
 
 RULE_VERSION = '0.1.0'
 ABSENT = 'ABSENT'
@@ -91,6 +92,20 @@ def _is_silent(c):
 
 
 def _side(cells, ids, gem_ok):
+    """صلاحية الطرف: تُحسب على كل احتمالات الحركة غير المكتوبة. تُعدّ مثبتة إن صحّت في الكل،
+    وتُعلَّق إن تغيّرت نتيجتها بتغيّر الاحتمال، ولا تُختار حركة."""
+    base = _side_core(cells, ids, gem_ok)
+    if not any(c.vowel is None and any(f in c.flags for f in UNWRITTEN_FLAGS) for c in cells):
+        return base
+    outs = unwritten_outcomes(cells, lambda cs: _side_core(cs, ids, gem_ok)['valid'])
+    if outs == {True}:
+        return dict(base, valid=True, pending=False, reason='مثبتة في كل احتمالات الحركة غير المكتوبة')
+    if outs == {False}:
+        return base
+    return dict(base, valid=False, pending=True, reason='تعتمد على حركة غير مكتوبة: تُعلّق')
+
+
+def _side_core(cells, ids, gem_ok):
     """تقطيع طرف واحد بعد إعادة ترقيم خلاياه. الصامتة تُسجَّل ولا تدخل التقطيع.
     gem_ok: يُسمح ببداية مشدّدة (شدة معلّقة بالتعريف) إن سبقها ال."""
     silent = [i for c, i in zip(cells, ids) if _is_silent(c)]
@@ -117,15 +132,30 @@ def _side(cells, ids, gem_ok):
         syl[0]['onset_geminate'] = True
     res = [dict(cell_id=ids[t[1]], kind=t[0]) for t in residue]
     valid = not residue and bool(syl) and all(s['valid'] for s in syl)
+    # بقية تعود إلى خلية بلا حركة مكتوبة (وما يليها): معلّقة، لا معيبة (عقد المكتوب فقط)
+    unwritten = {ids[k] for k, c in enumerate(cells) if any(f in c.flags for f in UNWRITTEN_FLAGS)}
+    pending = bool(residue) and not syl_invalid(syl) and all(r['cell_id'] in unwritten | {i + 1 for i in unwritten}
+                                                          for r in res)
+    # طرف لا يبقى فيه إلا خلايا بلا حركة مكتوبة (ٱ وحدها بعد إدغام اللام): معلّق لا فارغ
+    if not syl and not residue and cells and all(any(f in c.flags for f in UNWRITTEN_FLAGS) for c in cells):
+        pending = True
     if residue:
-        reason = 'بقية غير مقطّعة (صامت بلا مقطع): ' + ', '.join(str(r['cell_id']) for r in res)
+        reason = ('بقية معلّقة على حركة غير مكتوبة' if pending
+                  else 'بقية غير مقطّعة (صامت بلا مقطع): ' + ', '.join(str(r['cell_id']) for r in res))
+    elif pending:
+        reason = 'بقية معلّقة على حركة غير مكتوبة'
     elif not syl:
         reason = 'بقية فارغة'
     elif not all(s['valid'] for s in syl):
         reason = next(s['reason'] for s in syl if not s['valid'])
     else:
         reason = 'مقاطع مرخّصة'
-    return dict(valid=valid, syllables=syl, residue=res, gem=gem, silent_ids=silent, reason=reason)
+    return dict(valid=valid and not pending, syllables=syl, residue=res, gem=gem, silent_ids=silent,
+                reason=reason, pending=pending)
+
+
+def syl_invalid(syl):
+    return any(not s['valid'] for s in syl)
 
 
 def _coverage(word, cells):
@@ -217,6 +247,7 @@ def _evaluate(word, cells, rule_id, parts, cov_ok, cov_exc, source):
     n = len(cells)
     all_ids = list(range(n))
     bchecks, fails = [], []
+    pending_left = []      # طرف أيسر معلّق على حركة غير مكتوبة: ليس رفضًا
     cut_positions = []
     acc = 0
     for role, idxs in parts[:-1]:
@@ -247,7 +278,9 @@ def _evaluate(word, cells, rule_id, parts, cov_ok, cov_exc, source):
         cut_ok = left['valid'] and right['valid'] and not pair_cut and cov_ok
         if pair_cut:
             fails.append('شدة مقطوعة عبر الحد، والفصل عبرها غير مرخّص')
-        if not left['valid']:
+        if not left['valid'] and left.get('pending'):
+            pending_left.append(left['reason'])
+        elif not left['valid']:
             fails.append('الطرف الأيسر معيب: ' + left['reason'])
         if not right['valid']:
             fails.append('الطرف الأيمن معيب: ' + right['reason'])
@@ -289,6 +322,8 @@ def _evaluate(word, cells, rule_id, parts, cov_ok, cov_exc, source):
                                       '(تُعدّ قفلًا): الحسم يحتاج قرارًا في منظومة التقطيع')
     elif unknown_sukun:
         verdict, reason = 'PENDING', 'ساكن داخلي في المضيف مصدره غير محسوم'
+    elif pending_left:
+        verdict, reason = 'PENDING', pending_left[0]
     elif lex:
         verdict, reason = 'PENDING', 'الكلمة الكاملة مدخل معجمي مرجعي: الحسم يحتاج دليل المعجم'
     else:

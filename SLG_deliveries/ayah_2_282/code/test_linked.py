@@ -6,9 +6,12 @@ import run_linked as RL
 from peel import analyze
 from gate import build_cells
 
-def test_article_agrees_when_both_see_it():
+def test_article_no_agreement_without_written_vowel():
+    # تغيير العقد: همزة الوصل بلا حركة مكتوبة لا تُستنتج حركتها، فالطرف القاعدي للمادة مرفوض،
+    # والاتفاق لا يُعلن (يبقى الطرف المطبّع وحده)
     norm, ev, verdicts, err, art_n, art_p = RL.link_word('ٱلرَّحِيمِ')
-    assert art_n and art_p and RL.agreement(art_n, art_p) == 'AGREE_ARTICLE'
+    assert art_n and RL.agreement(art_n, art_p) == 'NORM_ONLY_ARTICLE'
+    assert RL.agreement(art_n, art_p) != 'AGREE_ARTICLE'
 
 def test_link_does_not_change_peel_verdict():
     w = 'ٱلرَّحِيمِ'
@@ -30,4 +33,5 @@ if __name__ == '__main__':
             except Exception as e:
                 fails += 1; print('FAIL', name, type(e).__name__, e)
     print('ALL PASS' if not fails else f'{fails} FAILED')
+    sys.exit(1 if fails else 0)
     sys.exit(1 if fails else 0)

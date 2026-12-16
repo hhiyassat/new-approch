@@ -39,9 +39,12 @@ def test_negative_medial_cvcc_rejected():
 
 
 def test_solar_article_elided_and_tagged():
-    # ٱلنَّاسِ: اللام الشمسية تُحذف (إدغام)، والشدة تصبح بدءاً للمقطع التالي
+    # ٱلنَّاسِ: اللام الشمسية تُحذف (إدغام)، والشدة تصبح بدءاً للمقطع التالي.
+    # تغيير العقد (المكتوب فقط): الهمزة بلا حركة مكتوبة فلا يتكوّن مقطع CVC الأول؛
+    # البقية CVV وCV، والنون الأولى بقية معلّقة، والحالة PENDING لا REJECTED.
     r = decide('ٱلنَّاسِ')
-    assert [s[0] for s in r['syllables']] == ['CVC', 'CVV', 'CV'], r
+    assert [s[0] for s in r['syllables']] == ['CVV', 'CV'], r
+    assert r['status'] == 'PENDING', r
     assert 'SOLAR_LAM_ELIDED' in build_cells('ٱلنَّاسِ')[0].flags
 
 
@@ -51,8 +54,10 @@ def test_relative_keeps_lam():
 
 
 def test_wasla_kept_and_inference_tagged():
+    # تغيير العقد: لا تُستنتج حركة للهمزة الابتدائية بلا حركة مكتوبة؛ الخلية تبقى موسومة ومعلّقة
     cells = build_cells('ٱلنَّاسِ')
-    assert cells[0].span == (0, 1) and 'INFERRED_VOWEL' in cells[0].flags
+    assert cells[0].span == (0, 1) and cells[0].vowel is None
+    assert 'INITIAL_VOWEL_UNWRITTEN' in cells[0].flags and 'INFERRED_VOWEL' not in cells[0].flags
     assert all(c.span[0] >= 0 for c in cells)
 
 
@@ -77,3 +82,4 @@ if __name__ == '__main__':
             except AssertionError as e:
                 fails += 1; print('FAIL', name, e)
     print('ALL PASS' if not fails else f'{fails} FAILED')
+    sys.exit(1 if fails else 0)

@@ -161,9 +161,19 @@ def build_cells(word):
                     cells.append(c)
                     i = j
                     continue
-                # ألف مكتوبة في أول الكلمة بلا حركة (ال، ا...): حامل ء بفتحة مستنتجة، موسومة
-                c = Cell(0, 'ء', vowel='a', span=(i, i + 1))
-                c.flags += ['ALIF_INITIAL', 'INFERRED_VOWEL']
+                # ألف مكتوبة في أول الكلمة بلا حركة مكتوبة (ال، ا...): خلية صامتة الحركة.
+                # عقد المكتوب فقط: لا تُستنتج فتحة ولا كسرة. الخلية تبقى في السجل، ولا تُعدّ نواةً،
+                # والتحقيق الصوتي معلّق (pending).
+                c = Cell(0, 'ء', vowel=None, span=(i, i + 1))
+                c.flags += ['ALIF_INITIAL', 'INITIAL_VOWEL_UNWRITTEN']
+                cells.append(c)
+                i += 1
+                continue
+            if cells and not _marks_after(word, i + 1)[0]:
+                # ألف مكتوبة وسط الكلمة بلا حركة، وبعد حركة لا يوجد لها فرع مدّ أو صمت (بِالرَّجُلِ: ألف «ال»
+                # بعد كسرة البادئة): خلية صامتة الحركة ومعلّقة. لا تُدخل حركة، ولا تُعطى صامتًا في التقطيع.
+                c = Cell(len(cells), 'ء', vowel=None, span=(i, i + 1))
+                c.flags += ['ALIF_MIDWORD_UNCARRIED', 'WASLA_MIDWORD_SILENT']
                 cells.append(c)
                 i += 1
                 continue
@@ -183,11 +193,11 @@ def build_cells(word):
                 # همزة الوصل في وسط الكلمة صامتة: الخلية تبقى (للتقشير ومطابقة السجل)، ولا تُعطي صامتًا في التقطيع
                 c.flags.append('WASLA_MIDWORD_SILENT')
             if ch == WASLA and not cells and not marks:
-                # همزة الوصل في أول الكلمة بلا حركة مكتوبة: الحركة مستنتجة وموسومة
-                # (فتحة مع «ال»، وكسرة في غيرها)، والصامت لا يبقى بلا مقطع
-                c.vowel = 'a' if word.startswith('ٱل') else 'i'
+                # همزة الوصل في أول الكلمة بلا حركة مكتوبة: لا تُستنتج حركتها (عقد المكتوب فقط).
+                # الخلية صامتة الحركة ومعلّقة؛ لا تُعدّ نواةً في التقطيع
+                c.vowel = None
                 c.sukun = False
-                c.flags = [f for f in c.flags if f != 'UNMARKED'] + ['INFERRED_VOWEL']
+                c.flags = [f for f in c.flags if f != 'UNMARKED'] + ['INITIAL_VOWEL_UNWRITTEN']
             if ch == 'آ' or MADDA_MARK in marks:
                 c.vowel, c.sukun, c.long = 'a', False, 2
                 c.flags = [f for f in c.flags if f != 'UNMARKED'] + ['MADDA_AS_LONG_A']
@@ -311,10 +321,38 @@ SIX = ('CV', 'CVV', 'CVC', 'CVVC', 'CVCC', 'CVVCC')
 FINAL_ONLY = ('CVCC', 'CVVCC')
 
 
+# خلايا بلا حركة مكتوبة لا تدخل التقطيع (عقد المكتوب فقط): تبقى في السجل ومعلّقة
+UNWRITTEN_SILENT_FLAGS = ('WASLA_MIDWORD_SILENT', 'INITIAL_VOWEL_UNWRITTEN', 'ALIF_MIDWORD_UNCARRIED')
+
+
+import itertools as _it
+import copy as _copy
+
+UNKNOWN_VOWEL_CHOICES = (None, 'a', 'i', 'u')   # None = غير محقَّقة (صامتة)، والبقية احتمالات الحركة
+
+
+def unwritten_outcomes(cells, fn):
+    """يطبّق fn على كل احتمال للخلايا غير مكتوبة الحركة، ويعيد مجموعة النتائج.
+    لا يُختار تأويل: العلاقة تُعدّ مثبتة إن كانت نتيجتها واحدة في كل الاحتمالات، وإلا تُعلّق."""
+    pos = [i for i, c in enumerate(cells) if c.vowel is None and any(f in c.flags for f in UNWRITTEN_SILENT_FLAGS)]
+    if not pos:
+        return {fn(cells)}
+    outs = set()
+    for combo in _it.product(UNKNOWN_VOWEL_CHOICES, repeat=len(pos)):
+        cp = _copy.deepcopy(cells)
+        for i, v in zip(pos, combo):
+            if v is not None:
+                c = cp[i]
+                c.vowel, c.sukun = v, False
+                c.flags = [f for f in c.flags if f not in UNWRITTEN_SILENT_FLAGS] + ['HYPOTHETICAL_VOWEL']
+        outs.add(fn(cp))
+    return outs
+
+
 def _tokens(cells):
     toks = []
     for c in cells:
-        if 'WASLA_MIDWORD_SILENT' in c.flags:
+        if any(f in c.flags for f in UNWRITTEN_SILENT_FLAGS):
             if c.vowel:
                 toks.append(('V', c.idx, c))
             continue
@@ -379,13 +417,18 @@ def syllabify(cells):
     # الخلية محفوظة، والشكل المعروض مؤقت، ويُسجَّل التحقيق معلّقًا على المقطع السابق لها.
     for s in out:
         s['pending'] = []
+    kind_of = {'WASLA_MIDWORD_SILENT': 'WASLA_MIDWORD_UNREALIZED',
+               'ALIF_MIDWORD_UNCARRIED': 'ALIF_MIDWORD_UNREALIZED',
+               'INITIAL_VOWEL_UNWRITTEN': 'INITIAL_VOWEL_UNREALIZED'}
     for p in cells:
-        if 'WASLA_MIDWORD_SILENT' in p.flags and not p.vowel:
-            prev = [s for s in out if s['span'][0] <= p.span[0]]
-            tgt = prev[-1] if prev else (out[0] if out else None)
-            if tgt is not None:
-                tgt['pending'].append({'cell': p.idx, 'kind': 'WASLA_MIDWORD_UNREALIZED', 'status': 'PENDING',
-                                       'shape_provisional': True})
+        if p.vowel or not any(f in p.flags for f in UNWRITTEN_SILENT_FLAGS):
+            continue
+        kind = next(kind_of[f] for f in kind_of if f in p.flags)
+        prev = [s for s in out if s['span'][0] <= p.span[0]]
+        tgt = prev[-1] if prev else (out[0] if out else None)
+        if tgt is not None:
+            tgt['pending'].append({'cell': p.idx, 'kind': kind, 'status': 'PENDING',
+                                   'shape_provisional': True})
     return out, residue
 
 
@@ -410,16 +453,43 @@ def _key(word):
     return tuple((c.carrier, c.vowel, c.sukun, c.long) for c in build_cells(word))
 
 
+def _boundary_fn(cs):
+    s, r = syllabify(cs)
+    return (not r) and all(x['valid'] for x in s)
+
+
 def decide(word):
     """يعيد القرار مع كل المراحل. كل حقل يُستمد من المرحلة التي قبله."""
     cells = build_cells(word)
     sylls, residue = syllabify(cells)
     boundary_ok = not residue and all(s['valid'] for s in sylls)
+    # الحدّ مثبت إن صحّ في كل احتمالات الحركة غير المكتوبة، ويُعلَّق إن تغيّر بتغيّرها
+    _outs = unwritten_outcomes(cells, _boundary_fn)
+    if _outs == {True}:
+        boundary_ok = True
+    mixed_unknown = _outs == {True, False}
     res = {'word': word, 'cells': [(c.idx, c.carrier, c.vowel, c.long, c.shadda, c.flags) for c in cells],
            'syllables': [(s['shape'], s['span'], s['valid'], s['reason']) for s in sylls],
            'residue': residue}
+    if mixed_unknown:
+        pend = [e for e in LEXICON if _key(e['word']) == _key(word)]
+        res.update(status='PENDING', reason='الحدّ يتغيّر بحسب حركة غير مكتوبة: يُعلَّق',
+                   candidates=[dict(cls=e['cls'], built=e['built'], role=e['role'], witness=e['witness'])
+                               for e in pend])
+        return res
     if not boundary_ok:
         bad = [s for s in sylls if not s['valid']]
+        # بقايا تعود إلى خلية بلا حركة مكتوبة (وما يليها مباشرة): حالة معلّقة لا رفض، لأن المقطع
+        # لم يتكوّن بعد بسبب حركة غير مكتوبة، ولا يُحكم عليه بالرفض بلا دليل مكتوب
+        unwritten = {c.idx for c in cells if any(f in c.flags for f in UNWRITTEN_SILENT_FLAGS)}
+        dependent = unwritten | {i + 1 for i in unwritten}
+        if not bad and residue and all(t[1] in dependent for t in residue):
+            # المرشحات المعجمية تبقى مذكورة (مطابقة المفتاح نفسه)، ولا تُرخَّص بها الحالة
+            pend = [e for e in LEXICON if _key(e['word']) == _key(word)]
+            res.update(status='PENDING', reason='بقايا معلّقة على حركة غير مكتوبة',
+                       candidates=[dict(cls=e['cls'], built=e['built'], role=e['role'], witness=e['witness'])
+                                   for e in pend])
+            return res
         res.update(status='REJECTED', reason=bad[0]['reason'] if bad else 'بقايا', candidates=[])
         return res
     key = _key(word)

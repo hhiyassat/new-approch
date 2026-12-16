@@ -129,8 +129,12 @@ def run(tsv, sura_filter, out_dir, jsonl_path=None):
             try:
                 cert = P.certificate(word)
             except ValueError as exc:                      # رمز غير مدعوم: لا تخمين، ولا حكم
-                counts['unsupported'] = counts.get('unsupported', 0) + 1
-                rows_word.append({'occurrence_id': occ, 'raw': word, 'status': 'UNSUPPORTED_GLYPH',
+                # التمييز: رمز غير مدعوم فعلًا، أم خطأ من المحرك على رموز مدعومة (لا يُسمّى رمزًا)
+                glyph = 'رمز غير مدعوم' in str(exc)
+                key = 'unsupported' if glyph else 'engine_error'
+                counts[key] = counts.get(key, 0) + 1
+                rows_word.append({'occurrence_id': occ, 'raw': word,
+                                  'status': 'UNSUPPORTED_GLYPH' if glyph else 'ENGINE_ERROR',
                                   'consistency': 'NOT_JUDGED', 'reason': str(exc)[:160]})
                 continue
             errs = consistency_errors(cert, word)
@@ -158,6 +162,8 @@ def run(tsv, sura_filter, out_dir, jsonl_path=None):
         with open(os.path.join(out_dir, name), 'w', encoding='utf-8', newline='') as f:
             w = csv.DictWriter(f, fieldnames=keys, delimiter='\t')
             w.writeheader(); w.writerows(rows)
+    for r in rows_word:
+        r.setdefault('reason', '')   # عمود السبب ثابت في المخرج، حتى حين لا يوجد صف معلّل
     _write('structural_occurrences.tsv', rows_word)
     _write('structural_hypotheses.tsv', rows_hyp)
     _write('structural_pairs.tsv', rows_pair)

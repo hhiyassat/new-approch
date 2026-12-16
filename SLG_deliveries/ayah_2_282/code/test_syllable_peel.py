@@ -23,9 +23,10 @@ def test_suffix_hu_is_geometry_ok_but_pending():
     assert c['geometry_verdict'] == 'OK' and c['final_verdict'] == 'PENDING'
 
 
-def test_article_unit_licensed_at_syllable_boundary():
-    c = [c for c in _cands('ٱلۡكِتَٰبُ') if c['detached_text'] == 'ٱلۡ'][0]
-    assert c['final_verdict'] == 'LICENSED'
+def test_article_unit_not_licensed_without_written_vowel():
+    # تغيير العقد: ٱ بلا حركة مكتوبة لا تكوّن مقطعًا، فلا يُرخَّص حد ٱلۡ
+    assert not any(c['detached_text'] == 'ٱلۡ' and c['final_verdict'] == 'LICENSED'
+                   for c in _cands('ٱلۡكِتَٰبُ'))
 
 
 def test_geminate_cut_rejected():
@@ -94,8 +95,9 @@ def test_partition_check_rejects_overlap_and_loss():
 
 def test_article_rule_only_for_exact_unit():
     # ٱلۡكِ ليست وحدة ال: لا ترخيص لها بالتعريف
-    c = [c for c in _cands('ٱلۡكِتَٰبُ') if c['detached_text'] == 'ٱلۡكِ'][0]
-    assert c['final_verdict'] != 'LICENSED'
+    # تغيير العقد: قد لا يُولَّد المرشح أصلًا (ٱ بلا حركة مكتوبة)؛ الشرط أنه لا يُرخَّص
+    assert not any(c['detached_text'] == 'ٱلۡكِ' and c['final_verdict'] == 'LICENSED'
+                   for c in _cands('ٱلۡكِتَٰبُ'))
 
 
 if __name__ == '__main__':
@@ -107,3 +109,4 @@ if __name__ == '__main__':
             except AssertionError as e:
                 fails += 1; print('FAIL', name, e)
     print('ALL PASS' if not fails else f'{fails} FAILED')
+    sys.exit(1 if fails else 0)

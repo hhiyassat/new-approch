@@ -27,7 +27,7 @@ def test_silent_wasla_split_is_pending_not_licensed():
 
 
 def test_silent_wasla_licensed_only_when_word_syllabifies():
-    # الشرط المعاكس: إن قُطّعت الكلمة كاملة بلا مشكلة يصبح الفصل مرخّصًا عند الحاجة
+    # العلاقة مثبتة في كل احتمالات الحركة غير المكتوبة (غائبة، فتحة، كسرة، ضمة) فلا تُعلَّق بسببها
     a = Pl._evaluate('وَٱلنَّاسِ', build_cells('وَٱلنَّاسِ'), 'PRO-ART',
                      [('PRO', [0]), ('ART', [1, 2]), ('HOST', [3, 4, 5])], True, [], dict(_src(), word_ok=True))
     assert a['verdict'] == 'LICENSED', 'عند قبول الكلمة كاملة يجتاز الفصل'
@@ -49,9 +49,9 @@ def test_pronoun_suffix_never_licensed():
 
 # 3) مضيف قصير مرخّص مقابل بقية قصيرة غير مرخّصة
 def test_short_licensed_host():
+    # تغيير العقد: الطرف الأيسر (ٱ بلا حركة مكتوبة) معلّق، فلا ترخيص قبل تحقيقه
     a = _one('ٱلۡحَقُّ', 'ART-WRITTEN')
-    assert a['verdict'] == 'LICENSED'
-    assert a['units'][2]['candidate_role'] == 'HOST'
+    assert a['verdict'] == 'PENDING' and 'حركة غير مكتوبة' in a['reason']
 
 
 def test_short_unlicensed_residue_rejected():
@@ -101,10 +101,9 @@ def test_shadda_cut_refused():
 
 
 def test_article_linked_shadda_licensed_across_boundary():
+    # تغيير العقد: الترخيص عبر الحد يحتاج حركة ٱ المكتوبة، وهي غير مكتوبة فالحكم معلّق
     a = _one('ٱلرَّحِيمِ', 'ART-WRITTEN')
-    assert a['verdict'] == 'LICENSED'
-    assert a['boundary_checks'][0]['shadda_origin'] == 'ARTICLE_LINKED'
-    assert a['units'][2]['syllables'][0].get('onset_geminate') is True
+    assert a['verdict'] == 'PENDING' and 'حركة غير مكتوبة' in a['reason']
 
 
 # 9) ساكن داخلي من الشدة أو التعريف مقابل ساكن آخر
@@ -116,12 +115,14 @@ def test_internal_sukun_origin_guard():
 
 
 def test_unknown_sukun_away_from_cut_does_not_block():
-    # ساكن غير مرتبط بالحد (بعيد عنه بخليتين) لا يمنع الفصل الخارجي المرخّص
+    # ساكن غير مرتبط بالحد (بعيد عنه بخليتين) لا يمنع الفصل الخارجي المرخّص.
+    # تغيير العقد: طرف ٱ الأيسر بلا حركة مكتوبة فالحكم معلّق؛ الاختبار يبقى على حالة التعليق
+    # ولا يثبت العزل وحده (انظر تقرير التغييرات: يحتاج كلمة بطرف أيسر مكتوب الحركة).
     cells = build_cells('ٱلۡخِنزِيرِ')
     cells[3].flags.append('UNMARKED')
     a = Pl._evaluate('ٱلۡخِنزِيرِ', cells, 'ART-WRITTEN', [('ART', [0, 1]), ('HOST', [2, 3, 4, 5])],
                      True, [], _src())
-    assert a['verdict'] == 'LICENSED', a['reason']
+    assert a['verdict'] == 'PENDING' and 'حركة غير مكتوبة' in a['reason'], a['reason']
 
 
 def test_unknown_sukun_makes_pending():
@@ -233,3 +234,4 @@ if __name__ == '__main__':
             except Exception as e:
                 fails += 1; print('ERROR', name, type(e).__name__, e)
     print('ALL PASS' if not fails else f'{fails} FAILED')
+    sys.exit(1 if fails else 0)

@@ -21,7 +21,9 @@ def test_run_counts_unvocalized_and_unsupported_without_judgement():
                    for line in open(FIX, encoding='utf-8') if line.strip())
     assert s['words'] == expected                    # عدّ مستقل من الملف نفسه
     assert s['unvocalized'] == 1          # الم
-    assert s['unsupported'] == 1          # مِاْئَةَ: الألف بلا حامل في الرمز المدعوم
+    # تغيير التصنيف: مِاْئَةَ رموزها مدعومة، والخطأ خطأ محرك (ألف بلا حامل) لا رمز غير مدعوم
+    assert s.get('unsupported', 0) == 0
+    assert s['engine_error'] == 1
     assert s['inconsistent'] == 0
     assert s['licensed'] == 0
 
@@ -97,4 +99,5 @@ if __name__ == '__main__':
             except Exception as e:
                 fails += 1; print('FAIL', name, type(e).__name__, str(e)[:200])
     print('ALL PASS' if not fails else f'{fails} FAILED')
+    sys.exit(1 if fails else 0)
     sys.exit(1 if fails else 0)

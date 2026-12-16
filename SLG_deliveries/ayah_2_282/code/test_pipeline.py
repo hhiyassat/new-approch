@@ -29,8 +29,11 @@ def test_checks_reject_medial_cvcc():
 
 
 def test_checks_accept_solar_article():
-    sylls, res = P.stage_syllables(P.stage_cells('ٱلنَّاسِ'))
-    assert P.stage_checks(sylls, res) == []
+    # تغيير العقد: البقية الناتجة عن ٱ بلا حركة مكتوبة معلّقة لا خطأ
+    cells = P.stage_cells('ٱلنَّاسِ')
+    sylls, res = P.stage_syllables(cells)
+    assert P.stage_checks(sylls, res, cells) == []
+    assert P.stage_pending(cells, res) == [1]
 
 
 def test_classify_after_syllables_only():
@@ -56,3 +59,4 @@ if __name__ == '__main__':
             except AssertionError as e:
                 fails += 1; print('FAIL', name, e)
     print('ALL PASS' if not fails else f'{fails} FAILED')
+    sys.exit(1 if fails else 0)

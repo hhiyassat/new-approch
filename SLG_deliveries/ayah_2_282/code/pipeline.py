@@ -18,11 +18,26 @@ def stage_syllables(cells):
     return syllabify(cells)
 
 
-def stage_checks(sylls, residue):
-    """الفحوص: كل مقطع مرخّص، ولا بقايا. تُعيد قائمة الأخطاء (فارغة إن نجحت)."""
-    errors = [f'بقية: {t[1]}' for t in residue]
+def stage_checks(sylls, residue, cells=None):
+    """الفحوص: كل مقطع مرخّص، ولا بقايا. تُعيد قائمة الأخطاء (فارغة إن نجحت).
+    إن مُرِّرت الخلايا، فالبقايا المعلّقة على حركة غير مكتوبة (عقد المكتوب فقط) ليست أخطاء،
+    وتُعرض بـstage_pending."""
+    pend = _pending_ids(cells, residue) if cells is not None else set()
+    errors = [f'بقية: {t[1]}' for t in residue if t[1] not in pend]
     errors += [f"{s['shape']}: {s['reason']}" for s in sylls if not s['valid']]
     return errors
+
+
+def _pending_ids(cells, residue):
+    from gate import UNWRITTEN_SILENT_FLAGS
+    unwritten = {c.idx for c in cells if any(f in c.flags for f in UNWRITTEN_SILENT_FLAGS)}
+    dependent = unwritten | {i + 1 for i in unwritten}
+    return {t[1] for t in residue if t[1] in dependent}
+
+
+def stage_pending(cells, residue):
+    """البقايا المعلّقة على حركة غير مكتوبة: معرّفات الخلايا (لا أخطاء)."""
+    return sorted(_pending_ids(cells, residue))
 
 
 def stage_classify(sylls):

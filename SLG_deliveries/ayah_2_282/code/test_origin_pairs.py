@@ -49,3 +49,4 @@ if __name__ == '__main__':
                 fails += 1; print('FAIL', name, type(e).__name__, e)
     print('ALL PASS' if not fails else f'{fails} FAILED')
     sys.exit(1 if fails else 0)
+    sys.exit(1 if fails else 0)
